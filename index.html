@@ -66,19 +66,21 @@
 
 <label>Введите название:</label>
 <div class="wrap">
-  <input id="name" type="text" autocomplete="off">
+  <input id="name" type="text" placeholder="Например: Michelin 205/55 R16" autocomplete="off">
   <div class="sugg" id="sugg"></div>
 </div>
 
 <label>Количество:</label>
 <div class="qty">
   <button type="button" id="minus">−</button>
-  <input id="qty" type="number" inputmode="numeric" min="1" value="1">
+  <input id="qty" type="number" inputmode="numeric" min="1" value="4">
   <button type="button" id="plus">+</button>
 </div>
 
 <label>Склад:</label>
 <div class="chips" id="stocks"></div>
+<input id="stockCustom" type="text" placeholder="Введите свой вариант" autocomplete="off"
+       style="display:none; margin-top:10px">
 
 <label>Комментарий:</label>
 <textarea id="comment" placeholder="Необязательно"></textarea>
@@ -96,7 +98,7 @@
 
 <script>
 // ===== НАСТРОЙКИ (редактируйте под себя) =====
-// Названия складов должны совпадать с ключами WAREHOUSES в bot.py
+// Список складов для выбора (любые названия). Пункт «Свой вариант» добавляется автоматически.
 const WAREHOUSES = ["Склад 1", "Склад 2", "Склад 3"];
 
 // Каталог колёс для подсказок. Добавляйте свои позиции.
@@ -124,19 +126,43 @@ tg.ready(); tg.expand();
 
 const $ = id => document.getElementById(id);
 const nameEl = $("name"), suggEl = $("sugg"), qtyEl = $("qty"), errEl = $("err");
-let stock = null, sending = false;
+let stock = null, customMode = false, sending = false;
+const customEl = $("stockCustom");
 
 // --- склады ---
+function selectChip(c) {
+  document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
+}
 WAREHOUSES.forEach(w => {
   const c = document.createElement("div");
   c.className = "chip"; c.textContent = w;
   c.onclick = () => {
     stock = w;
-    document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
+    customMode = false;
+    customEl.style.display = "none";
+    selectChip(c);
     update();
   };
   $("stocks").appendChild(c);
 });
+
+// пункт «Свой вариант» — показывает текстовое поле
+const customChip = document.createElement("div");
+customChip.className = "chip";
+customChip.textContent = "Свой вариант";
+customChip.onclick = () => {
+  customMode = true;
+  stock = null;
+  customEl.style.display = "block";
+  selectChip(customChip);
+  customEl.focus();
+  update();
+};
+$("stocks").appendChild(customChip);
+customEl.addEventListener("input", update);
+
+// выбранный склад: из списка или введённый вручную
+const getStock = () => customMode ? customEl.value.trim() : stock;
 
 // --- подсказки ---
 const esc = s => s.replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
@@ -169,7 +195,7 @@ qtyEl.addEventListener("input", update);
 $("comment").addEventListener("input", update);
 
 // --- отправка ---
-function valid() { return nameEl.value.trim() && +qtyEl.value >= 1 && stock; }
+function valid() { return nameEl.value.trim() && +qtyEl.value >= 1 && getStock(); }
 
 function showError(t) { errEl.textContent = t; errEl.style.display = "block"; }
 
@@ -185,6 +211,7 @@ function resetForm() {
   nameEl.value = "";
   qtyEl.value = 4;
   $("comment").value = "";
+  customEl.value = "";
   suggEl.style.display = "none";
   tg.MainButton.hideProgress();
   sending = false;
@@ -215,7 +242,7 @@ async function submit() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         initData: tg.initData,
-        stock,
+        stock: getStock(),
         name: nameEl.value.trim(),
         qty: +qtyEl.value,
         comment: $("comment").value.trim()
