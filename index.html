@@ -181,11 +181,25 @@ function update() {
   }
 }
 
+function resetForm() {
+  nameEl.value = "";
+  qtyEl.value = 4;
+  $("comment").value = "";
+  suggEl.style.display = "none";
+  tg.MainButton.hideProgress();
+  sending = false;
+  update();
+}
+
 function showDone() {
   tg.MainButton.hide();
   $("done").classList.add("show");
   try { tg.HapticFeedback.notificationOccurred("success"); } catch (e) {}
-  setTimeout(() => tg.close(), 2200);
+  // приложение не закрываем: показываем галочку и возвращаем чистую форму
+  setTimeout(() => {
+    $("done").classList.remove("show");
+    resetForm();
+  }, 2000);
 }
 
 async function submit() {
