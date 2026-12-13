@@ -40,7 +40,26 @@
   .chip.on { background: var(--btn); color: var(--btn-text); }
   #fallback { display: none; width: 100%; margin-top: 24px; padding: 14px; border: 0; border-radius: 10px;
               background: var(--btn); color: var(--btn-text); font-size: 17px; }
-  .err { color: #e53935; font-size: 13px; margin-top: 6px; display: none; }
+  .err { color: #e53935; font-size: 14px; margin-top: 12px; display: none; }
+
+  /* ---- экран успеха ---- */
+  #done { position: fixed; inset: 0; z-index: 100; background: var(--bg);
+          display: flex; flex-direction: column; align-items: center; justify-content: center;
+          opacity: 0; pointer-events: none; transition: opacity .25s; }
+  #done.show { opacity: 1; pointer-events: auto; }
+  .check { width: 120px; height: 120px; }
+  .check circle { fill: none; stroke: #34c759; stroke-width: 5; stroke-linecap: round;
+                  stroke-dasharray: 302; stroke-dashoffset: 302; transform: rotate(-90deg); transform-origin: 50% 50%; }
+  .check path { fill: none; stroke: #34c759; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round;
+                stroke-dasharray: 60; stroke-dashoffset: 60; }
+  #done.show .check { animation: pop .5s .55s ease-out; }
+  #done.show .check circle { animation: draw .6s ease-out forwards; }
+  #done.show .check path { animation: draw .4s .5s ease-out forwards; }
+  #done .msg { margin-top: 22px; font-size: 20px; font-weight: 600; opacity: 0; transform: translateY(8px); }
+  #done.show .msg { animation: rise .4s .8s ease-out forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  @keyframes rise { to { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
@@ -67,6 +86,14 @@
 <div class="err" id="err"></div>
 <button id="fallback">Подтвердить</button>
 
+<div id="done">
+  <svg class="check" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="48"/>
+    <path d="M30 52 L45 67 L72 36"/>
+  </svg>
+  <div class="msg">Заказ отправлен</div>
+</div>
+
 <script>
 // ===== НАСТРОЙКИ (редактируйте под себя) =====
 // Названия складов должны совпадать с ключами WAREHOUSES в bot.py
@@ -89,12 +116,15 @@ const WHEELS = [
 ];
 // ==============================================
 
+// Адрес сервера бота: из ?api=... (если страница на GitHub Pages) или тот же сайт
+const API = (new URLSearchParams(location.search).get("api") || "").replace(/\/$/, "");
+
 const tg = window.Telegram.WebApp;
 tg.ready(); tg.expand();
 
 const $ = id => document.getElementById(id);
 const nameEl = $("name"), suggEl = $("sugg"), qtyEl = $("qty"), errEl = $("err");
-let stock = null;
+let stock = null, sending = false;
 
 // --- склады ---
 WAREHOUSES.forEach(w => {
@@ -139,9 +169,10 @@ qtyEl.addEventListener("input", update);
 $("comment").addEventListener("input", update);
 
 // --- отправка ---
-function valid() {
-  return nameEl.value.trim() && +qtyEl.value >= 1 && stock;
-}
+function valid() { return nameEl.value.trim() && +qtyEl.value >= 1 && stock; }
+
+function showError(t) { errEl.textContent = t; errEl.style.display = "block"; }
+
 function update() {
   errEl.style.display = "none";
   if (tg.initData) {
@@ -149,27 +180,49 @@ function update() {
     valid() ? tg.MainButton.show() : tg.MainButton.hide();
   }
 }
-function submit() {
-  if (!valid()) {
-    errEl.textContent = "Заполните название, количество и выберите склад";
-    errEl.style.display = "block";
-    return;
+
+function showDone() {
+  tg.MainButton.hide();
+  $("done").classList.add("show");
+  try { tg.HapticFeedback.notificationOccurred("success"); } catch (e) {}
+  setTimeout(() => tg.close(), 2200);
+}
+
+async function submit() {
+  if (sending) return;
+  if (!valid()) { showError("Заполните название, количество и выберите склад"); return; }
+  if (!tg.initData) { showError("Откройте приложение из Telegram"); return; }
+
+  sending = true;
+  tg.MainButton.showProgress();
+  try {
+    const r = await fetch(API + "/order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        initData: tg.initData,
+        stock,
+        name: nameEl.value.trim(),
+        qty: +qtyEl.value,
+        comment: $("comment").value.trim()
+      })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.error || "Ошибка отправки");
+    showDone();
+  } catch (e) {
+    showError(e.message === "Failed to fetch" ? "Нет связи с сервером бота" : e.message);
+    try { tg.HapticFeedback.notificationOccurred("error"); } catch (_) {}
+    tg.MainButton.hideProgress();
+    sending = false;
   }
-  const payload = {
-    stock,
-    name: nameEl.value.trim(),
-    qty: +qtyEl.value,
-    comment: $("comment").value.trim()
-  };
-  tg.sendData(JSON.stringify(payload)); // мини-апп закроется сам
 }
 
 if (tg.initData) {
   tg.MainButton.onClick(submit);
 } else {
-  // открыто не из Telegram (для проверки в браузере)
   $("fallback").style.display = "block";
-  $("fallback").onclick = () => { submit(); alert("Вне Telegram отправка не работает"); };
+  $("fallback").onclick = submit;
 }
 update();
 </script>
