@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Заказ колёс</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: var(--tg-theme-bg-color, #fff);
+    --text: var(--tg-theme-text-color, #000);
+    --hint: var(--tg-theme-hint-color, #8a8a8e);
+    --sec: var(--tg-theme-secondary-bg-color, #f2f2f7);
+    --btn: var(--tg-theme-button-color, #2481cc);
+    --btn-text: var(--tg-theme-button-text-color, #fff);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--text);
+         font-family: -apple-system, system-ui, Roboto, sans-serif; font-size: 16px; }
+  label { display: block; font-size: 13px; color: var(--hint); margin: 16px 0 6px; }
+  label:first-child { margin-top: 0; }
+  input, textarea { width: 100%; padding: 12px; border: 1px solid transparent; border-radius: 10px;
+         background: var(--sec); color: var(--text); font-size: 16px; font-family: inherit; outline: none; }
+  input:focus, textarea:focus { border-color: var(--btn); }
+  textarea { resize: none; height: 80px; }
+  .wrap { position: relative; }
+  .sugg { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 10;
+          background: var(--bg); border: 1px solid var(--sec); border-radius: 10px;
+          box-shadow: 0 6px 20px rgba(0,0,0,.15); overflow: hidden; display: none; }
+  .sugg div { padding: 12px; border-bottom: 1px solid var(--sec); }
+  .sugg div:last-child { border-bottom: 0; }
+  .sugg div:active { background: var(--sec); }
+  .sugg b { color: var(--btn); font-weight: 600; }
+  .qty { display: flex; gap: 8px; }
+  .qty button { width: 48px; border: 0; border-radius: 10px; background: var(--sec); color: var(--text);
+                font-size: 24px; }
+  .qty input { text-align: center; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 10px 14px; border-radius: 999px; background: var(--sec); cursor: pointer; }
+  .chip.on { background: var(--btn); color: var(--btn-text); }
+  #fallback { display: none; width: 100%; margin-top: 24px; padding: 14px; border: 0; border-radius: 10px;
+              background: var(--btn); color: var(--btn-text); font-size: 17px; }
+  .err { color: #e53935; font-size: 13px; margin-top: 6px; display: none; }
+</style>
+</head>
+<body>
+
+<label>Введите название:</label>
+<div class="wrap">
+  <input id="name" type="text" placeholder="Например: Michelin 205/55 R16" autocomplete="off">
+  <div class="sugg" id="sugg"></div>
+</div>
+
+<label>Количество:</label>
+<div class="qty">
+  <button type="button" id="minus">−</button>
+  <input id="qty" type="number" inputmode="numeric" min="1" value="4">
+  <button type="button" id="plus">+</button>
+</div>
+
+<label>Склад:</label>
+<div class="chips" id="stocks"></div>
+
+<label>Комментарий:</label>
+<textarea id="comment" placeholder="Необязательно"></textarea>
+
+<div class="err" id="err"></div>
+<button id="fallback">Подтвердить</button>
+
+<script>
+// ===== НАСТРОЙКИ (редактируйте под себя) =====
+// Названия складов должны совпадать с ключами WAREHOUSES в bot.py
+const WAREHOUSES = ["Склад 1", "Склад 2", "Склад 3"];
+
+// Каталог колёс для подсказок. Добавляйте свои позиции.
+const WHEELS = [
+  "Michelin Pilot Sport 4 205/55 R16",
+  "Michelin X-Ice North 4 215/60 R17",
+  "Bridgestone Blizzak LM-005 225/45 R17",
+  "Nokian Hakkapeliitta R5 195/65 R15",
+  "Continental ContiPremiumContact 6 205/55 R16",
+  "Pirelli Cinturato P7 225/50 R17",
+  "Goodyear UltraGrip 9+ 205/60 R16",
+  "Yokohama BluEarth-Es ES32 195/65 R15",
+  "Диск литой R16 5x114.3 ET45",
+  "Диск литой R17 5x112 ET40",
+  "Диск штампованный R15 4x100 ET45",
+  "Диск кованый R18 5x120 ET35"
+];
+// ==============================================
+
+const tg = window.Telegram.WebApp;
+tg.ready(); tg.expand();
+
+const $ = id => document.getElementById(id);
+const nameEl = $("name"), suggEl = $("sugg"), qtyEl = $("qty"), errEl = $("err");
+let stock = null;
+
+// --- склады ---
+WAREHOUSES.forEach(w => {
+  const c = document.createElement("div");
+  c.className = "chip"; c.textContent = w;
+  c.onclick = () => {
+    stock = w;
+    document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
+    update();
+  };
+  $("stocks").appendChild(c);
+});
+
+// --- подсказки ---
+const esc = s => s.replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function showSugg() {
+  const words = nameEl.value.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) { suggEl.style.display = "none"; return; }
+  const list = WHEELS.filter(w => words.every(t => w.toLowerCase().includes(t))).slice(0, 6);
+  if (!list.length || (list.length === 1 && list[0] === nameEl.value)) { suggEl.style.display = "none"; return; }
+  suggEl.innerHTML = list.map(w => {
+    let html = esc(w);
+    words.forEach(t => { html = html.replace(new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<b>$1</b>"); });
+    return `<div data-v="${esc(w)}">${html}</div>`;
+  }).join("");
+  suggEl.style.display = "block";
+}
+nameEl.addEventListener("input", () => { showSugg(); update(); });
+suggEl.addEventListener("click", e => {
+  const d = e.target.closest("div[data-v]");
+  if (!d) return;
+  nameEl.value = d.dataset.v;
+  suggEl.style.display = "none";
+  update();
+});
+document.addEventListener("click", e => { if (!e.target.closest(".wrap")) suggEl.style.display = "none"; });
+
+// --- количество ---
+$("minus").onclick = () => { qtyEl.value = Math.max(1, (+qtyEl.value || 1) - 1); update(); };
+$("plus").onclick = () => { qtyEl.value = (+qtyEl.value || 0) + 1; update(); };
+qtyEl.addEventListener("input", update);
+$("comment").addEventListener("input", update);
+
+// --- отправка ---
+function valid() {
+  return nameEl.value.trim() && +qtyEl.value >= 1 && stock;
+}
+function update() {
+  errEl.style.display = "none";
+  if (tg.initData) {
+    tg.MainButton.setText("Подтвердить");
+    valid() ? tg.MainButton.show() : tg.MainButton.hide();
+  }
+}
+function submit() {
+  if (!valid()) {
+    errEl.textContent = "Заполните название, количество и выберите склад";
+    errEl.style.display = "block";
+    return;
+  }
+  const payload = {
+    stock,
+    name: nameEl.value.trim(),
+    qty: +qtyEl.value,
+    comment: $("comment").value.trim()
+  };
+  tg.sendData(JSON.stringify(payload)); // мини-апп закроется сам
+}
+
+if (tg.initData) {
+  tg.MainButton.onClick(submit);
+} else {
+  // открыто не из Telegram (для проверки в браузере)
+  $("fallback").style.display = "block";
+  $("fallback").onclick = () => { submit(); alert("Вне Telegram отправка не работает"); };
+}
+update();
+</script>
+</body>
+</html>
