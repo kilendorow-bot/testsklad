@@ -222,7 +222,7 @@ async function submit() {
       })
     });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.ok) throw new Error(j.error || "Ошибка отправки");
+    if (!r.ok || !j.ok) throw new Error(j.error || ("Ошибка отправки (код " + r.status + ")"));
     showDone();
   } catch (e) {
     showError(e.message === "Failed to fetch" ? "Нет связи с сервером бота" : e.message);
