@@ -298,7 +298,7 @@ function vHome() {
        <div class="plegend">${segs.map(s => `<div class="legend"><i style="background:${s[1]}"></i><span class="grow small">${s[0]}</span><b>${s[2]}</b></div>`).join('')}</div>`
     : '<div class="muted small" style="text-align:center;padding:10px 0">Данных пока нет. Создайте перемещение или отправку.</div>';
   return `<div class="hero">
-    <div class="row"><div class="logo grow">WHEEL CENTER</div><div class="bell">${svg('bell', 20, '#fff')}<i></i></div></div>
+    <div class="row"><div class="logo grow">Колесо Центр</div><div class="bell">${svg('bell', 20, '#fff')}<i></i></div></div>
     <div class="hi">Привет, Евгений 👋</div><div style="opacity:.85;font-size:14px">Склад: Запорожье №1</div>
     <div class="hero-stats" style="margin-bottom:0"><div><b>${moves}</b><span>Перемещения</span></div><div><b>${issues}</b><span>Выдачи</span></div><div><b>${S.ships.length}</b><span>Отправки</span></div></div></div>
   <h2 style="margin-top:20px">Статистика склада</h2>
@@ -446,7 +446,7 @@ function vStats() {
   const donut = `<svg viewBox="0 0 120 120" width="122" height="122" style="transform:rotate(-90deg);flex:none"><circle cx="60" cy="60" r="46" fill="none" stroke="var(--line)" stroke-width="14"/>
     ${seg.map(([p, c]) => { const l = p * C; const r = `<circle cx="60" cy="60" r="46" fill="none" stroke="${c}" stroke-width="14" stroke-dasharray="${l - 4} ${C - l + 4}" stroke-dashoffset="${-off}" stroke-linecap="round"/>`; off += l; return r; }).join('')}</svg>`;
   const kpi = (n, l, d) => `<div class="kpi"><span class="muted small">${l}</span><b>${n}</b><s>${d}</s></div>`;
-  return `<h1>Аналитика</h1><div class="page-sub">Склады Wheel Center</div>
+  return `<h1>Аналитика</h1><div class="page-sub">Склады Колесо Центр</div>
   <div class="seg"><button class="on">Неделя</button><button>Месяц</button><button>Квартал</button></div>
   <div class="kpis">${kpi(48, 'Перемещ.', '▲ 12%')}${kpi(32, 'Отправок', '▲ 8%')}${kpi('2.5ч', 'Время', '▼ 18%')}</div>
   <h2>Активность складов</h2>
