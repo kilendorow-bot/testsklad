@@ -256,6 +256,20 @@
     .search { position: relative; min-width: 0; }
     .search input { text-overflow: ellipsis; padding-left: 42px; }
     .search svg { position: absolute; top: 13px; left: 14px; color: var(--muted); }
+    [data-screen="fresh"] #tire-search { padding-right: 48px; }
+    #label-camera {
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      color: #59636e;
+    }
+    #label-camera svg { position: static; color: inherit; }
+    #label-camera:is(:hover,:focus-visible) { background: var(--paper); color: var(--ink); }
     .filters { display: flex; flex-wrap: wrap; gap: 6px; }
     .filters button { flex: none; min-height: 42px; }
     .filters button, .segments button {
@@ -1243,6 +1257,95 @@
       .cr-staff .avatar { display: none; }
     }
 
+    /* Быстрый доступ и уведомления */
+    .account { flex: none; gap: 12px; }
+    #bell { width: 44px; height: 44px; display: grid; place-items: center; position: relative; border-radius: 50%; }
+    #bell span {
+      position: absolute; top: 0; right: 0; min-width: 19px; padding: 0 4px; border-radius: 12px;
+      border: 2px solid white; background: var(--accent); color: white; font: 700 11px/16px system-ui;
+    }
+    .shortcuts { margin-top: 20px; }
+    .quick-head { gap: 8px; }
+    .quick-head .link { margin-left: auto; }
+    .quick-arrows { gap: 4px; }
+    .quick-arrows button {
+      display: grid; place-items: center; width: 36px; height: 36px;
+      background: white; border: 1px solid var(--line); border-radius: 50%;
+    }
+    .quick-arrows button:disabled { color: var(--muted); opacity: .45; }
+    .quick-grid {
+      --gap: 12px;
+      --slots: min(4, var(--count));
+      display: grid; grid-auto-flow: column; gap: var(--gap); margin-top: 9px;
+      grid-auto-columns: calc((100% + var(--gap)) / var(--slots) - var(--gap));
+      overflow-x: auto; overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory; scrollbar-width: none;
+    }
+    .quick-grid::-webkit-scrollbar { display: none; }
+    .quick-grid button { text-align: left; padding: 13px 15px; min-width: 0; scroll-snap-align: start; }
+    .quick-grid button:focus-visible { outline-offset: -3px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .quick-grid { scroll-behavior: smooth; }
+    }
+    .quick-catalogs { display: grid; gap: 10px; }
+    .quick-catalogs button { padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
+    .quick-catalogs svg:first-child, .pref-row > svg { color: var(--accent); }
+    .quick-catalogs svg:last-child { margin-left: auto; }
+    .pref-head { font-size: 17px; margin-bottom: 10px; }
+    .pref-head h2 { font-size: inherit; }
+    .pref-row, .history-item { width: 100%; padding: 10px 14px; text-align: left; font-weight: 600; }
+    .pref-row + .pref-row, .history-item + .history-item, .alert-row + .alert-row { border-top: 1px solid var(--line); }
+    .pref-row[data-key]:not(button) { gap: 2px; }
+    .pref-row .symbol { width: 34px; height: 34px; border-radius: 9px; }
+    div.pref-row .symbol { margin-right: 8px; }
+    .quick-edit { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 10px; color: var(--muted); }
+    .quick-edit:disabled { opacity: .22; }
+    [data-edit="up"] svg { transform: rotate(-90deg); }
+    [data-edit="down"] svg { transform: rotate(90deg); }
+    .history-item button.grow { text-align: left; padding-block: 4px; }
+    .history-item small { display: block; margin-top: 3px; font-weight: 400; }
+    .alert-options { padding: 1px 16px; }
+    .alert-options .pm-switch { margin: 0; }
+    #prom-options { border-top: 1px solid var(--line); padding-left: 16px; }
+    #prom-options label { color: var(--muted); }
+    #alert-settings { margin: -4px 0 12px; }
+    .alert-row { width: 100%; padding: 15px 4px; align-items: flex-start; text-align: left; font-weight: 400; }
+    .alert-row:not(.unread) .symbol, .history-item .symbol { color: var(--muted); background: var(--paper); }
+    .alert-row .grow > span { display: block; margin: 4px 0 7px; white-space: pre-line; font-size: 14px; }
+    .alert-row time { flex: none; }
+    .alert-row.unread b::after { content: ""; display: inline-block; margin-left: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    @media (hover: hover) {
+      #bell:hover, .quick-edit:enabled:hover, .alert-row:hover { background: var(--paper); }
+      button.pref-row:hover, .quick-grid button:hover, .history-item button:hover { color: var(--accent-dark); }
+      .quick-grid button:hover, .quick-arrows button:enabled:hover { border-color: #efacb0; color: var(--accent-dark); }
+    }
+    @media (max-width: 960px) {
+      .quick-grid { --slots: min(3, var(--count)); --gap: 10px; }
+      .account { gap: 5px; }
+    }
+    @media (max-width: 680px) {
+      .quick-grid { --slots: min(2, var(--count)); }
+    }
+    @media (max-width: 560px) {
+      .shortcuts { margin-top: 14px; }
+      .quick-grid { --gap: 8px; margin-top: 6px; }
+      .quick-grid button { padding: 11px 10px; gap: 8px; font-size: 14px; }
+      .quick-grid .symbol, .history-item .symbol { width: 32px; height: 32px; border-radius: 9px; }
+      .quick-grid svg { width: 19px; }
+      .pref-row, .history-item { padding: 9px 10px; font-size: 14px; }
+      .alert-row small { flex-wrap: wrap; gap: 4px; }
+    }
+    @media (max-width: 380px) {
+      .brand { font-size: 15px; }
+      .brand img { width: 44px; }
+      .quick-grid button { padding-inline: 8px; gap: 6px; font-size: 13px; }
+      div.pref-row .symbol { display: none; }
+      .pref-head, .shortcuts h2 { font-size: 16px; }
+      .quick-head { gap: 5px; }
+      .quick-head .link { font-size: 13px; }
+      .pref-head .link { font-size: 13px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1253,7 +1356,10 @@
         Колесо Центр
       </button>
       <nav aria-label="Разделы"></nav>
-      <button id="avatar" class="avatar" data-page="profile" aria-label="Профиль"></button>
+      <div class="row account">
+        <button id="bell" aria-label="Уведомления" aria-haspopup="dialog"></button>
+        <button id="avatar" class="avatar" data-page="profile" aria-label="Профиль"></button>
+      </div>
     </div>
   </header>
   <main class="container"></main>
@@ -1336,6 +1442,7 @@
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => entities[char]);
 
     const icons = {
+      scan: 'M3 10V7a2 2 0 0 1 2-2h3l1.6-2h4.8L16 5h3a2 2 0 0 1 2 2v3M3 15v2a2 2 0 0 0 2 2h3M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0M18 14q0 3 3 3-3 0-3 3 0-3-3-3 3 0 3-3Z',
       people: 'M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M5 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M16 4a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 5v1',
       lock: 'M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3',
       notebook: 'M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5zM3 7h4m-4 5h4m-4 5h4M11 8h5m-5 4h5',
@@ -1504,6 +1611,8 @@
 
     function canUse(key, user = currentUser) {
       if (['admin','access'].includes(key)) return user.role === 'admin';
+      if (key === 'settings') return true;
+      if (key === 'searchHistory') return ['stock', 'pairing', 'prices'].some(source => canUse(source, user));
       if (['fresh','used'].includes(key)) key = 'stock';
       if (!Object.hasOwn(permissions, key)) return ['home','more','profile'].includes(key);
       return accessRules[user.jobKey]?.[key] ?? rolePermission(key, user.role);
@@ -1574,6 +1683,7 @@
     drawTread();
 
     function dashboard() {
+      const quickOffset = $('.quick-grid')?.scrollLeft || 0;
       const counts = { move: 0, issue: 0, ship: 0 };
       const active = { move: 0, issue: 0, ship: 0 };
       const totals = { new: 0, prepared: 0, issued: 0, sent: 0, nuance: 0, notfound: 0 };
@@ -1615,6 +1725,7 @@
           <h1>Привет, ${name}!</h1>
           <p class="job-title"><span>Должность:</span><strong>${roles[role]}</strong></p>
         </section>
+        ${quickMenu()}
         <div class="between section-heading">
           <h2>Все заявки</h2>
           <span class="row muted">${icon('date', 17)}${dateFormat.format(new Date())}</span>
@@ -1645,6 +1756,7 @@
           </section>
         </div>`;
       $('.welcome').prepend(wheel);
+      setupQuickScroll(quickOffset);
       if (!canUse('chat')) {
         $('.overview .activity').remove();
         $('.overview').style.gridTemplateColumns = '1fr';
@@ -1710,14 +1822,53 @@
         if (move.status !== 'issued') reserved += move.qty;
         else if (move.kind === 'move') stock[to] += move.qty;
       }
-      const locations = stockLocations.filter((_, i) => stock[i] > 0);
-      const search = [tire.keywords, ...locations.map(searchable)].join(' ');
       const available = stock.reduce((sum, n) => sum + n, 0);
-      return { stock, search, reserved, unassigned, total: available + unassigned };
+      return { stock, search: stockSearch(tire, stock), reserved, unassigned, total: available + unassigned };
+    }
+
+    function stockSearch(tire, stock) {
+      const locations = stockLocations.filter((_, i) => stock[i] > 0);
+      return [tire.keywords, ...locations.map(searchable)].join(' ');
     }
 
     function fullYear(value) {
       return value.replace(/\b(\d{2})\b/g, '20$1').replace(/\/+/g, '/');
+    }
+
+    // В распаровке из второй выгрузки у той же шины часто есть только общий остаток.
+    function stockIdentity(tire) {
+      const normalize = s => String(s).trim().toLowerCase().replace(/\s+/g, ' ');
+      return [tire.sku, tire.kind, tire.size, tire.extra.replace(/\s/g, ''), tire.brand,
+        tire.model, tire.load, tire.country, tire.year, tire.season].map(normalize).join('|');
+    }
+
+    function copyBalance(tire, owner) {
+      const { stock, reserved, unassigned, total } = owner;
+      Object.assign(tire, { stockOwner: owner, stock, reserved, unassigned, total, search: stockSearch(tire, stock) });
+    }
+
+    function linkStock(rows, byTire) {
+      const candidates = new Map();
+      for (const tire of catalogRows('used')) {
+        if (!tire.sku) continue;
+        const key = stockIdentity(tire);
+        candidates.set(key, candidates.has(key) ? null : tire);
+      }
+      const matches = new Map();
+      for (const tire of rows) {
+        if (!tire.sku) continue;
+        const owner = candidates.get(stockIdentity(tire));
+        if (!owner || owner.unlocated) continue;
+        matches.set(owner, matches.has(owner) ? null : tire);
+      }
+      for (const [owner, tire] of matches) {
+        // У старых заявок без склада уже есть собственный учёт.
+        if (!tire || byTire.has(tire.index) || tire.baseFlag === 'reserve') continue;
+        if (!tire.unlocated || tire.initialStock.some(Boolean)) continue;
+        if (owner.initialStock.reduce((sum, qty) => sum + qty, 0) !== tire.unlocated) continue;
+        if (tire.tread && owner.tread && tire.depth !== owner.depth) continue;
+        copyBalance(tire, owner);
+      }
     }
 
     function readTires(source = 'used') {
@@ -1732,7 +1883,7 @@
         if (!byTire.has(index)) byTire.set(index, []);
         byTire.get(index).push(move);
       }
-      return data.map((row, index) => {
+      const rows = data.map((row, index) => {
         const [type, size, extra, brand, model, load, country, year, season, tread, sku, price,
           stock, unlocated = 0, singles, flag] = row;
         const kind = type === 'Б.У.' ? 'used' : type === 'Демо' ? 'demo' : 'new';
@@ -1760,6 +1911,8 @@
         }
         return Object.assign(tire, tireBalance(tire, byTire.get(index) || []));
       });
+      if (source === 'fresh') linkStock(rows, byTire);
+      return rows;
     }
 
     function tireQuantity(tire, filters) {
@@ -1836,6 +1989,9 @@
             ${icon('search', 20)}
             <input type="search" id="tire-search" placeholder="Размер, модель, артикул"
               aria-label="Поиск шин" autocomplete="off" spellcheck="false" value="${escapeHtml(inventory.query)}">
+            ${fresh ? `<button id="label-camera" type="button" title="Фото этикетки" aria-label="Сфотографировать этикетку">
+              ${icon('scan', 22)}</button>
+              <input id="label-photo" type="file" accept="image/*" capture="environment" hidden>` : ''}
           </div>
           <div class="stock-kinds" role="group" aria-label="${fresh ? 'Раздел' : 'Вид шин'}">
             ${Object.entries(fresh ? sections : tireKinds).map(([key, name]) =>
@@ -1861,15 +2017,40 @@
         <button class="button outline stock-more" hidden>Показать ещё</button>`;
       $('#stock-sort').value = inventory.sort;
       $('#stock-sort').onchange = event => {
+        searchPending = true;
         inventory.sort = event.target.value;
         renderTires();
       };
       $('#stock-filters').onclick = openTireFilters;
+      if (fresh) {
+        const picker = $('#label-photo');
+        $('#label-camera').onclick = () => picker.click();
+        picker.onchange = () => {
+          const image = picker.files[0];
+          picker.value = '';
+          if (!image) return;
+          const url = URL.createObjectURL(image);
+          openDialog('Фото этикетки', `<div class="stack">
+            <img class="photo-preview" alt="Этикетка шины">
+            <p class="muted">Поиск по фото пока недоступен.</p>
+            <button class="button outline" data-action="close">Закрыть</button></div>`);
+          const preview = dialog.querySelector('img');
+          preview.onerror = () => {
+            if (preview.isConnected && dialog.open) {
+              dialog.close();
+              notify('Не удалось открыть фото');
+            }
+          };
+          dialog.addEventListener('close', () => URL.revokeObjectURL(url), {once:true});
+          preview.src = url;
+        };
+      }
       $('#stock-reset').onclick = resetStock;
       renderTires();
     }
 
     function resetStock() {
+      rememberSearch();
       inventory.query = inventory.sort = '';
       inventory.kind = 'all';
       inventory.filters = {};
@@ -2049,6 +2230,7 @@
       form.onsubmit = event => {
         event.preventDefault();
         inventory.filters = values();
+        searchPending = true;
         dialog.close();
         renderTires();
       };
@@ -2159,58 +2341,45 @@
 
     let stockMenuOpen = false;
 
+    const menuLabels = {
+      ...permissions, profile: 'Профиль', fresh: catalogs.fresh.title, used: catalogs.used.title,
+      searchHistory: 'История поиска', settings: 'Настройки', admin: 'Админ-панель', access: 'Управление доступом'
+    };
+    const menuIcons = {
+      profile: 'user', stock: 'search', fresh: 'wheel', used: 'wheel', photos: 'wheel', pairing: 'pair',
+      searchHistory: 'history', settings: 'sliders', waybill: 'waybill', tracking: 'pin', prom: 'store',
+      admin: 'admin', access: 'lock', staffStats: 'people', activity: 'history', prices: 'price',
+      imports: 'upload', statistics: 'chart', notebook: 'notebook'
+    };
+    const menuGroups = [
+      ['Основное', ['profile', 'stock', 'photos', 'pairing', 'searchHistory', 'settings']],
+      ['Работа с клиентами', ['waybill', 'tracking', 'prom']],
+      ['Для администрации', ['admin', 'access', 'staffStats', 'activity', 'prices', 'imports', 'statistics', 'notebook']]
+    ];
+
+    function stockButtons() {
+      return ['fresh','used'].map(key => `<button class="row" data-page="${key}">
+        ${icon('wheel')}${menuLabels[key]}${icon('next', 18)}</button>`).join('');
+    }
+
     function more() {
-      main.innerHTML = `
-        <h1 class="page-heading">Прочее</h1>
+      function group(index, id) {
+        const [title, keys] = menuGroups[index];
+        const items = keys.filter(key => canUse(key)).map(key => {
+          const content = symbol(menuIcons[key]) + menuLabels[key] + icon('next');
+          if (key !== 'stock') return `<button class="row menu-item" data-page="${key}">${content}</button>`;
+          return `<button id="availability" class="row menu-item" aria-expanded="${stockMenuOpen}" aria-controls="stock-menu">
+            ${content}</button><div id="stock-menu" ${stockMenuOpen ? '' : 'hidden'}>${stockButtons()}</div>`;
+        }).join('');
+        return items ? `<h2 class="menu-heading" id="${id}-options">${title}</h2>
+          <section class="panel menu ${id === 'admin' ? 'tools' : ''}" aria-labelledby="${id}-options">${items}</section>` : '';
+      }
+      const adminTools = group(2, 'admin');
+      main.innerHTML = `<h1 class="page-heading">Прочее</h1>
         <div class="menu-layout">
-          <div>
-            <h2 class="menu-heading" id="main-options">Основное</h2>
-            <section class="panel menu" aria-labelledby="main-options">
-              <button class="row menu-item" data-page="profile">${symbol('user')}Профиль${icon('next')}</button>
-              <button id="availability" class="row menu-item" aria-expanded="${stockMenuOpen}" aria-controls="stock-menu">
-                ${symbol('search')}Проверить наличие${icon('next')}
-              </button>
-              <div id="stock-menu" ${stockMenuOpen ? '' : 'hidden'}>
-                <button class="row" data-page="fresh">${icon('wheel')}Новые колёса${icon('next', 18)}</button>
-                <button class="row" data-page="used">${icon('wheel')}Б/У колёса${icon('next', 18)}</button>
-              </div>
-              <button class="row menu-item" data-page="photos">${symbol('wheel')}Прописать колесо${icon('next')}</button>
-              <button class="row menu-item" data-page="pairing">${symbol('pair')}Найти пару${icon('next')}</button>
-            </section>
-              <h2 class="menu-heading" id="client-options">Работа с клиентами</h2>
-              <section class="panel menu" aria-labelledby="client-options">
-                <button class="row menu-item" data-page="waybill">${symbol('waybill')}Создать ТТН${icon('next')}</button>
-                <button class="row menu-item" data-page="tracking">${symbol('pin')}Отслеживание ТТН${icon('next')}</button>
-                <button class="row menu-item" data-page="prom">${symbol('store')}Кабинет PROM.ua${icon('next')}</button>
-              </section>
-          </div>
-          <div>
-            <h2 class="menu-heading" id="admin-options">Для администрации</h2>
-            <section class="panel menu tools" aria-labelledby="admin-options">
-              <button class="row menu-item" data-page="admin">${symbol('admin')}Админ-панель${icon('next')}</button>
-              <button class="row menu-item" data-page="access">${symbol('lock')}Управление доступом${icon('next')}</button>
-              <button class="row menu-item" data-page="staffStats">${symbol('people')}Статистика сотрудников${icon('next')}</button>
-              <button class="row menu-item" data-page="activity">${symbol('history')}История действий сотрудников${icon('next')}</button>
-              <button class="row menu-item" data-page="prices">${symbol('price')}Управление ценами${icon('next')}</button>
-              <button class="row menu-item" data-page="imports">${symbol('upload')}Обновление базы из Excel${icon('next')}</button>
-              <button class="row menu-item" data-page="statistics">${symbol('chart')}Статистика по складам${icon('next')}</button>
-              <button class="row menu-item" data-page="notebook">${symbol('notebook')}И-НЕТ тетрадь${icon('next')}</button>
-            </section>
-          </div>
+          <div>${group(0, 'main')}${group(1, 'client')}</div>
+          ${adminTools ? '<div>' + adminTools + '</div>' : ''}
         </div>`;
-      if (!canUse('stock')) {
-        $('#availability').remove();
-        $('#stock-menu').remove();
-      }
-      for (const item of main.querySelectorAll('.menu [data-page]')) {
-        if (!canUse(item.dataset.page)) item.remove();
-      }
-      for (const menu of main.querySelectorAll('.menu')) {
-        if (!menu.childElementCount) {
-          menu.previousElementSibling.remove();
-          menu.remove();
-        }
-      }
     }
 
     function moreHeading(title, back = 'more') {
@@ -2219,6 +2388,187 @@
         <h1>${title}</h1>
       </div>`;
     }
+
+    const personalKey = name => `wc_${name}_${currentUser.jobKey}`;
+    const quickKey = personalKey('quick');
+    const defaultQuick = ['fresh', 'used', 'pairing'];
+
+    function shortcuts() {
+      return read(quickKey, defaultQuick).filter(key => Object.hasOwn(menuIcons, key) && canUse(key));
+    }
+
+    function quickMenu() {
+      const items = shortcuts();
+      if (!items.length) return '';
+      return `<section class="shortcuts">
+        <div class="row quick-head">
+          <h2>Быстрый доступ</h2>
+          <button class="link" data-page="settings">Настроить</button>
+          <div class="row quick-arrows" hidden>
+            <button aria-label="Листать влево" aria-controls="quick-list">${icon('back',18)}</button>
+            <button aria-label="Листать вправо" aria-controls="quick-list">${icon('next',18)}</button>
+          </div>
+        </div>
+        <div id="quick-list" class="quick-grid" style="--count:${items.length}">${items.map(key => `<button class="panel row" ${key === 'stock' ? 'id="quick-stock"' : 'data-page="' + key + '"'}>
+          ${symbol(menuIcons[key])}<span class="grow">${menuLabels[key]}</span></button>`).join('')}</div>
+      </section>`;
+    }
+
+    function updateQuickArrows() {
+      const list = $('#quick-list');
+      if (!list) return;
+      const arrows = $('.quick-arrows');
+      const limit = list.scrollWidth - list.clientWidth;
+      arrows.hidden = limit <= 1;
+      arrows.firstElementChild.disabled = list.scrollLeft <= 1;
+      arrows.lastElementChild.disabled = list.scrollLeft >= limit - 1;
+    }
+
+    function setupQuickScroll(offset) {
+      const list = $('#quick-list');
+      if (!list) return;
+      if (offset) list.scrollTo({left: offset, behavior: 'instant'});
+      const [prev, next] = $('.quick-arrows').children;
+      const step = () => list.children[1].offsetLeft - list.children[0].offsetLeft;
+      prev.onclick = () => list.scrollBy({left: -step()});
+      next.onclick = () => list.scrollBy({left: step()});
+      list.onscroll = updateQuickArrows;
+      list.onkeydown = event => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const button = event.key === 'ArrowLeft' ? event.target.previousElementSibling : event.target.nextElementSibling;
+        button?.focus();
+      };
+      updateQuickArrows();
+    }
+    window.addEventListener('resize', updateQuickArrows);
+
+    function settings(tab = 'quick') {
+      main.innerHTML = `${moreHeading('Настройки')}
+        <div class="stack">
+          ${segments({quick:'Быстрый доступ', alerts:'Уведомления'}, tab, 'Настройки')}
+          <div id="preferences" class="stack"></div>
+        </div>`;
+      main.querySelector('.segments').onclick = event => {
+        const key = event.target.closest('button')?.dataset.option;
+        if (key && key !== tab) settings(key);
+      };
+      if (tab === 'quick') quickSettings();
+      else alertSettings();
+    }
+
+    function quickSettings() {
+      const box = $('#preferences');
+      const pinned = shortcuts();
+      const action = (key, type, label, glyph, disabled = false) => `<button class="quick-edit" data-edit="${type}"
+        aria-label="${label} ${menuLabels[key]}" ${disabled ? 'disabled' : ''}>${icon(glyph,19)}</button>`;
+      const selected = pinned.map((key,i) => `<div class="row pref-row" data-key="${key}">
+        ${symbol(menuIcons[key])}<span class="grow">${menuLabels[key]}</span>
+        ${action(key, 'up', 'Поднять', 'arrow', i === 0)}
+        ${action(key, 'down', 'Опустить', 'arrow', i === pinned.length-1)}
+        ${action(key, 'remove', 'Убрать', 'close')}</div>`).join('');
+      const available = Object.keys(menuIcons).filter(key => !pinned.includes(key) && canUse(key));
+      box.innerHTML = `<div>
+        <div class="between pref-head"><h2>На главной</h2><button class="link" data-edit="reset">По умолчанию</button></div>
+        ${selected ? '<div class="panel">' + selected + '</div>' : '<p class="muted">Выберите кнопки из списка ниже.</p>'}
+        </div>
+        ${available.length ? `<div><h2 class="pref-head">Добавить на главную</h2>
+          <div class="panel">${available.map(key => `<button class="row pref-row" data-key="${key}" data-edit="add">
+            ${symbol(menuIcons[key])}<span class="grow">${menuLabels[key]}</span>${icon('plus',19)}</button>`).join('')}
+          </div></div>` : ''}`;
+      box.onclick = event => {
+        const button = event.target.closest('[data-edit]');
+        if (!button) return;
+        const edit = button.dataset.edit;
+        const key = button.closest('[data-key]')?.dataset.key;
+        const index = pinned.indexOf(key);
+        const next = pinned.slice();
+        if (edit === 'add') next.push(key);
+        else if (edit === 'remove') next.splice(index, 1);
+        else if (edit === 'reset') next.splice(0, next.length, ...defaultQuick);
+        else {
+          const dest = index + (edit === 'up' ? -1 : 1);
+          [next[index], next[dest]] = [next[dest], next[index]];
+        }
+        if (save(quickKey, next)) quickSettings();
+      };
+    }
+
+    const searchesKey = personalKey('searches');
+    let searchPending = false;
+
+    function searchState(key) {
+      if (key === 'prices') return priceSearch;
+      if (key === 'pairing') return pairSearch;
+      return catalogs[key];
+    }
+
+    // Запоминаем законченный поиск, чтобы каждое нажатие клавиши не создавало новую строку.
+    function rememberSearch() {
+      if (!searchPending) return;
+      searchPending = false;
+      const state = searchState(page);
+      if (!state) return;
+      const query = state.query.trim();
+      const params = catalogs[page] ? {kind: state.kind, filters: state.filters, sort: state.sort}
+        : {filter: state.filter, ...(page === 'prices' && {source: state.source})};
+      if (!query && (!catalogs[page] || state.kind === 'all' && !Object.keys(state.filters).length)) return;
+      const entry = {page, query, params, ts: Date.now()};
+      const rows = read(searchesKey, []).filter(row => row.page !== page ||
+        row.query.toLowerCase() !== query.toLowerCase() || JSON.stringify(row.params) !== JSON.stringify(params));
+      save(searchesKey, [entry, ...rows.slice(0, 49)]);
+    }
+
+    function searchHistory() {
+      const rows = read(searchesKey, []);
+      const items = rows.map(({page: key, query, params, ts}, index) => {
+        if (!canUse(key) || !searchState(key)) return '';
+        const details = [menuLabels[key]];
+        if (catalogs[key]) {
+          if (params.kind !== 'all') details.push((key === 'fresh' ? sections : tireKinds)[params.kind]);
+          for (const [field, value] of Object.entries(params.filters)) details.push(filterText(field, value));
+        }
+        if (key === 'prices') details.push(menuLabels[params.source]);
+        if (params.filter && params.filter !== 'all') details.push(lookupFilters[key][params.filter]);
+        const title = query || details.splice(1).join(', ');
+        return `<div class="row history-item">
+          <button class="row grow" data-repeat="${index}">${symbol('history')}
+            <span class="grow"><b>${escapeHtml(title)}</b><small>${escapeHtml(details.join(', '))}</small>
+              <small>${formatTime(ts)}</small></span>
+          </button>
+          <button class="quick-edit" data-forget="${index}" aria-label="Удалить из истории">${icon('close',18)}</button>
+        </div>`;
+      }).join('');
+      main.innerHTML = `${moreHeading('История поиска')}<div id="search-log">
+        ${items ? `<div class="between pref-head"><h2>Последние запросы</h2><button id="clear-searches" class="link">Очистить</button></div>
+          <div class="panel">${items}</div>` : empty('history', 'Вы ещё ничего не искали')}</div>`;
+      $('#search-log').onclick = event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        const {repeat, forget} = button.dataset;
+        if (repeat != null) {
+          const row = rows[repeat];
+          Object.assign(searchState(row.page), row.params, {query: row.query});
+          navigate(row.page);
+          searchPending = true;
+          rememberSearch();
+          return;
+        }
+        if (forget != null) rows.splice(Number(forget), 1);
+        else if (confirm('Очистить историю поиска?')) rows.length = 0;
+        else return;
+        if (save(searchesKey, rows)) searchHistory();
+      };
+    }
+
+    window.addEventListener('pagehide', rememberSearch);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) rememberSearch(); });
+    main.addEventListener('change', event => {
+      if (event.target.type === 'search') rememberSearch();
+    });
+    main.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.isComposing) rememberSearch();
+    });
 
     const photos = [];
     let loadingPhotos = false;
@@ -2429,6 +2779,7 @@
       catalog.file = file;
       catalog.rows = undefined;
       catalog.options = undefined;
+      if (source === 'used') catalogs.fresh.rows = undefined;
     }
 
     function catalogRows(source) {
@@ -2741,12 +3092,17 @@
       </button>`;
     }
 
+    const lookupFilters = {
+      prices: { all: 'Все цены', changed: 'Изменены вручную', missing: 'Уточнить цену' },
+      pairing: { all: 'Все шины', stock: 'В наличии', one: 'Осталась одна' }
+    };
+
     function productLookup() {
       const pricing = page === 'prices';
       const state = pricing ? priceSearch : pairSearch;
       // Для подбора берём весь каталог Б/У независимо от вида шины.
       const rows = catalogRows(pricing ? priceSearch.source : 'used');
-      const filters = pricing ? { all: 'Все цены', changed: 'Изменены вручную', missing: 'Уточнить цену' } : { all: 'Все шины', stock: 'В наличии', one: 'Осталась одна' };
+      const filters = lookupFilters[page];
       main.innerHTML = `
         ${moreHeading(pricing ? 'Управление ценами' : 'Найти пару')}
         <div class="stack">
@@ -2780,12 +3136,13 @@
         box.innerHTML = results.slice(0, limit).map(t => productLine(t, pricing)).join('') || empty('search', 'Ничего не найдено');
         $('#lookup-next').hidden = results.length <= limit;
       }
-      $('#lookup').oninput = event => { state.query = event.target.value; limit = 30; render(); };
-      $('#selection').onchange = event => { state.filter = event.target.value; limit = 30; render(); };
+      $('#lookup').oninput = event => { searchPending = true; state.query = event.target.value; limit = 30; render(); };
+      $('#selection').onchange = event => { searchPending = true; state.filter = event.target.value; limit = 30; render(); };
       if (pricing) {
         main.querySelector('.segments').onclick = event => {
           const source = event.target.closest('[data-option]')?.dataset.option;
           if (!source || source === priceSearch.source) return;
+          rememberSearch();
           priceSearch.source = source;
           productLookup();
         };
@@ -2922,7 +3279,7 @@
     function logAction(kind, title, detail, archived = []) {
       const entry = { kind, title, detail, by: currentUser.name, ts: Date.now() };
       const history = [entry, ...archived, ...read('wc_activity', [])];
-      save('wc_activity', history.slice(0, 2000));
+      if (save('wc_activity', history.slice(0, 2000))) updateBell();
     }
 
     function oldCreationEvents() {
@@ -2965,6 +3322,124 @@
         last = entry.st;
       }
       return entries;
+    }
+
+    const alertsKey = personalKey('alerts');
+    const readKey = personalKey('lastRead');
+    const promKey = currentUser.jobKey === 'wc_job' ? 'wc_prom_alerts' : personalKey('prom_alerts');
+    const promAlerts = { orders: 'Новые заказы', chat: 'Сообщения покупателей', reviews: 'Новые отзывы' };
+    const alertTargets = {
+      move:'transfers', issue:'transfers', ship:'ships', chat:'chat', prom:'prom', tracking:'tracking',
+      prices:'prices', imports:'imports', notebook:'notebook', staff:'admin', access:'access'
+    };
+    const alertGroups = [
+      ['Заявки и сообщения', ['move','issue','ship','chat','tracking']],
+      ['PROM.ua', ['prom']],
+      ['Прочее', ['prices','imports','notebook','staff','access']]
+    ];
+    const alertLabels = {...auditTypes, chat:'Чат сотрудников', prom:'Уведомления PROM.ua', prices:'Изменения цен'};
+    let alertPrefs = read(alertsKey, {});
+    let lastRead = read(readKey, null);
+    if (lastRead == null) {
+      lastRead = Date.now();
+      save(readKey, lastRead);
+    }
+
+    function alertSettings() {
+      const box = $('#preferences');
+      const promPrefs = read(promKey, {});
+      function toggle(key, label, enabled, prom = false) {
+        return `<label class="between pm-switch">${label}
+          <input type="checkbox" role="switch" name="${key}" ${prom ? 'data-prom' : ''} ${enabled ? 'checked' : ''}>
+        </label>`;
+      }
+      box.innerHTML = alertGroups.map(([title, keys]) => {
+        const visible = keys.filter(key => canUse(alertTargets[key]));
+        if (!visible.length) return '';
+        return `<section><h2 class="menu-heading">${title}</h2><div class="panel alert-options">
+          ${visible.map(key => toggle(key, alertLabels[key], alertPrefs[key] !== false)).join('')}
+          ${visible.includes('prom') ? `<div id="prom-options" ${alertPrefs.prom === false ? 'hidden' : ''}>
+            ${Object.entries(promAlerts).map(([key,label]) => toggle(key, label, promPrefs[key] !== false, true)).join('')}
+          </div>` : ''}
+        </div></section>`;
+      }).join('') || empty('bell', 'Нет доступных уведомлений');
+      box.onchange = ({target}) => {
+        if (target.hasAttribute('data-prom')) {
+          if (!save(promKey, {...read(promKey, {}), [target.name]:target.checked})) target.checked = !target.checked;
+          return;
+        }
+        // После включения не показываем пропущенные за время паузы события.
+        const next = {...alertPrefs, [target.name]:target.checked ? Date.now() : false};
+        if (!save(alertsKey, next)) {
+          target.checked = !target.checked;
+          return;
+        }
+        alertPrefs = next;
+        if (target.name === 'prom') $('#prom-options').hidden = !target.checked;
+        updateBell();
+        if (target.name === 'chat') syncChat();
+      };
+    }
+
+    function notifications() {
+      const entries = [];
+      function add(event, ref) {
+        const {kind, ts} = event;
+        const since = alertPrefs[kind];
+        if (!Object.hasOwn(alertTargets, kind) || !canUse(alertTargets[kind])) return;
+        if (!Number.isFinite(ts) || since === false || ts <= (since || 0)) return;
+        entries.push({...event, ref});
+      }
+      for (const list of Object.values(lists)) {
+        if (!canUse(list === lists.ships ? 'ships' : 'transfers')) continue;
+        for (const item of list.rows) {
+          for (const entry of recordEvents(item)) add(entry, list.prefix + '|' + item.id);
+        }
+      }
+      for (const event of read('wc_activity', [])) add(event);
+      // Системные сообщения чата уже учтены в истории заявок.
+      for (const msg of messages) {
+        if (msg.kind === 'event' || msg.author === currentUser.name || !visibleMessage(msg)) continue;
+        add({kind:'chat', ts:msg.ts, title:msg.author || 'Чат', detail:messageText(msg)});
+      }
+      return entries.sort((a,b) => b.ts - a.ts).slice(0, 100);
+    }
+
+    const bell = $('#bell');
+    bell.innerHTML = icon('bell', 23) + '<span hidden></span>';
+    bell.onclick = showNotifications;
+    function updateBell(entries = notifications()) {
+      const count = entries.filter(event => event.ts > lastRead).length;
+      const badge = bell.querySelector('span');
+      badge.hidden = !count;
+      badge.textContent = count > 99 ? '99+' : String(count);
+      bell.setAttribute('aria-label', count ? `Уведомления, непрочитанных ${count}` : 'Уведомления');
+    }
+
+    function showNotifications() {
+      const entries = notifications();
+      const rows = entries.map(({kind, title, detail, by, ts}, i) => `
+        <button class="row alert-row ${ts > lastRead ? 'unread' : ''}" data-alert="${i}">
+          ${symbol(auditIcons[kind] || 'chat')}
+          <span class="grow"><b>${escapeHtml(title)}</b><span>${escapeHtml(detail)}</span>
+            <small class="between"><span>${escapeHtml(by || alertLabels[kind])}</span><time>${formatTime(ts)}</time></small>
+          </span>
+        </button>`).join('');
+      openDialog('Уведомления', `<div id="alert-list">
+        <button class="link" id="alert-settings">${icon('sliders',17)}Настроить уведомления</button>
+        ${rows || empty('bell', 'Уведомлений пока нет')}</div>`);
+      if (entries[0]?.ts > lastRead && save(readKey, entries[0].ts)) lastRead = entries[0].ts;
+      updateBell(entries);
+      $('#alert-list').onclick = event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        const item = entries[button.dataset.alert];
+        if (item?.ref && findRecord(item.ref).item) return viewRecord(item.ref);
+        dialog.close();
+        if (item) return navigate(alertTargets[item.kind]);
+        navigate('settings');
+        if (page === 'settings') settings('alerts');
+      };
     }
 
     function activity() {
@@ -3517,6 +3992,11 @@
       if (shortage !== -1) return notify('На складе «' + stockLocations[shortage] + '» не хватает шин');
       if (!save(list.key, rows)) return false;
       Object.assign(tire, balance);
+      if (tire.source === 'used') {
+        for (const linked of catalogs.fresh.rows || []) {
+          if (linked.stockOwner === tire) copyBalance(linked, tire);
+        }
+      }
       return true;
     }
 
@@ -3548,9 +4028,11 @@
       const item = { id, ...fields, qty, note, status: 'new', hist: [], createdAt: Date.now(),
         createdBy: currentUser.name, createdByKey: currentUser.jobKey };
       if (tire) {
-        item.catalog = tire.source;
-        item.tireIndex = tire.index;
-        item.sku = tire.sku;
+        const owner = tire.stockOwner || tire;
+        item.catalog = owner.source;
+        item.tireIndex = owner.index;
+        item.sku = owner.sku;
+        if (tire.stockOwner) item.priceCatalog = tire.source;
         if (unassigned) item.unassigned = true;
         if (!tire.sku) item.description = tire.description;
       }
@@ -3629,7 +4111,10 @@
       if (status !== item.status) {
         updated.statusAt = entry.ts;
         if (item.kind === 'issue' && status === 'issued') {
-          updated.unitPrice = recordTire(item)?.price ?? null;
+          const owner = recordTire(item);
+          const product = owner && item.priceCatalog === 'fresh'
+            ? catalogRows('fresh').find(tire => tire.stockOwner === owner) : owner;
+          updated.unitPrice = product?.price ?? null;
         }
       }
       if (!saveRecord(list, list.rows.map(row => row === item ? updated : row), updated)) return;
@@ -3650,6 +4135,7 @@
       if (!save('wc_ships', shipments.filter(row => row !== item))) return;
       logAction('ship', 'Отправка удалена', item.id + '\n' + item.name, recordEvents(item, oldCreationEvents().get(item.id)));
       shipments.splice(shipments.indexOf(item), 1);
+      updateBell();
       dialog.close();
       navigate(page);
     }
@@ -3757,6 +4243,7 @@
         const body = await response.text();
         if (body !== lastResponse) {
           messages = Object.values(JSON.parse(body) || {}).sort((a, b) => a.ts - b.ts);
+          updateBell();
           lastResponse = body;
           if (page === 'chat') renderMessages();
           if (page === 'home') renderRecent();
@@ -3778,7 +4265,9 @@
       if (!canUse('chat')) return;
       if (!chatUrl || document.hidden) return;
       if (page === 'chat' || page === 'home') fetchMessages();
-      if (page === 'chat') pollTimer = setInterval(fetchMessages, 4000);
+      if (page === 'chat' || alertPrefs.chat !== false) {
+        pollTimer = setInterval(fetchMessages, page === 'chat' ? 4000 : 20000);
+      }
     }
 
     async function postToChat(kind, text, ref) {
@@ -3805,6 +4294,7 @@
     }
 
     function logEvent(list, item, text) {
+      updateBell();
       return postToChat('event', text, { t: list.prefix, id: item.id, label: recordTitle(item) });
     }
 
@@ -3839,8 +4329,6 @@
         analytics: ['Аналитика', 'chart', 'Пока нет данных'],
         settings: ['Настройки', 'sliders']
       };
-      const alerts = { orders: 'Новые заказы', chat: 'Сообщения покупателей', reviews: 'Новые отзывы' };
-      const preferencesKey = 'wc_prom_alerts';
 
       function menuItem(key) {
         const [label, glyph] = sections[key];
@@ -3886,8 +4374,14 @@
           return;
         }
 
-        const prefs = read(preferencesKey, {});
-        content.innerHTML = `<h2 id="pm-title">Уведомления</h2>` + Object.entries(alerts).map(([name, label]) =>
+        if (alertPrefs.prom === false) {
+          content.innerHTML = `<h2 id="pm-title">Уведомления</h2><p class="muted">Уведомления PROM.ua отключены.</p>
+            <button id="pm-enable" class="link">Настроить уведомления</button>`;
+          $('#pm-enable').onclick = () => { navigate('settings'); settings('alerts'); };
+          return;
+        }
+        const prefs = read(promKey, {});
+        content.innerHTML = `<h2 id="pm-title">Уведомления</h2>` + Object.entries(promAlerts).map(([name, label]) =>
           `<label class="between pm-switch">${label}
             <input type="checkbox" role="switch" name="${name}" ${prefs[name] !== false ? 'checked' : ''}>
           </label>`).join('');
@@ -3899,8 +4393,8 @@
         if (button?.dataset.key) showSection(button.dataset.key);
       };
       content.onchange = ({target}) => {
-        const prefs = read(preferencesKey, {});
-        if (!save(preferencesKey, {...prefs, [target.name]: target.checked})) target.checked = !target.checked;
+        const prefs = read(promKey, {});
+        if (!save(promKey, {...prefs, [target.name]: target.checked})) target.checked = !target.checked;
       };
       $('[data-pm="alerts"]').onclick = () => openDialog('Уведомления', empty('bell', 'Новых уведомлений нет'));
       showSection('orders');
@@ -4791,12 +5285,13 @@
       more, profile, admin, photos: tirePhotos, used: tireCatalog, fresh: tireCatalog,
       activity, prices: productLookup, pairing: productLookup, imports: importPage, statistics,
       waybill: waybillPage, prom: promPage, notebook: notebook.page,
-      tracking: trackingPage, staffStats: staffStatsPage, access: accessPage };
+      tracking: trackingPage, staffStats: staffStatsPage, access: accessPage, settings, searchHistory };
     const navIcons = { transfers: 'move', ships: 'ship' };
     $('nav').innerHTML = Object.entries(tabs).map(([key, label]) =>
       `<button class="row" data-page="${key}">${icon(navIcons[key] || key)}${label}</button>`).join('');
 
     function navigate(next) {
+      rememberSearch();
       if (!canUse(next)) next = 'more';
       if (page === 'waybill' && waybillChanged && !confirm('Закрыть форму и очистить данные ТТН?')) return;
       waybillChanged = false;
@@ -4810,7 +5305,7 @@
       $('#avatar').textContent = initials();
       main.className = 'container';
       main.dataset.screen = page;
-      main.classList.toggle('narrow', ['admin', 'profile', 'photos', 'tracking'].includes(page));
+      main.classList.toggle('narrow', ['admin', 'profile', 'photos', 'tracking', 'settings', 'searchHistory'].includes(page));
       main.classList.toggle('chat', page === 'chat');
       pages[page]();
       window.scrollTo(0, 0);
@@ -4837,16 +5332,23 @@
       const button = event.target.closest('button');
       if (!button || button.disabled) return;
       const data = button.dataset;
-      if (data.page) return navigate(data.page);
+      if (button.id === 'quick-stock') return openDialog('Проверить наличие', `<div class="quick-catalogs">${stockButtons()}</div>`);
+      if (data.page) {
+        if (dialog.open && dialog.contains(button)) dialog.close();
+        return navigate(data.page);
+      }
       if (data.tireKind) {
+        searchPending = true;
         inventory.kind = data.tireKind;
         return renderTires();
       }
       if (data.clearFilter) {
+        searchPending = true;
         delete inventory.filters[data.clearFilter];
         return renderTires();
       }
       if (data.copyTire !== undefined || data.moveTire !== undefined) {
+        rememberSearch();
         const source = button.closest('[data-source]').dataset.source;
         const tire = catalogRows(source)[Number(data.copyTire ?? data.moveTire)];
         return data.copyTire !== undefined ? copyTire(tire) : openTireMove(tire);
@@ -4889,6 +5391,7 @@
 
     main.addEventListener('input', ({ target }) => {
       if (target.id === 'tire-search') {
+        searchPending = true;
         inventory.query = target.value;
         return renderTires();
       }
@@ -4902,15 +5405,31 @@
 
     // Остатки и права могли измениться в соседней вкладке.
     window.addEventListener('storage', ({ key }) => {
+      if (key === quickKey && page === 'home') dashboard();
+      if (key === searchesKey && page === 'searchHistory') searchHistory();
+      if (key === readKey) lastRead = read(readKey, lastRead);
+      if (key === alertsKey) {
+        alertPrefs = read(alertsKey, {});
+        syncChat();
+      }
+      if (page === 'settings') {
+        if (key === quickKey && $('[data-edit]')) quickSettings();
+        if ((key === alertsKey || key === promKey) && $('.alert-options')) alertSettings();
+      }
+      if (key === 'wc_msgs' && !chatUrl) {
+        messages = read(key, []);
+        if (page === 'chat') renderMessages();
+        if (page === 'home') renderRecent();
+      }
       if (key?.startsWith('wc_stock_')) {
         const source = key.slice('wc_stock_'.length);
         if (!Object.hasOwn(catalogs, source)) return;
         useStockFile(source);
         if (dialog.open && $('#move-tire, #edit-price, #record, #tire-filters')) dialog.close();
-        if ([source, 'prices', 'pairing', 'imports'].includes(page)) pages[page]();
+        if ([source, 'prices', 'pairing', 'imports'].includes(page) || (source === 'used' && page === 'fresh')) pages[page]();
       }
       if (key === 'wc_activity' && page === 'activity') activity();
-      if ((['wc_trs','wc_ships'].includes(key) || key?.startsWith('wc_notebook_')) && page === 'staffStats') staffStatsPage();
+      if (key?.startsWith('wc_notebook_') && page === 'staffStats') staffStatsPage();
       if (key?.startsWith('wc_notebook_')) notebook.refresh();
       if (key === 'wc_active_user' || key === 'wc_team' || key === 'wc_access' || key?.startsWith('wc_job')) {
         location.reload();
@@ -4942,6 +5461,10 @@
         }
         if (page === 'home') dashboard();
       }
+      if (page === 'staffStats' && (key === lists.transfers.key || key === lists.ships.key)) {
+        $('#cr-sort').dispatchEvent(new Event('change'));
+      }
+      if ([readKey, alertsKey, 'wc_msgs', 'wc_activity', lists.transfers.key, lists.ships.key].includes(key)) updateBell();
     });
     // На части телефонов клавиатура уменьшает только видимую область страницы.
     function syncKeyboard() {
@@ -4954,6 +5477,7 @@
     }
     window.visualViewport?.addEventListener('resize', syncKeyboard);
     document.addEventListener('visibilitychange', syncChat);
+    updateBell();
     navigate('home');
   </script>
   <script type="application/json" id="tire-data">
