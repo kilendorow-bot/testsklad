@@ -1071,7 +1071,7 @@
     .nb-sums .link { color: #9e5707; }
     .nb-saved { background: #effaf4; box-shadow: inset 4px 0 #1e9262; }
     [data-nb="next"] { margin-top: 16px; width: 100%; }
-    .nb-metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .nb-metrics { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 14px; }
     .nb-metrics > div { padding: 18px 20px; }
     .nb-metrics b { display: block; font-size: clamp(20px, 2.1vw, 28px); margin-top: 4px; }
     .nb-report { display: grid; grid-template-columns: 1.1fr 1fr; align-items: start; gap: 16px; }
@@ -4443,7 +4443,7 @@
       const rowCount = n => counted(n, 'запись', 'записи', 'записей');
       const noStaff = 'Без сотрудника';
       const dateKey = d => [d.getFullYear(), String(d.getMonth()+1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
-      const state = { sheet: 'sent', stats: false, scope: 'all', view: 'staff', check: false,
+      const state = { sheet: 'sent', stats: false, scope: 'all', view: 'staff',
         person: '', query: '', range: 'all', from: '', to: '', limit: 40 };
       let imported, rows, people, results;
 
@@ -4490,6 +4490,33 @@
         return text.split('+').reduce((n, x) => n + Number(x), 0);
       }
 
+      // В тетради рядом с количеством встречаются пометки о комплекте, брони и цене.
+      function wheelCount(value) {
+        const text = String(value ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+        const actual = text.match(/^\d+\s*(?:шт\.?)? по факту (\d+)(?:\s*шт\.?)?$/);
+        if (actual) return Number(actual[1]);
+        const part = text.match(/^(\d+)\s*(?:шт\.?\s*)?(?:из|с) (\d+)$/);
+        if (part) return Number(part[1]) <= Number(part[2]) ? Number(part[1]) : null;
+        const priced = text.match(/^(\d+)\s*[*×]\s*\d+(?:[.,]\d{1,2})?(?:\s*грн\.?)?$/);
+        if (priced) return Number(priced[1]);
+        const count = text.replace(/\s*(?:нам|наше|на дисках|(?:с|из) комплекта|бронь \d+)$/, '');
+        return quantity(count.replace(/ и /g, '+'));
+      }
+
+      function counters() {
+        return {entries: 0, qty: 0, known: 0, missing: 0};
+      }
+
+      function increment(group, row) {
+        group.entries++;
+        if (row.count != null) {
+          group.known++;
+          group.qty += row.count;
+        } else if (row.key !== 'storage') {
+          group.missing++;
+        }
+      }
+
       function prepare(key, record) {
         const {id, o, p, extra, extras = [], ...values} = record;
         const other = [...extras];
@@ -4500,7 +4527,7 @@
         const day = validDate(values.date);
         const text = [id, ...Object.values(values), ...other.flat(), person, displayDate(values.date)].join(' ');
         const check = metrics[key].some(n => values[n] != null && amount(values[n]) == null);
-        return { id, key, values, extras: other, person, day, search: searchable(text), count: quantity(values.qty), check };
+        return { id, key, values, extras: other, person, day, search: searchable(text), count: wheelCount(values.qty), check };
       }
 
       function loadRows() {
@@ -4535,7 +4562,7 @@
         const source = key === 'all' ? sheetKeys.flatMap(k => rows[k]) : rows[key];
         return source.filter(r =>
           (!state.person || state.person === r.person) && (!from || r.day >= from) &&
-          (!to || (r.day && r.day <= to)) && (!state.check || r.check) && terms.every(term => r.search.includes(term)));
+          (!to || (r.day && r.day <= to)) && terms.every(term => r.search.includes(term)));
       }
 
       function option(value, title, selected) {
@@ -4576,7 +4603,6 @@
             <label>По<input type="date" id="nb-to" value="${to}"></label>
           </div>
           <div class="between nb-caption"><b id="nb-count" aria-live="polite"></b>
-            ${state.check ? '<button class="link" data-nb="all-amounts">Показать все суммы</button>' : ''}
             <button class="link" data-nb="reset">Сбросить фильтры</button></div>
           <div id="nb-body"></div>
           <button class="button outline" data-nb="next" hidden>Показать ещё</button>
@@ -4628,13 +4654,9 @@
         const keys = state.scope === 'all' ? sheetKeys : [state.scope];
         const staff = new Map(), totals = {};
         const names = {advance:'Предоплата', cod:'Наложка', total:'По заказам', paid:'Оплата', theirDebt:'Их долг', ourDebt:'Наш долг'};
-        function counters() { return {entries: 0, qty: 0, known: 0}; }
-        function increment(group, row) {
-          group.entries++;
-          if (row.count != null) { group.known++; group.qty += row.count; }
-        }
         const all = counters();
-        for (const key of keys) totals[key] = { ...counters(), sums:{}, skipped: 0 };
+        let skipped = false;
+        for (const key of keys) totals[key] = { ...counters(), sums:{} };
         for (const row of items) {
           const {key,person,values} = row;
           if (!staff.has(person)) staff.set(person, {all:counters()});
@@ -4648,29 +4670,29 @@
             const raw = values[field];
             if (raw == null || raw === '') continue;
             const sum = amount(raw);
-            if (sum === null) { totals[key].skipped++; continue; }
+            if (sum === null) { skipped = true; continue; }
             const sums = totals[key].sums;
             sums[field] = (sums[field] || 0) + Math.round(sum * 100);
           }
         }
-        const quantityText = group => group?.known ? tireCount(group.qty) : 'Нет количества';
+        const summary = group => rowCount(group.entries) + (group.known ? ', ' + tireCount(group.qty) : '');
         const order = [...staff].sort(([a,x],[b,y]) => a === noStaff ? 1 : b === noStaff ? -1 : y.all.entries - x.all.entries);
         const line = (person, group) => `<details class="nb-person">
           <summary class="row"><span class="avatar">${person === noStaff ? icon('user',18) : esc(initials(person))}</span>
-            <span class="grow"><b>${esc(person)}</b><small>${rowCount(group.all.entries)}, ${quantityText(group.all).toLowerCase()}</small>
+            <span class="grow"><b>${esc(person)}</b><small>${summary(group.all)}</small>
               <span class="nb-bar"><span style="width:${100 * group.all.entries / all.entries}%"></span></span>
             </span>${icon('next',17)}</summary>
           ${keys.filter(k => group[k]).map(k => `<button class="between nb-drill" data-drill="${k}" data-person="${esc(person)}">
-            <span>${sheets[k].title}</span><small>${rowCount(group[k].entries)}, ${quantityText(group[k]).toLowerCase()}</small>${icon('next',15)}
+            <span>${sheets[k].title}</span><small>${summary(group[k])}</small>${icon('next',15)}
           </button>`).join('')}
           <button class="link" data-nb="personal" data-person="${esc(person)}">Оплаты и долги ${icon('arrow',15)}</button>
         </details>`;
-        const missing = all.entries - all.known;
-        const skipped = Object.values(totals).reduce((n,x) => n+x.skipped,0);
+        const metricsList = [['Записей', all.entries]];
+        if (all.known || all.missing) metricsList.push(['Колёс', all.known ? all.qty : 'Нет данных']);
+        metricsList.push(['Сотрудников', staff.size - Number(staff.has(noStaff))]);
         return `<div class="stack">
           <div class="nb-metrics">
-            ${[['Записей', all.entries], ['Колёс', all.known ? all.qty : 'Нет данных'],
-               ['Сотрудников', staff.size - Number(staff.has(noStaff))]].map(([title,n]) =>
+            ${metricsList.map(([title,n]) =>
               `<div class="panel"><small>${title}</small><b>${Number.isFinite(n) ? numberFormat.format(n) : n}</b></div>`).join('')}
           </div>
           <div class="panel nb-report-tabs">
@@ -4684,12 +4706,10 @@
                 const {sums} = totals[k];
                 return `<div class="nb-sums">
                   <button class="row" data-drill="${k}">${icon(sheets[k].glyph,18)}<span class="grow">${sheets[k].title}</span>${icon('next',16)}</button>
-                  <small>${rowCount(totals[k].entries)}, ${quantityText(totals[k]).toLowerCase()}</small>
+                  <small>${summary(totals[k])}</small>
                   ${metrics[k].map(f => `<div class="between"><span>${names[f]}</span><b>${sums[f] == null ? 'Нет данных' : money(sums[f]/100)}</b></div>`).join('')}
-                  ${totals[k].skipped ? `<button class="link" data-drill="${k}" data-check>Проверить суммы (${totals[k].skipped})</button>` : ''}
                 </div>`;
               }).join('')}
-              ${missing ? `<p class="muted">Без точного количества колёс ${rowCount(missing)}.</p>` : ''}
               ${skipped ? '<p class="muted">Суммы, которые нужно проверить, в итог не входят.</p>' : ''}
             </div>
           </div>
@@ -4697,7 +4717,7 @@
       }
 
       function reset() {
-        Object.assign(state, {query:'', person:'', range:'all', scope:'all', from:'', to:'', check:false});
+        Object.assign(state, {query:'', person:'', range:'all', scope:'all', from:'', to:''});
       }
 
       function click(event) {
@@ -4720,7 +4740,6 @@
         }
         if (nb === 'add') return edit(state.stats && state.scope !== 'all' ? state.scope : state.sheet);
         if (nb === 'stats') {
-          state.check = false;
           state.view = 'staff';
           state.stats = !state.stats;
           if (!state.stats && state.scope !== 'all') state.sheet = state.scope;
@@ -4729,12 +4748,10 @@
           state.person = person;
           state.view = 'money';
         } else if (drill) {
-          state.check = btn.hasAttribute('data-check');
           state.stats = false;
           state.sheet = drill;
           if (person) state.person = person;
-        } else if (nbSheet) { state.sheet = nbSheet; state.check = false; }
-        else if (nb === 'all-amounts') state.check = false;
+        } else if (nbSheet) state.sheet = nbSheet;
         else if (nb === 'reset') reset();
         else return;
         render();
@@ -4747,10 +4764,6 @@
             if (state.stats) state.scope = target.value;
             else {
               state.sheet = target.value;
-              if (state.check) {
-                state.check = false;
-                return render();
-              }
               for (const button of main.querySelectorAll('[data-nb-sheet]')) {
                 button.setAttribute('aria-pressed', button.dataset.nbSheet === state.sheet);
               }
@@ -4917,8 +4930,9 @@
               if (!data[node.name]) return invalid(node.name,'Заполните поле');
             }
           }
-          if (data.qty && data.qty !== initial.qty && !(quantity(data.qty) > 0 && quantity(data.qty) <= 99999)) {
-            return invalid('qty','Укажите количество целым числом');
+          if (data.qty && data.qty !== initial.qty) {
+            const count = wheelCount(data.qty);
+            if (!count || count > 99999) return invalid('qty','Проверьте количество колёс');
           }
           for (const name of amounts) {
             if (data[name] && data[name] !== initial[name] &&
@@ -4975,7 +4989,7 @@
       }
 
       return {
-        page: pageView, employee, displayDate, dateKey, sheets, noStaff,
+        page: pageView, employee, displayDate, dateKey, sheets, noStaff, counters, increment,
         entries() { loadRows(); return sheetKeys.flatMap(k => rows[k]); },
         refresh() { if (page === 'notebook') pageView(); }
       };
@@ -5190,7 +5204,7 @@
           <div class="panel cr-list" id="cr-list"></div>
           <button id="cr-next" class="button outline">Показать ещё</button>
         </div>`;
-      const blank = () => ({entries:0,qty:0,missing:0,made:0,done:0,revenue:0,unpriced:0,
+      const blank = () => ({...notebook.counters(),made:0,done:0,revenue:0,unpriced:0,
         move:0,ship:0,issue:0,units:0,sheets:{}});
       function draw() {
         const keep = dateFilter(staffPeriod);
@@ -5205,12 +5219,9 @@
         for (const row of records) {
           if (!keep(row.day)) continue;
           const person = stats(row.person, row.values.staffKey);
-          const section = person.sheets[row.key] ??= {entries:0,qty:0,missing:0};
-          for (const group of [person,section]) {
-            group.entries++;
-            if (row.count == null) group.missing++;
-            else group.qty += row.count;
-          }
+          const section = person.sheets[row.key] ??= notebook.counters();
+          notebook.increment(person, row);
+          notebook.increment(section, row);
         }
         function countApplication(item, shipping) {
           if (item.status === 'draft') return;
@@ -5252,7 +5263,7 @@
         paginate(rows,p => {
           const ratio = p[sort === 'name' ? 'entries' : sort]/max;
           const parts = Object.entries(p.sheets).map(([key,values]) =>
-            `<div class="between"><span>${notebook.sheets[key].title}</span><b>${counted(values.entries,'строка','строки','строк')}${values.entries === values.missing ? '' : ', ' + tireCount(values.qty)}</b></div>`).join('');
+            `<div class="between"><span>${notebook.sheets[key].title}</span><b>${counted(values.entries,'строка','строки','строк')}${values.known ? ', ' + tireCount(values.qty) : ''}</b></div>`).join('');
           return `<details class="cr-staff">
             <summary class="row">${employeeAvatar(p)}
               <span class="grow"><b>${html(p.name)}</b>
@@ -5263,7 +5274,6 @@
             </summary>
             <div class="cr-breakdown">
               <div class="cr-detail"><h3>И-НЕТ тетрадь</h3>${parts || '<small>Нет записей</small>'}
-                ${p.missing ? `<small>Без точного количества колёс ${counted(p.missing,'строка','строки','строк')}</small>` : ''}
               </div>
               <div class="cr-detail"><h3>Заявки</h3>
                 ${[['Создано',p.made],['Перемещено',p.move],['Отправлено',p.ship],['Выдано клиентам',p.issue],
