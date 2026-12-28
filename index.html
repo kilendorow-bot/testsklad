@@ -1164,6 +1164,85 @@
       #nb-form .pair { grid-template-columns: minmax(0, 1fr); }
     }
 
+    /* Сотрудники и права доступа */
+    #switch-user { width: 100%; margin-top: 16px; }
+    .cr-heading { flex-wrap: wrap; }
+    .cr-tools { display: grid; grid-template-columns: minmax(0,1fr) 235px 192px; gap: 12px; }
+    .cr-tools > *, .cr-metrics > *, .cr-access > *, .cr-breakdown > * { min-width: 0; }
+    #cr-dates { max-width: 480px; width: 100%; margin-left: auto; }
+    #cr-dates input, #cr-edit input { max-width: 100%; min-width: 0; }
+    .cr-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+    .cr-metrics > div { padding: clamp(14px,1.6vw,20px); }
+    .cr-metrics b { display: block; font-size: clamp(18px,2vw,26px); margin-top: 5px; overflow-wrap: anywhere; }
+    .cr-revenue { margin-top: 14px; font-size: 16px; flex-wrap: wrap; }
+    .cr-revenue b { color: #157448; }
+    .cr-list { overflow: hidden; }
+    .cr-list .empty { min-height: 232px; padding-inline: 12px; text-align: center; }
+    .cr-staff > summary {
+      width: 100%;
+      padding: 16px clamp(14px,1.7vw,24px);
+      gap: 14px;
+      cursor: pointer;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+    .cr-staff + .cr-staff { border-top: 1px solid var(--line); }
+    .cr-staff small {
+      display: block;
+      margin-top: 4px;
+      font-weight: 400;
+      overflow-wrap: anywhere;
+    }
+    .cr-end { text-align: right; max-width: 40%; }
+    .cr-staff summary > svg { color: var(--muted); }
+    .cr-staff .avatar { color: #49525d; }
+    .cr-staff > summary::-webkit-details-marker { display: none; }
+    .cr-staff .nb-bar { max-width: 480px; }
+    .cr-staff[open] summary > svg { transform: rotate(90deg); }
+    .cr-breakdown { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 20px 18px; }
+    .cr-detail { background: var(--paper); border-radius: 12px; padding: 14px; font-size: 14px; }
+    .cr-detail h3 { font-size: 15px; margin: 0 0 8px; }
+    .cr-detail .between { padding-block: 5px; flex-wrap: wrap; }
+    .cr-detail .between b { overflow-wrap: anywhere; }
+    #cr-edit .button { padding-inline: 12px; font-size: 14px; }
+    .cr-access { display: grid; grid-template-columns: minmax(255px, 32%) 1fr; gap: 18px; align-items: start; }
+    .cr-access > .panel { position: sticky; top: calc(var(--header) + 12px); overflow-wrap: anywhere; }
+    .cr-access .muted { font-size: 14px; }
+    #cr-rights { --accent: #df0815; }
+    #cr-rights .tool-panel { padding-block: 17px 7px; }
+    .cr-perm { min-height: 62px; padding: 7px 0; font-weight: 500; }
+    .cr-perm + .cr-perm { border-top: 1px solid var(--line); }
+    .cr-perm select { width: min(54%, 245px); font-size: 14px; flex: none; }
+    .cr-save { padding: 10px; position: sticky; bottom: calc(var(--footer) + 8px); box-shadow: 0 3px 14px #141c2812; }
+    .cr-save .button { padding-inline: 8px; }
+    @media (hover:hover) {
+      .cr-staff > summary:hover { background: #f9fafb; }
+    }
+    @media (max-width: 880px) {
+      .cr-tools { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+      .cr-tools .search { grid-column: 1/-1; }
+      .cr-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+      .cr-access { grid-template-columns: minmax(0,1fr); gap: 14px; }
+      .cr-access > .panel { position: static; }
+      .cr-breakdown { grid-template-columns: minmax(0,1fr); }
+    }
+    @media (max-width: 610px) {
+      .cr-heading h1 { font-size: clamp(19px,5.1vw,23px); }
+      .cr-metrics > div { padding: 12px; }
+      .cr-metrics small { font-size: 12px; }
+      .cr-staff > summary { padding: 14px 12px; gap: 9px; font-size: 14px; }
+      .cr-staff .avatar { width: 34px; font-size: 12px; }
+      .cr-tools select { font-size: 14px; padding-inline: 8px; }
+      .cr-staff small { font-size: 12px; }
+      .cr-breakdown { padding: 0 10px 12px; }
+      .cr-perm { display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; padding-block: 10px; }
+      .cr-perm select { width: 100%; font-size: 16px; }
+      .cr-save .button { white-space: normal; font-size: 14px; }
+    }
+    @media (max-width: 380px) {
+      .cr-staff .avatar { display: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -1257,6 +1336,8 @@
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => entities[char]);
 
     const icons = {
+      people: 'M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M5 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M16 4a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 5v1',
+      lock: 'M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3',
       notebook: 'M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5zM3 7h4m-4 5h4m-4 5h4M11 8h5m-5 4h5',
       store: 'M3 10l2-7h14l2 7M3 10a3 3 0 0 0 6 0m0 0a3 3 0 0 0 6 0m0 0a3 3 0 0 0 6 0M4 13v8h16v-8M9 21v-5h6v5M9 10l1-7m5 7-1-7',
       star: 'M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3L5.8 21 7 14.2 2 9.3l6.9-1z',
@@ -1382,20 +1463,64 @@
 
     const transfers = loadRecords('wc_trs', 'TR');
     const shipments = loadRecords('wc_ships', 'SH');
-    const currentUser = loadEmployee(read('wc_name', 'Евгений Гринцов'), 'wc_job');
-    const employees = [currentUser];
+    const team = read('wc_team', []);
+    const employees = [loadEmployee(read('wc_name', 'Евгений Гринцов'), 'wc_job'),
+      ...team.filter(user => user.jobKey !== 'wc_job').map(user => loadEmployee(user.name, user.jobKey))];
+    const currentUser = employees.find(user => user.jobKey === read('wc_active_user', 'wc_job')) || employees[0];
+    const accessGroups = {
+      'Работа с заявками': {
+        transfers: 'Перемещения и выдачи', ships: 'Отправки', create: 'Создание заявок', chat: 'Чат сотрудников'
+      },
+      'Основное': { stock: 'Проверить наличие', photos: 'Прописать колесо', pairing: 'Найти пару' },
+      'Работа с клиентами': { waybill: 'Создать ТТН', tracking: 'Отслеживание ТТН', prom: 'Кабинет PROM.ua' },
+      'Для администрации': {
+        activity: 'История действий сотрудников', prices: 'Управление ценами', imports: 'Обновление базы из Excel',
+        statistics: 'Статистика по складам', staffStats: 'Статистика сотрудников', notebook: 'И-НЕТ тетрадь'
+      }
+    };
+    const permissions = Object.assign({}, ...Object.values(accessGroups));
+    let accessRules = read('wc_access', {});
+
+    // Удаляем только данные упразднённого справочника.
+    try {
+      localStorage.removeItem('wc_clients');
+    } catch {
+      notify('Не удалось очистить старую базу клиентов на устройстве');
+    }
+    if (Object.values(accessRules).some(rule => rule && Object.hasOwn(rule, 'customers'))) {
+      for (const rule of Object.values(accessRules)) if (rule) delete rule.customers;
+      save('wc_access', accessRules);
+    }
+
+    function standardPermission(key, role) {
+      if (role === 'admin') return true;
+      if (role === 'manager') return key !== 'staffStats';
+      return ['transfers','ships','chat','stock','photos','pairing'].includes(key);
+    }
+
+    function rolePermission(key, role) {
+      return accessRules[role]?.[key] ?? standardPermission(key, role);
+    }
+
+    function canUse(key, user = currentUser) {
+      if (['admin','access'].includes(key)) return user.role === 'admin';
+      if (['fresh','used'].includes(key)) key = 'stock';
+      if (!Object.hasOwn(permissions, key)) return ['home','more','profile'].includes(key);
+      return accessRules[user.jobKey]?.[key] ?? rolePermission(key, user.role);
+    }
+
     const chatUrl = read('wc_chat_url', '');
     let page = 'home';
 
     function loadEmployee(name, jobKey) {
       const saved = read(jobKey, {});
-      const role = Object.hasOwn(roles, saved.role) ? saved.role : 'admin';
+      const role = Object.hasOwn(roles, saved.role) ? saved.role : jobKey === 'wc_job' ? 'admin' : 'storekeeper';
       const warehouse = role === 'storekeeper' && warehouses.includes(saved.warehouse) ? saved.warehouse : '';
       return { name, jobKey, role, warehouse };
     }
 
-    function canCreate() {
-      return currentUser.role === 'admin' || currentUser.role === 'manager';
+    function canCreate(target = 'transfers') {
+      return canUse('create') && canUse(target);
     }
 
     const timeFormat = new Intl.DateTimeFormat('ru', { hour: '2-digit', minute: '2-digit' });
@@ -1453,19 +1578,19 @@
       const active = { move: 0, issue: 0, ship: 0 };
       const totals = { new: 0, prepared: 0, issued: 0, sent: 0, nuance: 0, notfound: 0 };
 
-      for (const item of transfers) {
+      for (const item of canUse('transfers') ? transfers : []) {
         counts[item.kind]++;
         totals[item.status]++;
         if (item.status !== 'issued') active[item.kind]++;
       }
-      for (const item of shipments) {
+      for (const item of canUse('ships') ? shipments : []) {
         if (item.status === 'draft') continue;
         counts.ship++;
         totals[item.status]++;
         if (item.status !== 'sent') active.ship++;
       }
 
-      const total = counts.ship + transfers.length;
+      const total = counts.ship + counts.move + counts.issue;
       const done = totals.issued + totals.sent;
       const percent = total ? Math.round(done / total * 100) : 0;
       const categories = [
@@ -1476,6 +1601,7 @@
         ['notfound', 'Не найдено', totals.notfound]
       ];
       function stat(kind, title) {
+        if (!canUse(kind === 'ship' ? 'ships' : 'transfers')) return '';
         return `<button class="panel stat" data-list="${kind}">
           <span class="row">${symbol(kind)}<span class="grow">${title}</span>${icon('open', 18)}</span>
           <span class="between"><b>${counts[kind]}</b><small>В работе <strong>${active[kind]}</strong></small></span>
@@ -1519,7 +1645,17 @@
           </section>
         </div>`;
       $('.welcome').prepend(wheel);
-      renderRecent();
+      if (!canUse('chat')) {
+        $('.overview .activity').remove();
+        $('.overview').style.gridTemplateColumns = '1fr';
+      } else renderRecent();
+      const cards = $('.stats');
+      if (cards.children.length < 3) cards.style.gridTemplateColumns = 'repeat(' + (cards.children.length || 1) + ', minmax(0,1fr))';
+      if (!cards.children.length) {
+        $('.section-heading').remove();
+        cards.remove();
+        $('.overview .completion').parentElement.remove();
+      }
     }
 
     // Каждый каталог сохраняет свой поиск и фильтры до перезагрузки страницы.
@@ -2041,17 +2177,19 @@
               <button class="row menu-item" data-page="photos">${symbol('wheel')}Прописать колесо${icon('next')}</button>
               <button class="row menu-item" data-page="pairing">${symbol('pair')}Найти пару${icon('next')}</button>
             </section>
-            ${canCreate() ? `
               <h2 class="menu-heading" id="client-options">Работа с клиентами</h2>
               <section class="panel menu" aria-labelledby="client-options">
                 <button class="row menu-item" data-page="waybill">${symbol('waybill')}Создать ТТН${icon('next')}</button>
+                <button class="row menu-item" data-page="tracking">${symbol('pin')}Отслеживание ТТН${icon('next')}</button>
                 <button class="row menu-item" data-page="prom">${symbol('store')}Кабинет PROM.ua${icon('next')}</button>
-              </section>` : ''}
+              </section>
           </div>
           <div>
             <h2 class="menu-heading" id="admin-options">Для администрации</h2>
             <section class="panel menu tools" aria-labelledby="admin-options">
               <button class="row menu-item" data-page="admin">${symbol('admin')}Админ-панель${icon('next')}</button>
+              <button class="row menu-item" data-page="access">${symbol('lock')}Управление доступом${icon('next')}</button>
+              <button class="row menu-item" data-page="staffStats">${symbol('people')}Статистика сотрудников${icon('next')}</button>
               <button class="row menu-item" data-page="activity">${symbol('history')}История действий сотрудников${icon('next')}</button>
               <button class="row menu-item" data-page="prices">${symbol('price')}Управление ценами${icon('next')}</button>
               <button class="row menu-item" data-page="imports">${symbol('upload')}Обновление базы из Excel${icon('next')}</button>
@@ -2060,6 +2198,19 @@
             </section>
           </div>
         </div>`;
+      if (!canUse('stock')) {
+        $('#availability').remove();
+        $('#stock-menu').remove();
+      }
+      for (const item of main.querySelectorAll('.menu [data-page]')) {
+        if (!canUse(item.dataset.page)) item.remove();
+      }
+      for (const menu of main.querySelectorAll('.menu')) {
+        if (!menu.childElementCount) {
+          menu.previousElementSibling.remove();
+          menu.remove();
+        }
+      }
     }
 
     function moreHeading(title, back = 'more') {
@@ -2167,13 +2318,22 @@
             <input name="employee" autocomplete="name" value="${escapeHtml(currentUser.name)}" required maxlength="80">
           </label>
           <button class="button">Сохранить</button>
-        </form>`;
+        </form>
+        ${employees.length > 1 ? `<button class="button outline" id="switch-user">${icon('people')}Сменить сотрудника</button>` : ''}`;
+      if ($('#switch-user')) $('#switch-user').onclick = switchEmployee;
     }
 
     function saveProfile(data) {
       const name = data.get('employee').trim();
       if (!name) return notify('Укажите имя');
-      if (!save('wc_name', name)) return;
+      if (employees.some(person => person !== currentUser && person.name.toLowerCase() === name.toLowerCase())) return notify('Такое имя уже есть');
+      if (currentUser === employees[0]) {
+        if (!save('wc_name', name)) return;
+      } else {
+        const user = team.find(entry => entry.jobKey === currentUser.jobKey);
+        if (!save('wc_team', team.map(e => e === user ? {...e, name} : e))) return;
+        user.name = name;
+      }
       if (name !== currentUser.name) logAction('staff', 'Смена имени', `Было «${currentUser.name}», теперь «${name}»`);
       currentUser.name = name;
       navigate('profile');
@@ -2181,6 +2341,7 @@
     }
 
     function admin() {
+      if (!canUse('admin')) return navigate('more');
       main.innerHTML = `
         ${moreHeading('Админ-панель')}
         <h2 class="row staff-heading">Сотрудники <span class="staff-count">${employees.length}</span></h2>
@@ -2199,6 +2360,7 @@
     }
 
     function editEmployee(index) {
+      if (!canUse('admin')) return;
       const employee = employees[index];
       const options = Object.entries(roles).map(([key, label]) =>
         `<option value="${key}" ${key === employee.role ? 'selected' : ''}>${label}</option>`);
@@ -2206,6 +2368,8 @@
         <form id="job" class="stack" data-index="${index}">
           <label>Должность<select name="role">${options.join('')}</select></label>
           ${warehouseSelect('warehouse', 'Место работы', employee.warehouse)}
+          ${team.length ? '<button type="button" class="link" id="reset-pin">Изменить PIN</button>' : ''}
+          <button type="button" class="link" id="employee-access">Права сотрудника</button>
           <div class="pair">
             <button type="button" class="button outline" data-action="close">Отмена</button>
             <button class="button">Сохранить</button>
@@ -2215,6 +2379,12 @@
       title.classList.add('row');
       title.insertAdjacentHTML('afterbegin', employeeAvatar(employee));
       const form = $('#job');
+      $('#employee-access').onclick = () => {
+        dialog.close();
+        navigate('access');
+        accessPage(employee.jobKey);
+      };
+      if ($('#reset-pin')) $('#reset-pin').onclick = () => changePin(employee);
       const { role, warehouse } = form.elements;
       function updateWorkplace() {
         const required = role.value === 'storekeeper';
@@ -2227,11 +2397,15 @@
     }
 
     function saveJob(form) {
+      if (!canUse('admin')) return;
       const index = form.dataset.index;
       const employee = employees[index];
       const data = new FormData(form);
       const role = data.get('role');
       if (!Object.hasOwn(roles, role)) return notify('Выберите должность');
+      if (role !== 'admin' && !employees.some(p => p !== employee && p.role === 'admin')) {
+        return notify('В приложении должен остаться хотя бы один администратор');
+      }
       const warehouse = role === 'storekeeper' ? data.get('warehouse') : '';
       if (role === 'storekeeper' && !warehouses.includes(warehouse)) return notify('Выберите склад');
       if (!save(employee.jobKey, { role, warehouse })) return;
@@ -2242,6 +2416,7 @@
       }
       $(`[data-employee="${index}"] small`).textContent = employeeRole(employee);
       dialog.close();
+      if (employee === currentUser) navigate('more');
       notify('Изменения сохранены');
     }
 
@@ -2738,8 +2913,10 @@
     const stamp = ts => fullStamp.format(new Date(ts));
     const money = amount => Number.isFinite(amount) ? amount.toLocaleString('ru') + ' грн' : 'Без цены';
     const auditTypes = { move: 'Перемещения', issue: 'Выдачи', ship: 'Отправки',
-      staff: 'Сотрудники', prices: 'Цены', imports: 'Обновления базы', notebook: 'И-НЕТ тетрадь' };
-    const auditIcons = { move: 'move', issue: 'issue', ship: 'ship', staff: 'user', prices: 'price', imports: 'upload', notebook: 'notebook' };
+      staff: 'Сотрудники', prices: 'Цены', imports: 'Обновления базы', notebook: 'И-НЕТ тетрадь',
+      tracking: 'Отслеживание ТТН', access: 'Управление доступом' };
+    const auditIcons = { move: 'move', issue: 'issue', ship: 'ship', staff: 'user', prices: 'price', imports: 'upload',
+      notebook: 'notebook', tracking: 'pin', access: 'lock' };
 
     // Статусы и создание заявок уже хранятся в самих заявках.
     function logAction(kind, title, detail, archived = []) {
@@ -2809,7 +2986,9 @@
           }
         }
       }
-      const entries = history.filter(e => Number.isFinite(e.ts)).sort((a, b) => b.ts - a.ts);
+      const needed = {move:'transfers', issue:'transfers', ship:'ships', tracking:'tracking',
+        notebook:'notebook', access:'access', prices:'prices', imports:'imports'};
+      const entries = history.filter(e => Object.hasOwn(auditTypes,e.kind) && Number.isFinite(e.ts) && (!needed[e.kind] || canUse(needed[e.kind]))).sort((a,b) => b.ts-a.ts);
       const people = new Set([currentUser.name, ...entries.map(e => e.by).filter(Boolean)]);
       const options = rows => rows.map(([key, name]) => `<option value="${escapeHtml(key)}">${escapeHtml(name)}</option>`).join('');
       main.innerHTML = `
@@ -2995,7 +3174,7 @@
     let waybillChanged = false;
 
     function waybillPage() {
-      if (!canCreate()) return navigate('more');
+      if (!canUse('waybill')) return navigate('more');
       main.innerHTML = `
         ${moreHeading('ТТН Новой почты')}
         <form id="waybill" autocomplete="off">
@@ -3113,7 +3292,7 @@
     }
 
     function previewWaybill(form) {
-      if (!canCreate()) return;
+      if (!canUse('waybill')) return;
       const data = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
       if (!data.recipient && !data.phone && !data.city && !data.product) {
         form.elements.recipient.focus();
@@ -3193,7 +3372,7 @@
       main.innerHTML = `
         <div class="between page-heading">
           <div><h1>${tabs[page]}</h1><p class="muted" id="active-count"></p></div>
-          ${canCreate() ? `<button class="button" data-create="${kind}">${icon('plus', 18)}Создать</button>` : ''}
+          ${canCreate(page) ? `<button class="button" data-create="${kind}">${icon('plus', 18)}Создать</button>` : ''}
         </div>
         <div class="record-bar">
           <div class="search">${icon('search', 20)}
@@ -3280,7 +3459,7 @@
     }
 
     function newRecord(kind) {
-      if (!canCreate()) return;
+      if (!canCreate(kind === 'ship' ? 'ships' : 'transfers')) return;
       const shipping = kind === 'ship';
       const route = shipping ? warehouseSelect('from', 'Склад') : `
         ${operationSwitch}
@@ -3342,7 +3521,7 @@
     }
 
     function createRecord(kind, data, tire) {
-      if (!canCreate()) return;
+      if (!canCreate(kind === 'ship' ? 'ships' : 'transfers')) return;
       const shipping = kind === 'ship';
       const list = shipping ? lists.ships : lists.transfers;
       const unassigned = tire && data.get('from') === 'unassigned';
@@ -3366,7 +3545,8 @@
       const fields = shipping
         ? { warehouse: from, name: product, ttn: data.get('ttn').trim() }
         : { kind, from, to, client, wheel: product };
-      const item = { id, ...fields, qty, note, status: 'new', hist: [], createdAt: Date.now(), createdBy: currentUser.name };
+      const item = { id, ...fields, qty, note, status: 'new', hist: [], createdAt: Date.now(),
+        createdBy: currentUser.name, createdByKey: currentUser.jobKey };
       if (tire) {
         item.catalog = tire.source;
         item.tireIndex = tire.index;
@@ -3405,6 +3585,7 @@
 
     function viewRecord(ref) {
       const { list, item } = findRecord(ref);
+      if (!canUse(list === lists.ships ? 'ships' : 'transfers')) return notify('Нет доступа к заявке');
       if (!item) return notify('Запись не найдена');
       if (item.status === 'draft') return;
       const shipping = list === lists.ships;
@@ -3433,7 +3614,7 @@
             `<button class="button outline ${key}" data-status="${key}" aria-pressed="${item.status === key}">
               ${icon(name, 18)}${statuses[key]}</button>`).join('')}
           </div>
-          <button class="button outline" data-action="discuss">${icon('chat')}Обсудить в чате</button>
+          ${canUse('chat') ? `<button class="button outline" data-action="discuss">${icon('chat')}Обсудить в чате</button>` : ''}
           ${shipping ? '<button class="danger" data-action="delete">Удалить отправку</button>' : ''}
         </div>`);
     }
@@ -3443,7 +3624,7 @@
       const { list, item } = findRecord(ref);
       const note = $('#note').value.trim();
       if (item.status === status && note === (item.note || '')) return;
-      const entry = { st: status, by: currentUser.name, ts: Date.now(), note };
+      const entry = { st: status, by: currentUser.name, byKey: currentUser.jobKey, ts: Date.now(), note };
       const updated = { ...item, status, note, hist: [...item.hist, entry] };
       if (status !== item.status) {
         updated.statusAt = entry.ts;
@@ -3493,8 +3674,13 @@
       return message.text.replace(' · ', '\n').replaceAll(' · ', ', ');
     }
 
+    function visibleMessage(message) {
+      return !message.ref || canUse(message.ref.t === 'SH' ? 'ships' : 'transfers');
+    }
+
     function renderRecent() {
-      const recent = messages.slice(-3).reverse();
+      if (!canUse('chat') || !$('#recent')) return;
+      const recent = messages.filter(visibleMessage).slice(-3).reverse();
       $('#recent').innerHTML = recent.length ? recent.map(message => {
         const { ref, author, ts } = message;
         const action = ref ? `data-record="${escapeHtml(ref.t + '|' + ref.id)}"` : 'data-page="chat"';
@@ -3522,13 +3708,15 @@
     function renderMessages(scroll = false) {
       const box = $('#messages');
       const nearEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 70;
-      box.innerHTML = messages.length ? messages.map(messageHtml).join('') : empty('chat', 'Сообщений пока нет');
+      const visible = messages.filter(visibleMessage);
+      box.innerHTML = visible.length ? visible.map(messageHtml).join('') : empty('chat', 'Сообщений пока нет');
       if (scroll || nearEnd) box.scrollTop = box.scrollHeight;
     }
 
     function chatPage() {
       const options = [];
       for (const { rows, prefix } of Object.values(lists)) {
+        if (!canUse(prefix === 'SH' ? 'ships' : 'transfers')) continue;
         for (const item of rows) {
           if (item.status === 'draft') continue;
           const ref = prefix + '|' + item.id;
@@ -3587,6 +3775,7 @@
       clearInterval(pollTimer);
       pendingFetch?.abort();
       pendingFetch = null;
+      if (!canUse('chat')) return;
       if (!chatUrl || document.hidden) return;
       if (page === 'chat' || page === 'home') fetchMessages();
       if (page === 'chat') pollTimer = setInterval(fetchMessages, 4000);
@@ -3637,7 +3826,7 @@
     }
 
     function promPage() {
-      if (!canCreate()) {
+      if (!canUse('prom')) {
         if (dialog.open) dialog.close();
         return navigate('more');
       }
@@ -4252,6 +4441,8 @@
           }
           const id = original?.id || 'n' + Date.now();
           const record = {id, extras:additional};
+          if (data.staff === currentUser.name && (!original || original.values.staff !== data.staff)) record.staffKey = currentUser.jobKey;
+          else if (original?.values.staffKey && initial.staff === data.staff) record.staffKey = original.values.staffKey;
           for (const [name,value] of Object.entries(data)) {
             if (value !== '') record[name] = original && value === initial[name] ? values[name] : value;
           }
@@ -4289,29 +4480,337 @@
         render();
       }
 
-      return { page: pageView, refresh() { if (page === 'notebook') pageView(); } };
+      return {
+        page: pageView, employee, displayDate, dateKey, sheets, noStaff,
+        entries() { loadRows(); return sheetKeys.flatMap(k => rows[k]); },
+        refresh() { if (page === 'notebook') pageView(); }
+      };
     })();
 
+
+    const html = escapeHtml;
+    const crmOption = (key, label, selected) =>
+      `<option value="${html(key)}" ${key === selected ? 'selected' : ''}>${html(label)}</option>`;
+    const crmOptions = (items, selected) => Object.entries(items).map(([k,v]) => crmOption(k,v,selected)).join('');
+    const crmHeader = title => `<div class="page-heading row cr-heading">
+      <button class="icon-button" data-page="more" aria-label="Назад">${icon('back')}</button>
+      <h1 class="grow">${title}</h1></div>`;
+    const crmMetrics = pairs => `<div class="cr-metrics">${pairs.map(([label, value]) =>
+      `<div class="panel"><small>${label}</small><b>${Number.isFinite(value) ? numberFormat.format(value) : html(value)}</b></div>`).join('')}</div>`;
+    const crmField = (name, title, value = '', attrs = '') =>
+      `<label>${title}<input name="${name}" value="${html(value)}" ${attrs}></label>`;
+
+    function crmDialog(title, body, saveForm, caption = 'Сохранить') {
+      openDialog(title, `<form id="cr-edit" class="stack" autocomplete="off">
+        ${body}<button class="button" type="submit">${caption}</button></form>`);
+      const form = $('#cr-edit');
+      form.onsubmit = async event => {
+        event.preventDefault();
+        const submit = form.querySelector('[type=submit]');
+        if (submit.disabled) return;
+        const data = Object.fromEntries([...new FormData(form)].map(([k,v]) => [k,v.trim()]));
+        submit.disabled = true;
+        try { await saveForm(data, form); }
+        catch (error) { console.error(error); notify('Не удалось сохранить изменения'); }
+        finally { submit.disabled = false; }
+      };
+      return form;
+    }
+
+    // PIN нужен только для перехода между локальными профилями.
+    const pinInput = (name, label) => crmField(name,label,'','type="password" autocomplete="new-password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required');
+    async function pinProof(pin, salt = Array.from(crypto.getRandomValues(new Uint8Array(16)))) {
+      const data = new TextEncoder().encode(pin);
+      const key = await crypto.subtle.importKey('raw',data,'PBKDF2',false,['deriveBits']);
+      const proof = await crypto.subtle.deriveBits({
+        name:'PBKDF2', hash:'SHA-256', iterations:600000, salt:new Uint8Array(salt)
+      },key,256);
+      return {salt, digest:btoa(String.fromCharCode(...new Uint8Array(proof)))};
+    }
+
+    function changePin(user) {
+      if (!canUse('admin')) return;
+      const form = crmDialog('Изменить PIN', `<b>${html(user.name)}</b>
+        ${pinInput('pin','Новый PIN, от 4 до 8 цифр')}${pinInput('again','Повторите PIN')}`, async data => {
+        if (!canUse('admin') || data.pin !== data.again) return notify('PIN не совпадают');
+        const proof = await pinProof(data.pin);
+        const next = team.map(u => u.jobKey === user.jobKey ? {...u,proof} : u);
+        if (!form.isConnected || !dialog.open || !save('wc_team',next)) return;
+        team.splice(0,team.length,...next);
+        dialog.close();
+        logAction('access','Изменён PIN',user.name);
+        notify('PIN изменён');
+      });
+    }
+
+    function switchEmployee() {
+      const choices = employees.filter(p => p !== currentUser);
+      const form = crmDialog('Сменить сотрудника', `
+        <label>Сотрудник<select name="account">${choices.map(p => crmOption(p.jobKey,p.name)).join('')}</select></label>
+        ${pinInput('pin','PIN сотрудника')}`, async data => {
+        const account = team.find(p => p.jobKey === data.account);
+        if (!account) return;
+        const proof = await pinProof(data.pin,account.proof.salt);
+        if (!dialog.open || !form.isConnected) return;
+        if (proof.digest !== account.proof.digest) return notify('Неверный PIN');
+        if (save('wc_active_user', account.jobKey)) location.reload();
+      }, 'Войти');
+    }
+
+    function accessPage(selected = 'manager') {
+      if (!canUse('access')) return navigate('more');
+      const person = employees.find(p => p.jobKey === selected);
+      const role = person ? person.role : selected;
+      const original = accessRules[selected] || {};
+      const draw = (key, title) => {
+        const inherited = rolePermission(key,role);
+        const value = original[key];
+        if (person) {
+          const variants = {auto:inherited ? 'По должности, открыт' : 'По должности, закрыт', yes:'Разрешить', no:'Запретить'};
+          return `<label class="between cr-perm"><span>${title}</span>
+            <select name="${key}">${crmOptions(variants,value == null ? 'auto' : value ? 'yes' : 'no')}</select></label>`;
+        }
+        return `<label class="between pm-switch">${title}<input type="checkbox" role="switch" name="${key}" ${inherited ? 'checked' : ''}></label>`;
+      };
+      main.innerHTML = `${crmHeader('Управление доступом')}
+        <div class="cr-access">
+          <div class="panel tool-panel stack">
+            <label>Должность или сотрудник<select id="cr-subject">
+              <optgroup label="Должности">${crmOptions(roles,selected)}</optgroup>
+              <optgroup label="Сотрудники">${employees.map(user => crmOption(user.jobKey,user.name,selected)).join('')}</optgroup>
+            </select></label>
+            <div class="row">${symbol(person ? 'user':'admin')}
+              <div class="grow"><b>${html(person?.name || roles[role])}</b>
+                <p class="muted">${person ? html(employeeRole(person)) : 'Общие права для должности'}</p></div></div>
+            <p class="muted">${person ? 'Личные настройки действуют и при смене должности.' :
+              'Личные настройки сотрудника имеют приоритет.'}</p>
+            <button class="button outline" data-page="admin">${icon('people',18)}Сотрудники</button>
+          </div>
+          <form id="cr-rights" class="stack pm">
+            ${Object.entries(accessGroups).map(([section,items]) => `<div class="panel tool-panel">
+              <h2>${section}</h2>${Object.entries(items).map(([k,title]) => draw(k,title)).join('')}</div>`).join('')}
+            <div class="panel cr-save pair">
+              <button type="button" class="button outline" id="cr-inherit">${person ? 'По должности':'По умолчанию'}</button>
+              <button class="button">Сохранить</button>
+            </div>
+          </form>
+        </div>`;
+      const form = $('#cr-rights');
+      const select = $('#cr-subject');
+      let dirty = false;
+      form.onchange = () => { dirty = true; };
+      select.onchange = () => {
+        if (dirty && !confirm('Закрыть без сохранения изменений?')) { select.value = selected; return; }
+        accessPage(select.value);
+      };
+      $('#cr-inherit').onclick = () => {
+        for (const key in permissions) {
+          const control = form.elements.namedItem(key);
+          if (person) control.value = 'auto';
+          else control.checked = standardPermission(key,role);
+        }
+        dirty = true;
+      };
+      form.onsubmit = event => {
+        event.preventDefault();
+        if (!canUse('access')) return;
+        const settings = {};
+        for (const key in permissions) {
+          const control = form.elements.namedItem(key);
+          if (person) {
+            if (control.value !== 'auto') settings[key] = control.value === 'yes';
+          } else if (control.checked !== standardPermission(key,role)) settings[key] = control.checked;
+        }
+        const next = {...accessRules, [selected]:settings};
+        if (!save('wc_access',next)) return;
+        accessRules = next;
+        logAction('access','Изменены права доступа', person?.name || roles[role]);
+        navigate('access');
+        if (selected !== 'manager') accessPage(selected);
+        notify('Права сохранены');
+      };
+    }
+
+    function trackingPage() {
+      main.innerHTML = moreHeading('Отслеживание ТТН') +
+        '<div class="panel">' + empty('box', 'Накладных пока нет') + '</div>';
+    }
+
+    function paginate(rows, render, message) {
+      const list = $('#cr-list'), next = $('#cr-next');
+      let offset = 0;
+      list.innerHTML = rows.length ? '' : empty('search',message);
+      function moreRows() {
+        list.insertAdjacentHTML('beforeend',rows.slice(offset,offset+35).map(render).join(''));
+        offset += 35;
+        next.hidden = offset >= rows.length;
+      }
+      next.onclick = moreRows;
+      moreRows();
+    }
+
+    // Даты выбираются по местному времени, включая последний день периода.
+    function reportPicker(period) {
+      return `<select id="cr-range" aria-label="Период">
+          ${crmOptions({all:'За всё время', day:'Сегодня', week:'Эта неделя', month:'Этот месяц', custom:'Выбрать даты'},period.unit)}
+        </select>`;
+    }
+
+    function bindPeriod(period, draw) {
+      const range = $('#cr-range');
+      $('#cr-dates').innerHTML = crmField('from','С',period.from,'type="date"') + crmField('to','По',period.to,'type="date"');
+      $('#cr-dates').hidden = period.unit !== 'custom';
+      range.onchange = () => {
+        period.unit = range.value;
+        $('#cr-dates').hidden = period.unit !== 'custom';
+        draw();
+      };
+      $('#cr-dates').onchange = ({target}) => { period[target.name] = target.value; draw(); };
+    }
+
+    function dateFilter(period) {
+      if (period.unit === 'all') return () => true;
+      let {from,to} = period;
+      if (period.unit !== 'custom') {
+        const range = reportRange(period.unit,0);
+        from = notebook.dateKey(range.start);
+        to = notebook.dateKey(new Date(+range.end - 1));
+      }
+      return day => (!from && !to) || Boolean(day && (!from || day >= from) && (!to || day <= to));
+    }
+
+    const staffPeriod = {unit:'all',from:'',to:''};
+    function staffStatsPage() {
+      const records = notebook.entries();
+      const previous = oldCreationEvents();
+      main.innerHTML = `${crmHeader('Статистика сотрудников')}
+        <div class="stack">
+          <div class="cr-tools">${searchBox('Имя сотрудника')}
+            <select id="cr-sort" aria-label="Сортировка">
+              ${crmOptions({entries:'По записям',qty:'По количеству колёс',made:'По созданным заявкам',done:'По выполненным',revenue:'По выручке',name:'По имени'})}
+            </select>
+            ${reportPicker(staffPeriod)}
+          </div>
+          <div id="cr-dates" class="pair"></div>
+          <div id="cr-totals"></div>
+          <div class="panel cr-list" id="cr-list"></div>
+          <button id="cr-next" class="button outline">Показать ещё</button>
+        </div>`;
+      const blank = () => ({entries:0,qty:0,missing:0,made:0,done:0,revenue:0,unpriced:0,
+        move:0,ship:0,issue:0,units:0,sheets:{}});
+      function draw() {
+        const keep = dateFilter(staffPeriod);
+        const byName = new Map();
+        const undated = staffPeriod.unit === 'all';
+        function stats(name, key) {
+          const person = name === notebook.noStaff ? notebook.noStaff : notebook.employee(employees.find(e => e.jobKey === key)?.name || name);
+          if (!byName.has(person)) byName.set(person,{...blank(),name:person});
+          return byName.get(person);
+        }
+        for (const employee of employees) stats(employee.name);
+        for (const row of records) {
+          if (!keep(row.day)) continue;
+          const person = stats(row.person, row.values.staffKey);
+          const section = person.sheets[row.key] ??= {entries:0,qty:0,missing:0};
+          for (const group of [person,section]) {
+            group.entries++;
+            if (row.count == null) group.missing++;
+            else group.qty += row.count;
+          }
+        }
+        function countApplication(item, shipping) {
+          if (item.status === 'draft') return;
+          const old = previous.get(item.id);
+          const created = item.createdAt || old?.ts;
+          if (created ? keep(notebook.dateKey(new Date(created))) : undated) stats(item.createdBy || old?.author, item.createdByKey).made++;
+          const finalStatus = shipping ? 'sent' : 'issued';
+          if (item.status !== finalStatus) return;
+          let prior = 'new', completion;
+          for (const entry of item.hist) {
+            if (entry.st === finalStatus && prior !== finalStatus) completion = entry;
+            prior = entry.st;
+          }
+          const time = completion?.ts || item.statusAt;
+          if (time ? !keep(notebook.dateKey(new Date(time))) : !undated) return;
+          const person = stats(completion?.by, completion?.byKey);
+          const kind = shipping ? 'ship' : item.kind;
+          person.done++;
+          person[kind]++;
+          if (kind === 'issue') {
+            person.units += Number(item.qty);
+            if (Number.isFinite(item.unitPrice)) person.revenue += Math.round(Number(item.qty)*item.unitPrice*100);
+            else person.unpriced++;
+          }
+        }
+        for (const t of transfers) countApplication(t,false);
+        for (const s of shipments) countApplication(s,true);
+        const query = searchable($('#lookup').value);
+        const sort = $('#cr-sort').value;
+        const rows = [...byName.values()].filter(row => searchable(row.name).includes(query));
+        rows.sort((a,b) => a.name === notebook.noStaff ? 1 : b.name === notebook.noStaff ? -1 :
+          (sort !== 'name' && b[sort]-a[sort]) || a.name.localeCompare(b.name,'ru'));
+        const sum = key => rows.reduce((n,r) => n + r[key],0);
+        const max = Math.max(1, ...rows.map(r => r[sort === 'name' ? 'entries' : sort]));
+        $('#cr-totals').innerHTML = crmMetrics([['Строк в тетради',sum('entries')], ['Колёс в тетради',sum('qty')],
+          ['Создано заявок',sum('made')], ['Выполнено заявок',sum('done')]]) +
+          `<div class="between cr-revenue"><span>Выручка от выдач клиентам</span><b>${money(sum('revenue')/100)}</b></div>
+          ${sum('unpriced') ? `<small>Выдач без цены за период ${sum('unpriced')}</small>` : ''}`;
+        paginate(rows,p => {
+          const ratio = p[sort === 'name' ? 'entries' : sort]/max;
+          const parts = Object.entries(p.sheets).map(([key,values]) =>
+            `<div class="between"><span>${notebook.sheets[key].title}</span><b>${counted(values.entries,'строка','строки','строк')}${values.entries === values.missing ? '' : ', ' + tireCount(values.qty)}</b></div>`).join('');
+          return `<details class="cr-staff">
+            <summary class="row">${employeeAvatar(p)}
+              <span class="grow"><b>${html(p.name)}</b>
+                <small>${counted(p.entries,'строка','строки','строк')} в тетради, ${counted(p.done,'заявка выполнена','заявки выполнены','заявок выполнено')}</small>
+                <span class="nb-bar">${ratio > 0 ? `<span style="width:${ratio * 100}%"></span>` : ''}</span>
+              </span>
+                  <span class="cr-end"><b>${money(p.revenue/100)}</b><small>Выдачи</small></span>${icon('next',17)}
+            </summary>
+            <div class="cr-breakdown">
+              <div class="cr-detail"><h3>И-НЕТ тетрадь</h3>${parts || '<small>Нет записей</small>'}
+                ${p.missing ? `<small>Без точного количества колёс ${counted(p.missing,'строка','строки','строк')}</small>` : ''}
+              </div>
+              <div class="cr-detail"><h3>Заявки</h3>
+                ${[['Создано',p.made],['Перемещено',p.move],['Отправлено',p.ship],['Выдано клиентам',p.issue],
+                  ['Выдано колёс',p.units],['Выручка',money(p.revenue/100)]].map(([label,value]) =>
+                  `<div class="between"><span>${label}</span><b>${value}</b></div>`).join('')}
+                ${p.unpriced ? `<small>Выдач без цены ${p.unpriced}</small>` : ''}
+              </div>
+            </div>
+          </details>`;
+        },'Никого не нашли');
+      }
+      $('#lookup').oninput = draw;
+      $('#cr-sort').onchange = draw;
+      bindPeriod(staffPeriod,draw);
+      draw();
+    }
 
     const pages = { home: dashboard, transfers: recordsPage, ships: recordsPage, chat: chatPage,
       more, profile, admin, photos: tirePhotos, used: tireCatalog, fresh: tireCatalog,
       activity, prices: productLookup, pairing: productLookup, imports: importPage, statistics,
-      waybill: waybillPage, prom: promPage, notebook: notebook.page };
+      waybill: waybillPage, prom: promPage, notebook: notebook.page,
+      tracking: trackingPage, staffStats: staffStatsPage, access: accessPage };
     const navIcons = { transfers: 'move', ships: 'ship' };
     $('nav').innerHTML = Object.entries(tabs).map(([key, label]) =>
       `<button class="row" data-page="${key}">${icon(navIcons[key] || key)}${label}</button>`).join('');
 
     function navigate(next) {
+      if (!canUse(next)) next = 'more';
       if (page === 'waybill' && waybillChanged && !confirm('Закрыть форму и очистить данные ТТН?')) return;
       waybillChanged = false;
       page = next;
+      for (const button of document.querySelectorAll('nav [data-page]')) button.hidden = !canUse(button.dataset.page);
+      const visibleTabs = document.querySelectorAll('nav [data-page]:not([hidden])').length;
+      $('nav').style.gridTemplateColumns = visibleTabs === 5 ? '' : `repeat(${visibleTabs}, minmax(0,1fr))`;
       const current = Object.hasOwn(tabs, page) ? page : 'more';
       $('nav [aria-current]')?.removeAttribute('aria-current');
       $(`nav [data-page="${current}"]`).setAttribute('aria-current', 'page');
       $('#avatar').textContent = initials();
       main.className = 'container';
       main.dataset.screen = page;
-      main.classList.toggle('narrow', ['admin', 'profile', 'photos'].includes(page));
+      main.classList.toggle('narrow', ['admin', 'profile', 'photos', 'tracking'].includes(page));
       main.classList.toggle('chat', page === 'chat');
       pages[page]();
       window.scrollTo(0, 0);
@@ -4411,7 +4910,12 @@
         if ([source, 'prices', 'pairing', 'imports'].includes(page)) pages[page]();
       }
       if (key === 'wc_activity' && page === 'activity') activity();
+      if ((['wc_trs','wc_ships'].includes(key) || key?.startsWith('wc_notebook_')) && page === 'staffStats') staffStatsPage();
       if (key?.startsWith('wc_notebook_')) notebook.refresh();
+      if (key === 'wc_active_user' || key === 'wc_team' || key === 'wc_access' || key?.startsWith('wc_job')) {
+        location.reload();
+        return;
+      }
       if (key === lists.ships.key) {
         shipments.splice(0, shipments.length, ...loadRecords(key, 'SH'));
         if (['ships', 'activity', 'home'].includes(page)) pages[page]();
@@ -4437,11 +4941,6 @@
           renderRecords(false, Math.max(batchSize, $('.records').childElementCount));
         }
         if (page === 'home') dashboard();
-      }
-      if (key === currentUser.jobKey) {
-        Object.assign(currentUser, loadEmployee(currentUser.name, key));
-        if (dialog.open && $('#move-tire, #create-record, #job')) dialog.close();
-        if (page !== 'chat' && page !== 'profile') pages[page]();
       }
     });
     // На части телефонов клавиатура уменьшает только видимую область страницы.
