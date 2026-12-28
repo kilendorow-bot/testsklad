@@ -10,6 +10,7 @@
   <title>Колесо Центр</title>
   <style>
     :root {
+      color-scheme: only light;
       --paper: #f5f6f7;
       --ink: #1c2025;
       --muted: #656d77;
@@ -81,7 +82,6 @@
     .link { color: var(--accent-dark); font-size: 14px; gap: 6px; min-height: 36px; }
     .danger { color: #b22e28; min-height: 38px; }
 
-    /* Шапка и навигация */
     .container { width: min(1280px, 100% - 2 * var(--gutter)); margin-inline: auto; }
     .site-header {
       position: sticky;
@@ -137,7 +137,6 @@
     .page-heading { margin-bottom: 24px; }
     .page-heading p { margin-top: 4px; font-size: 14px; }
 
-    /* Главная */
     .welcome {
       position: relative;
       isolation: isolate;
@@ -238,7 +237,6 @@
     .records .empty { min-height: 220px; }
     .activity .empty { padding: 22px 0; }
 
-    /* Списки и формы */
     input, select, textarea {
       width: 100%;
       min-height: 46px;
@@ -290,7 +288,8 @@
     .record small { font-weight: 400; }
     .record .between { flex-wrap: wrap; }
     .record .product { font-size: 17px; }
-    .status {
+    .record-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .status, .urgent {
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -389,7 +388,6 @@
     }
     #notice:not(:empty) { padding: 12px 18px; }
 
-    /* Чат */
     .chat {
       height: calc(var(--screen) - var(--header) - var(--footer));
       display: flex;
@@ -422,7 +420,6 @@
       .event:hover b, .reference:hover { text-decoration: underline; }
     }
 
-    /* Фотографии, подбор шин и управление каталогами */
     .tool-panel, .metric, .report-total { padding: clamp(16px, 4vw, 22px); min-width: 0; }
     .tool-panel h2, .chosen h2 { font-size: 19px; margin-bottom: 4px; }
     .tool-panel .button { padding-inline: 8px; white-space: normal; }
@@ -476,7 +473,6 @@
       .lines > button:hover { background: #f8f9fa; }
     }
 
-    /* Наличие шин */
     #availability[aria-expanded="true"] > svg { transform: rotate(90deg); }
     #stock-menu { display: grid; gap: 8px; padding: 0 22px 18px; }
     #stock-menu + .menu-item { border-top: 1px solid var(--line); }
@@ -567,7 +563,6 @@
     .stock-filter-actions .button { flex: 1; }
     .stock-filter-actions .link { padding-inline: 8px; }
 
-    /* Панели поиска и списки */
     .catalog-bar, .lookup-bar, .activity-bar, .record-bar {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -593,7 +588,6 @@
       background: var(--paper);
     }
 
-    /* Планшеты и большие экраны */
     @media (min-width: 700px) {
       :root { --columns: 2; }
       .menu-layout, .imports { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -648,7 +642,6 @@
       .tire .button { font-size: 15px; }
     }
 
-    /* Узкие окна и планшеты в портретной ориентации */
     @media (max-width: 1079px) {
       :root { --header: calc(68px + env(safe-area-inset-top)); }
       nav { gap: 18px; }
@@ -740,7 +733,6 @@
       .metrics .metric b { font-size: 24px; }
     }
 
-    /* Телефоны */
     @media (max-width: 560px) {
       :root { --radius: 14px; }
       main { padding-top: 16px; }
@@ -860,7 +852,6 @@
       .stock-tools select, #compose select { font-size: 16px; }
     }
 
-    /* Невысокие окна и альбомная ориентация телефона */
     @media (max-height: 640px) {
       .report-summary, .lookup-bar, .activity-bar, .record-bar, .catalog-bar { position: static; }
       dialog { --inset: 14px; }
@@ -899,7 +890,6 @@
       .keyboard .chat .page-heading { display: none; }
     }
 
-    /* Новая почта */
     .menu + .menu-heading { margin-top: 22px; }
     [data-screen="waybill"] { max-width: 1060px; }
     #waybill {
@@ -961,7 +951,6 @@
     }
 
 
-    /* Кабинет PROM.ua */
     .pm { --accent: #6335ca; --lilac: #f1edff; }
     .pm h1 { font-size: clamp(21px, 2.4vw, 30px); }
     .pm-layout { display: grid; grid-template-columns: 222px minmax(0, 1fr); gap: 24px; align-items: start; }
@@ -1033,7 +1022,6 @@
       .pm-content .empty { min-height: 180px; }
       .pm-tabs button { font-size: 13px; padding-inline: 6px; gap: 6px; }
     }
-    /* И-НЕТ тетрадь */
     .nb-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px; }
     .nb-tabs button { min-height: 48px; border-radius: 11px; justify-content: center; gap: 8px; font-size: 14px; }
     .nb-tabs button span { font-size: 12px; color: var(--muted); font-weight: 500; }
@@ -1178,7 +1166,6 @@
       #nb-form .pair { grid-template-columns: minmax(0, 1fr); }
     }
 
-    /* Сотрудники и права доступа */
     #switch-user { width: 100%; margin-top: 16px; }
     .cr-heading { flex-wrap: wrap; }
     .cr-tools { display: grid; grid-template-columns: minmax(0,1fr) 235px 192px; gap: 12px; }
@@ -1257,7 +1244,6 @@
       .cr-staff .avatar { display: none; }
     }
 
-    /* Быстрый доступ и уведомления */
     .account { flex: none; gap: 12px; }
     #bell { width: 44px; height: 44px; display: grid; place-items: center; position: relative; border-radius: 50%; }
     #bell span {
@@ -1344,6 +1330,74 @@
       .quick-head { gap: 5px; }
       .quick-head .link { font-size: 13px; }
       .pref-head .link { font-size: 13px; }
+    }
+
+    .language-choice { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+    .language-choice select { width:auto; min-width:145px; max-width:100%; }
+    .urgent-toggle { cursor: pointer; min-height: 42px; }
+    .urgent-toggle input { width:21px; height:21px; min-height:0; accent-color:var(--accent); flex:none; }
+    .record-status { gap: 7px; flex-wrap: wrap; }
+    .urgent {
+      --red: #cb101e;
+      background: var(--red);
+      color: white;
+      font-weight: 700;
+      padding-inline: 8px 11px;
+      gap: 6px;
+    }
+    .urgent b {
+      display: grid;
+      place-items: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: white;
+      color: var(--red);
+      font: 900 12px/1 Arial, sans-serif;
+    }
+    .record, [data-wheel], .message:not(.log) { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+    .message:not(.log) p { user-select:text; }
+    .work-title { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:18px; }
+    .work-title .page-heading { margin:0; min-width:0; }
+    .work-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); align-items:start; }
+    .work-grid > .panel:only-child { grid-column:1/-1; }
+    .work-grid > article:only-child { width:min(100%,620px); }
+    .work-meta { flex-wrap:wrap; }
+    .done-tag { color: #18724b; background:#def6eb; padding:6px 10px; gap:5px; font-size:13px; border-radius:9px; font-weight:600; }
+    .sale-note { white-space:pre-wrap; overflow-wrap:anywhere; }
+    .media-picker { min-height:92px; border-style:dashed; }
+    .media-strip { display:flex; gap:8px; flex-wrap:wrap; max-width:100%; }
+    .media-strip:empty { display:none; }
+    .media-tile { position:relative; max-width:100%; }
+    .file-link { display:flex; gap:8px; align-items:center; max-width:100%; border-radius:10px; overflow:hidden; text-align:left; }
+    .file-link span { overflow-wrap:anywhere; padding:12px 22px 12px 0; }
+    .file-link img { width:110px; height:90px; object-fit:cover; border-radius:10px; }
+    .work-grid .media-tile:only-child, .work-grid .media-tile:only-child button { width:100%; }
+    .work-grid .media-tile:only-child img { width:100%; height:200px; object-fit:contain; background:var(--paper); }
+    .remove-file { position:absolute; top:2px; right:2px; border-radius:50%; color:white; background:#111b; width:26px; height:26px; display:grid; place-items:center; }
+    #chat-files, #chat-pins { overflow:auto; flex:none; max-height:100px; }
+    #chat-files { padding-block:5px; flex-wrap:nowrap; }
+    #chat-files .media-tile { flex:none; }
+    #chat-files img { width:74px; height:60px; }
+    #chat-pins { background:white; border-radius:10px; border-left:3px solid var(--accent); }
+    #chat-pins button { padding:10px 12px; width:100%; text-align:left; }
+    #chat-pins span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .message-meta { gap:6px; font-size:12px; color:var(--muted); flex-wrap:wrap; }
+    .mine .message-meta { justify-content:flex-end; }
+    .message-meta small { margin:0; }
+    [data-msg-menu] { width:36px; display:grid; place-items:center; height:32px; }
+    #compose .row { gap:6px; }
+    #compose input[name=message] { flex:1; }
+    #compose #attach { height:46px; }
+    @media(max-width:500px) {
+      .work-title .button { padding:0 12px; font-size:14px; gap:4px; }
+      .work-title .page-heading h1 { font-size:19px; }
+      .language-choice { padding:12px; gap:8px; }
+      #wheel-editor .pair { align-items:end; }
+    }
+    @media(max-width:360px) {
+      .work-title { align-items:stretch; flex-direction:column; }
+      .language-choice select { width:100%; }
     }
 
   </style>
@@ -1442,6 +1496,7 @@
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => entities[char]);
 
     const icons = {
+      clip:'M20 11 11 20A6 6 0 0 1 2.5 11.5L13 1a4 4 0 0 1 5.7 5.7L8.2 17.2a2 2 0 0 1-2.8-2.8L15 4.8',
       scan: 'M3 10V7a2 2 0 0 1 2-2h3l1.6-2h4.8L16 5h3a2 2 0 0 1 2 2v3M3 15v2a2 2 0 0 0 2 2h3M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0M18 14q0 3 3 3-3 0-3 3 0-3-3-3 3 0 3-3Z',
       people: 'M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M5 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M16 4a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 5v1',
       lock: 'M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3',
@@ -1495,8 +1550,6 @@
 
     const symbol = name => `<span class="symbol">${icon(name, 22)}</span>`;
     const empty = (name, text) => `<div class="empty"><span class="empty-mark">${icon(name, 26)}</span>${text}</div>`;
-    // В Б/У остатки записаны по столбцам O–S, в новых шинах по K–N.
-    // Первые пять складов в общем списке сохраняют прежнюю нумерацию.
     const sheetLocations = ['Основной', 'ЯМА', 'Карамелька', 'СкладКЦ', 'РЕМОНТ КЦ'];
     const newLocations = ['СТАРЫЙ', 'Дика', 'ПИОНЕРЫ', 'СкладКЦ'];
     const warehouses = [...new Set(['Карамелька', 'Основной', 'Дика', 'Офис', 'Славянский', ...sheetLocations, ...newLocations])];
@@ -1537,13 +1590,11 @@
       }
     }
 
-    // Номера из прежней версии соответствуют порядку складов в списке.
     function warehouseName(value) {
       const match = /^(?:Склад\s*)?№\s*(\d+)$/i.exec(value);
       return match ? warehouses[Number(match[1]) - 1] ?? value : value;
     }
 
-    // Старые отправки могли храниться с полями from, order и work.
     function loadRecords(key, prefix) {
       const records = read(key, []);
       if (!Array.isArray(records)) return [];
@@ -1579,6 +1630,7 @@
         transfers: 'Перемещения и выдачи', ships: 'Отправки', create: 'Создание заявок', chat: 'Чат сотрудников'
       },
       'Основное': { stock: 'Проверить наличие', photos: 'Прописать колесо', pairing: 'Найти пару' },
+      'Работа со складом': { receiving: 'Получение товара', sales: 'Продажа Б/У', manageStock: 'Изменение и удаление шин', manageRecords: 'Изменение и удаление заявок' },
       'Работа с клиентами': { waybill: 'Создать ТТН', tracking: 'Отслеживание ТТН', prom: 'Кабинет PROM.ua' },
       'Для администрации': {
         activity: 'История действий сотрудников', prices: 'Управление ценами', imports: 'Обновление базы из Excel',
@@ -1588,21 +1640,34 @@
     const permissions = Object.assign({}, ...Object.values(accessGroups));
     let accessRules = read('wc_access', {});
 
-    // Удаляем только данные упразднённого справочника.
     try {
       localStorage.removeItem('wc_clients');
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith('wc_selection_')) localStorage.removeItem(key);
+        if (!key.startsWith('wc_quick_')) continue;
+        const pinned = read(key, []);
+        if (Array.isArray(pinned) && pinned.includes('selection')) {
+          save(key, pinned.filter(item => item !== 'selection'));
+        }
+      }
     } catch {
-      notify('Не удалось очистить старую базу клиентов на устройстве');
+      notify('Не удалось обновить настройки на устройстве');
     }
-    if (Object.values(accessRules).some(rule => rule && Object.hasOwn(rule, 'customers'))) {
-      for (const rule of Object.values(accessRules)) if (rule) delete rule.customers;
-      save('wc_access', accessRules);
+    let accessChanged = false;
+    for (const rule of Object.values(accessRules)) {
+      if (!rule) continue;
+      for (const key of ['customers', 'selection']) {
+        if (!Object.hasOwn(rule,key)) continue;
+        delete rule[key];
+        accessChanged = true;
+      }
     }
+    if (accessChanged) save('wc_access', accessRules);
 
     function standardPermission(key, role) {
       if (role === 'admin') return true;
       if (role === 'manager') return key !== 'staffStats';
-      return ['transfers','ships','chat','stock','photos','pairing'].includes(key);
+      return ['transfers','ships','chat','stock','photos','pairing','receiving','sales'].includes(key);
     }
 
     function rolePermission(key, role) {
@@ -1633,7 +1698,7 @@
     }
 
     const timeFormat = new Intl.DateTimeFormat('ru', { hour: '2-digit', minute: '2-digit' });
-    const dateFormat = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'long' });
+    const dateFormat = {format:date => date.toLocaleDateString(language,{day:'numeric',month:'long'})};
     const plural = new Intl.PluralRules('ru');
     const numberFormat = new Intl.NumberFormat('ru');
 
@@ -1664,7 +1729,6 @@
       return name.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase();
     }
 
-    // Рисунок протектора строится один раз. Шаг меняется по дуге шины.
     const wheel = $('#wheel').content.querySelector('svg');
     function drawTread() {
       let pattern = '';
@@ -1770,7 +1834,6 @@
       }
     }
 
-    // Каждый каталог сохраняет свой поиск и фильтры до перезагрузки страницы.
     const tireKinds = { all: 'Все', used: 'Б/У', demo: 'Демо', new: 'Новые' };
     const sections = { all: 'Все', regular: 'Основной список', singles: 'Распаровка' };
     const availability = { inStock: 'В наличии', empty: 'Нет в наличии', unknown: 'Остаток не указан',
@@ -1798,18 +1861,17 @@
         .replace(/[^\p{L}\p{N}]/gu, '');
     }
 
-    // Старые перемещения без названия каталога относятся к Б/У.
     function matchesTire(move, tire) {
       return (move.catalog || 'used') === tire.source && recordIndex(move, stockFile(tire.source)) === tire.index &&
-        move.sku === tire.sku && (Boolean(tire.sku) || move.description === tire.description);
+        move.sku === (tire.original || tire).sku && (Boolean(move.sku) || move.description === (tire.original || tire).description);
     }
 
-    // Обе операции резервируют шины. После выдачи только перемещение пополняет другой склад.
     function tireBalance(tire, moves) {
       const stock = Array(stockLocations.length).fill(0);
       catalogs[tire.source].locations.forEach((name, i) => {
         stock[stockLocations.indexOf(name)] += tire.initialStock[i];
       });
+      if (tire.adjustments) tire.adjustments.forEach((delta,i) => stock[i] += delta);
       let reserved = tire.flag === 'reserve' ? tire.unlocated : 0;
       let unassigned = (tire.unlocated || 0) - reserved;
       for (const move of moves) {
@@ -1835,7 +1897,6 @@
       return value.replace(/\b(\d{2})\b/g, '20$1').replace(/\/+/g, '/');
     }
 
-    // В распаровке из второй выгрузки у той же шины часто есть только общий остаток.
     function stockIdentity(tire) {
       const normalize = s => String(s).trim().toLowerCase().replace(/\s+/g, ' ');
       return [tire.sku, tire.kind, tire.size, tire.extra.replace(/\s/g, ''), tire.brand,
@@ -1849,9 +1910,11 @@
 
     function linkStock(rows, byTire) {
       const candidates = new Map();
-      for (const tire of catalogRows('used')) {
-        if (!tire.sku) continue;
-        const key = stockIdentity(tire);
+      catalogRows('used');
+      for (const tire of catalogs.used.all) {
+        const base = tire.original || tire;
+        if (!base.sku) continue;
+        const key = stockIdentity(base);
         candidates.set(key, candidates.has(key) ? null : tire);
       }
       const matches = new Map();
@@ -1862,12 +1925,12 @@
         matches.set(owner, matches.has(owner) ? null : tire);
       }
       for (const [owner, tire] of matches) {
-        // У старых заявок без склада уже есть собственный учёт.
         if (!tire || byTire.has(tire.index) || tire.baseFlag === 'reserve') continue;
         if (!tire.unlocated || tire.initialStock.some(Boolean)) continue;
         if (owner.initialStock.reduce((sum, qty) => sum + qty, 0) !== tire.unlocated) continue;
-        if (tire.tread && owner.tread && tire.depth !== owner.depth) continue;
-        copyBalance(tire, owner);
+        const original = owner.original || owner;
+        if (tire.tread && original.tread && tire.depth !== original.depth) continue;
+        tire.stockOwner = owner;
       }
     }
 
@@ -1883,7 +1946,7 @@
         if (!byTire.has(index)) byTire.set(index, []);
         byTire.get(index).push(move);
       }
-      const rows = data.map((row, index) => {
+      function build(row, index) {
         const [type, size, extra, brand, model, load, country, year, season, tread, sku, price,
           stock, unlocated = 0, singles, flag] = row;
         const kind = type === 'Б.У.' ? 'used' : type === 'Демо' ? 'demo' : 'new';
@@ -1909,10 +1972,37 @@
           tire.price = file.prices[index];
           if (tire.flag === 'check') tire.flag = '';
         }
-        return Object.assign(tire, tireBalance(tire, byTire.get(index) || []));
-      });
-      if (source === 'fresh') linkStock(rows, byTire);
-      return rows;
+        return tire;
+      }
+      const rows = data.map(build);
+      if (source === 'fresh') linkStock(rows,byTire);
+      for (const tire of rows) {
+        const owner = tire.stockOwner;
+        const edit = owner ? owner.edit : file.edits?.[tire.index];
+        if (owner?.deleted || edit?.deleted) { tire.deleted = true; continue; }
+        if (edit) {
+          const original = {...tire};
+          const raw = data[tire.index].slice();
+          raw.splice(0,11,...edit.fields);
+          if (source === 'fresh' && edit.singles != null) raw[14] = edit.singles;
+          if (!owner) {
+            raw[13] = edit.unlocated;
+            raw[15] = edit.flag;
+          }
+          const updated = build(raw,tire.index);
+          if (source === 'fresh' && updated.tread && cleanModel(updated.model) === updated.model) updated.description += ' ' + updated.tread + ' мм';
+          const price = edit.prices?.[source];
+          if (price && price.ts >= (file.priceTimes?.[tire.index] || file.updatedAt || 0)) {
+            updated.price = price.value;
+            if (updated.flag === 'check') updated.flag = '';
+          }
+          Object.assign(tire,updated,{original,edit,adjustments:edit.adjustments});
+        }
+        if (owner) copyBalance(tire,owner);
+        else Object.assign(tire, tireBalance(tire,byTire.get(tire.index) || []));
+      }
+      catalogs[source].all = rows;
+      return rows.filter(tire => !tire.deleted);
     }
 
     function tireQuantity(tire, filters) {
@@ -2088,9 +2178,12 @@
       if (!matches.length) grid.innerHTML = `<div class="panel">${empty('search', 'Ничего не найдено')}</div>`;
     }
 
+    function cleanModel(value) {
+      return value.replace(/(?:^|\s)(?:Б\.У\.|БУ|Демо|Demo|Нова|Нове)(?:\s+[\d,.]+\s*(?:mm|мм))?\s*$/i, '').trim();
+    }
+
     function tireName(tire) {
-      const model = tire.model.replace(/(?:^|\s)(?:Б\.У\.|БУ|Демо|Demo|Нова|Нове)(?:\s+[\d,.]+\s*(?:mm|мм))?\s*$/i, '').trim();
-      return [tire.brand, model].filter(Boolean).join(' ');
+      return [tire.brand, cleanModel(tire.model)].filter(Boolean).join(' ');
     }
 
     function tireSize(tire) {
@@ -2127,13 +2220,13 @@
         const active = catalogs[page]?.filters.location === String(i) ? 'selected' : '';
         return `<span class="row ${active}">${icon('pin', 16)}${stockLocations[i]} <b>${qty} шт.</b></span>`;
       }).join('');
-      return `<article class="panel tire" data-source="${tire.source}">
+      return `<article class="panel tire" data-source="${tire.source}" data-wheel="${tire.index}" tabindex="0">
         <div class="between">
           <b class="tire-size">${escapeHtml(tireSize(tire))}</b>
           ${tire.sku ? `<span class="tire-code">Арт. ${escapeHtml(tire.sku)}</span>` : seasonTag}
         </div>
         <div>
-          <h2>${escapeHtml(tireName(tire))}</h2>
+          <h2 translate="no">${escapeHtml(tireName(tire))}</h2>
           ${details ? `<p class="tire-specs facts">${details}</p>` : ''}
         </div>
         <div class="between tire-stock">
@@ -2219,7 +2312,7 @@
       const update = () => {
         const selected = values();
         const invalid = selected.min && selected.max && Number(selected.min) > Number(selected.max);
-        form.elements.max.setCustomValidity(invalid ? 'Цена «до» должна быть не ниже цены «от»' : '');
+        form.elements.max.setCustomValidity(invalid ? ui('Цена «до» должна быть не ниже цены «от»') : '');
         form.querySelector('[type=submit]').textContent = `Показать (${findTires(selected).length})`;
       };
       form.addEventListener('input', update);
@@ -2269,6 +2362,8 @@
             <span class="between">Количество <span class="muted" id="move-available"></span></span>
             <select name="qty" required></select>
           </label>
+          <label>Комментарий<textarea name="note" rows="2"></textarea></label>
+          ${urgentToggle}
           <div class="pair">
             <button type="button" class="button outline" data-action="close">Отмена</button>
             <button type="submit" class="button">Переместить</button>
@@ -2314,7 +2409,6 @@
       try {
         await navigator.clipboard.writeText(text);
       } catch {
-        // Некоторые браузеры ограничивают доступ к буферу при открытии локального HTML.
         const field = document.createElement('textarea');
         field.value = text;
         field.readOnly = true;
@@ -2346,13 +2440,14 @@
       searchHistory: 'История поиска', settings: 'Настройки', admin: 'Админ-панель', access: 'Управление доступом'
     };
     const menuIcons = {
-      profile: 'user', stock: 'search', fresh: 'wheel', used: 'wheel', photos: 'wheel', pairing: 'pair',
+      receiving: 'box', sales: 'price', profile: 'user', stock: 'search', fresh: 'wheel', used: 'wheel', photos: 'wheel', pairing: 'pair',
       searchHistory: 'history', settings: 'sliders', waybill: 'waybill', tracking: 'pin', prom: 'store',
       admin: 'admin', access: 'lock', staffStats: 'people', activity: 'history', prices: 'price',
       imports: 'upload', statistics: 'chart', notebook: 'notebook'
     };
     const menuGroups = [
       ['Основное', ['profile', 'stock', 'photos', 'pairing', 'searchHistory', 'settings']],
+      ['Работа со складом', ['receiving', 'sales']],
       ['Работа с клиентами', ['waybill', 'tracking', 'prom']],
       ['Для администрации', ['admin', 'access', 'staffStats', 'activity', 'prices', 'imports', 'statistics', 'notebook']]
     ];
@@ -2374,11 +2469,11 @@
         return items ? `<h2 class="menu-heading" id="${id}-options">${title}</h2>
           <section class="panel menu ${id === 'admin' ? 'tools' : ''}" aria-labelledby="${id}-options">${items}</section>` : '';
       }
-      const adminTools = group(2, 'admin');
+      const tools = group(3, 'admin');
       main.innerHTML = `<h1 class="page-heading">Прочее</h1>
         <div class="menu-layout">
-          <div>${group(0, 'main')}${group(1, 'client')}</div>
-          ${adminTools ? '<div>' + adminTools + '</div>' : ''}
+          <div>${group(0, 'main')}${group(1, 'warehouse')}${group(2, 'client')}</div>
+          ${tools ? '<div>' + tools + '</div>' : ''}
         </div>`;
     }
 
@@ -2443,15 +2538,31 @@
     }
     window.addEventListener('resize', updateQuickArrows);
 
+    let language = read(personalKey('language'),'ru') === 'uk' ? 'uk' : 'ru';
+    document.documentElement.lang = language;
+
     function settings(tab = 'quick') {
       main.innerHTML = `${moreHeading('Настройки')}
         <div class="stack">
+          <label class="panel tool-panel language-choice">Язык интерфейса
+            <select id="language" translate="no"><option value="ru">Русский</option><option value="uk">Українська</option></select>
+          </label>
           ${segments({quick:'Быстрый доступ', alerts:'Уведомления'}, tab, 'Настройки')}
           <div id="preferences" class="stack"></div>
         </div>`;
       main.querySelector('.segments').onclick = event => {
         const key = event.target.closest('button')?.dataset.option;
         if (key && key !== tab) settings(key);
+      };
+      $('#language').value = language;
+      $('#language').onchange = ({target}) => {
+        if (!save(personalKey('language'),target.value)) { target.value = language; return; }
+        language = target.value;
+        document.documentElement.lang = language;
+        drawNavigation();
+        navigate('settings');
+        if (tab !== 'quick') settings(tab);
+        updateBell();
       };
       if (tab === 'quick') quickSettings();
       else alertSettings();
@@ -2503,7 +2614,6 @@
       return catalogs[key];
     }
 
-    // Запоминаем законченный поиск, чтобы каждое нажатие клавиши не создавало новую строку.
     function rememberSearch() {
       if (!searchPending) return;
       searchPending = false;
@@ -2555,7 +2665,7 @@
           return;
         }
         if (forget != null) rows.splice(Number(forget), 1);
-        else if (confirm('Очистить историю поиска?')) rows.length = 0;
+        else if (confirm(ui('Очистить историю поиска?'))) rows.length = 0;
         else return;
         if (save(searchesKey, rows)) searchHistory();
       };
@@ -2569,6 +2679,191 @@
     main.addEventListener('keydown', event => {
       if (event.key === 'Enter' && !event.isComposing) rememberSearch();
     });
+
+    let mediaDatabase;
+    function mediaStore() {
+      if (!mediaDatabase) mediaDatabase = new Promise((resolve, reject) => {
+        const request = indexedDB.open('wc_media', 1);
+        request.onupgradeneeded = () => request.result.createObjectStore('files');
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      return mediaDatabase;
+    }
+
+    async function mediaRequest(mode, run) {
+      const db = await mediaStore();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('files', mode);
+        const result = run(tx.objectStore('files'));
+        tx.oncomplete = () => resolve(result?.result);
+        tx.onabort = () => reject(tx.error);
+      });
+    }
+
+    const fileId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+    const isPhoto = file => /^image\/(jpeg|jpg|png|webp|gif|avif|bmp|heic|heif)$/i.test(file.type);
+    function fileData(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function storeFiles(files, online = false) {
+      const refs = files.map(file => ({id:fileId(), name:file.name, type:file.type, size:file.size}));
+      if (!refs.length) return refs;
+      if (online) {
+        for (const [i,file] of files.entries()) refs[i].data = await fileData(file);
+      } else {
+        await mediaRequest('readwrite', store => files.forEach((file,i) => store.put(file,refs[i].id)));
+      }
+      return refs;
+    }
+
+    function dropFiles(refs = []) {
+      const local = refs.filter(file => !file.data);
+      if (local.length) mediaRequest('readwrite', store => local.forEach(file => store.delete(file.id))).catch(() => {});
+    }
+
+    async function loadFile(file) {
+      if (file instanceof Blob) return file;
+      if (!file.data) return mediaRequest('readonly', store => store.get(file.id));
+      const raw = atob(file.data.split(',')[1]);
+      return new Blob([Uint8Array.from(raw, c => c.charCodeAt(0))], {type:file.type});
+    }
+
+    function releaseMedia(node) {
+      for (const img of node.querySelectorAll('img[data-local-media]')) URL.revokeObjectURL(img.src);
+    }
+
+    function showFiles(box, files, remove) {
+      releaseMedia(box);
+      box.replaceChildren();
+      files.forEach((file,i) => {
+        const tile = document.createElement('div');
+        tile.className = 'media-tile';
+        const title = escapeHtml(file.name);
+        tile.innerHTML = `<button type="button" class="file-link" translate="no" title="${title}">${icon('upload',17)}<span>${title}</span></button>
+          ${remove ? `<button type="button" class="remove-file" aria-label="Убрать файл">${icon('close',16)}</button>` : ''}`;
+        box.append(tile);
+        if (remove) tile.lastElementChild.onclick = () => remove(i);
+        const button = tile.firstElementChild;
+        const download = blob => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = file.name;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+        };
+        button.onclick = async () => {
+          try {
+            const blob = await loadFile(file);
+            if (!blob) throw Error();
+            if (!isPhoto(blob) || dialog.open) return download(blob);
+            const url = URL.createObjectURL(blob);
+            openDialog(file.name, `<div class="stack"><img class="photo-preview" src="${url}" alt="">
+              <button id="save-photo" class="button outline">Скачать</button></div>`);
+            $('#save-photo').onclick = () => download(blob);
+            dialog.addEventListener('close', () => URL.revokeObjectURL(url), {once:true});
+          } catch { notify('Не удалось открыть файл'); }
+        };
+        if (isPhoto(file)) loadFile(file).then(blob => {
+          if (!button.isConnected || !blob || !isPhoto(blob)) return;
+          const img = new Image();
+          img.alt = file.name;
+          img.dataset.localMedia = '';
+          img.src = URL.createObjectURL(blob);
+          img.onerror = () => { URL.revokeObjectURL(img.src); button.textContent = file.name; };
+          button.replaceChildren(img);
+        }).catch(() => {});
+      });
+    }
+
+    const warehouseKeys = {receiving:'wc_receiving', sales:'wc_used_sales'};
+    function warehousePage() {
+      const section = page;
+      const receiving = section === 'receiving';
+      const key = warehouseKeys[section];
+      const rows = read(key, []);
+      releaseMedia(main);
+      main.innerHTML = `<div class="work-title">${moreHeading(menuLabels[section])}
+        <button class="button" id="warehouse-add">${icon('plus',18)}${receiving ? 'Добавить' : 'Продать'}</button></div>
+        <div class="work-grid">${rows.map((row,i) => `<article class="panel tool-panel stack">
+          <div class="between work-meta"><b>${receiving ? escapeHtml(row.qty) + ' шт.' : 'Продажа Б/У'}</b>
+          ${row.confirmed ? `<span class="done-tag row">${icon('check',16)}Подтверждено</span>` : '<span class="muted">Ожидает</span>'}</div>
+          <div class="media-strip" data-photos="${i}"></div>
+          ${row.note ? `<p class="sale-note" translate="no">${escapeHtml(row.note)}</p>` : ''}
+          ${byline(row.by, stamp(row.ts))}
+          ${!row.confirmed ? `<button class="button" data-accept="${i}">Подтвердить</button>` : ''}
+        </article>`).join('') || `<div class="panel">${empty('box',receiving ? 'Поступлений пока нет' : 'Продаж пока нет')}</div>`}</div>`;
+      $('#warehouse-add').onclick = () => warehouseForm(section);
+      main.querySelectorAll('[data-photos]').forEach(box => showFiles(box,rows[box.dataset.photos].files));
+      main.querySelectorAll('[data-accept]').forEach(button => button.onclick = () => {
+        const current = read(key, []);
+        const row = current.find(r => r.id === rows[button.dataset.accept].id);
+        if (row && !row.confirmed && canUse(section)) {
+          row.confirmed = Date.now();
+          row.confirmedBy = currentUser.name;
+          if (!save(key,current)) return;
+          logAction(section,'Получение подтверждено',row.qty + ' шт.');
+        }
+        warehousePage();
+      });
+    }
+
+    function warehouseForm(section) {
+      const receiving = section === 'receiving';
+      const files = [];
+      openDialog(receiving ? 'Получение товара' : 'Продажа Б/У', `
+        <form id="warehouse-form" class="stack">
+          <input type="file" accept="image/*" ${receiving ? '' : 'multiple'} hidden>
+          <button type="button" class="button outline media-picker">${icon('scan')}${receiving ? 'Фото этикетки' : 'Добавить фотографии'}</button>
+          <div class="media-strip"></div>
+          ${receiving ? `<label>Количество, шт.<input type="number" name="qty" inputmode="numeric" required min="1" max="99999" step="1"></label>`
+            : '<label>Описание<textarea name="note" rows="4" placeholder="Склад, количество, цена"></textarea></label>'}
+          <button class="button" type="submit">${receiving ? 'Добавить' : 'Подтвердить'}</button>
+        </form>`);
+      const form = $('#warehouse-form');
+      const input = form.querySelector('[type=file]');
+      const render = () => showFiles(form.querySelector('.media-strip'), files, i => { files.splice(i,1); render(); });
+      form.querySelector('.media-picker').onclick = () => input.click();
+      input.onchange = () => {
+        const picked = [...input.files];
+        input.value = '';
+        if (!picked.length) return;
+        if (picked.some(file => !isPhoto(file))) return notify('Выберите фотографии');
+        if (receiving) files.length = 0;
+        files.push(...picked);
+        render();
+      };
+      dialog.addEventListener('close', () => releaseMedia(form), {once:true});
+      form.onsubmit = async event => {
+        event.preventDefault();
+        if (!files.length) return notify('Добавьте фото');
+        if (!canUse(section) || form.inert) return;
+        form.inert = true;
+        try {
+          const refs = await storeFiles(files);
+          if (!form.isConnected || !dialog.open) return dropFiles(refs);
+          const key = warehouseKeys[section];
+          const now = Date.now();
+          const row = {id:fileId(),ts:now,by:currentUser.name,files:refs,confirmed:receiving ? null : now,
+            qty:receiving ? Number(form.elements.qty.value) : null, note:form.elements.note?.value.trim() || ''};
+          if (!save(key,[row,...read(key,[])])) return dropFiles(refs);
+          dialog.close();
+          logAction(section, receiving ? 'Добавлено поступление' : 'Продажа Б/У', receiving ? row.qty + ' шт.' : row.note);
+          warehousePage();
+        } catch { notify('Не удалось сохранить фотографии'); }
+        finally { form.inert = false; }
+      };
+    }
+
+    function tireAt(source, index) {
+      return catalogRows(source).find(tire => tire.index === Number(index));
+    }
 
     const photos = [];
     let loadingPhotos = false;
@@ -2779,7 +3074,10 @@
       catalog.file = file;
       catalog.rows = undefined;
       catalog.options = undefined;
-      if (source === 'used') catalogs.fresh.rows = undefined;
+      if (source === 'used') {
+        catalogs.fresh.rows = undefined;
+        catalogs.fresh.options = undefined;
+      }
     }
 
     function catalogRows(source) {
@@ -2793,14 +3091,13 @@
     function recordTire(move) {
       if (move.tireIndex == null) return null;
       const source = move.catalog || 'used';
-      const tire = catalogRows(source)[recordIndex(move, stockFile(source))];
+      const tire = tireAt(source,recordIndex(move, stockFile(source)));
       return tire && matchesTire(move, tire) ? tire : null;
     }
 
-    // После пересортировки Excel строка может сменить номер. Активные заявки
-    // привязываем к товару, а не к месту, которое он занимал в старом файле.
     function replaceCatalog(source, data, filename) {
-      const old = catalogRows(source);
+      catalogRows(source);
+      const old = catalogs[source].all;
       const file = { data, filename, updatedAt: Date.now(), links: {} };
       const byCode = new Map();
       for (const [i, row] of data.entries()) {
@@ -2817,7 +3114,7 @@
           file.links[move.id] = -1;
           continue;
         }
-        const tire = old[previous];
+        const tire = old[previous]?.original || old[previous];
         const options = tire ? byCode.get(tire.sku || tire.size) || [] : [];
         const candidates = options.filter(index => {
           const row = data[index];
@@ -2842,7 +3139,7 @@
             file.links[move.id] = -1;
             continue;
           }
-          throw Error(`По данным файла на складе «${move.from}» не хватает шин для заявки ${move.id}.`);
+          throw Error(`По данным файла на складе «${move.from}» не хватает шин для заявки «${recordProduct(move)}».`);
         }
         file.links[move.id] = next;
         if (move.status !== 'notfound') {
@@ -2914,7 +3211,6 @@
     }
 
 
-    // Для двух складских выгрузок нужны только таблица строк и первый лист XLSX.
     async function sheetReader(file) {
       if (!/\.xlsx$/i.test(file.name)) throw Error('Выберите файл Excel с расширением .xlsx');
       if (file.size > 24 * 1024 * 1024) throw Error('Выберите файл размером до 24 МБ');
@@ -3039,7 +3335,6 @@
           data.push([...specs, price(row[12]), stock]);
           continue;
         }
-        // В столбце «СТАРЫЙ» текст означает артикул, число — количество.
         const sku = typeof row[10] === 'string' ? row[10] : '';
         const stock = [sku ? 0 : quantity(row[10]), ...row.slice(11, 14).map(quantity)];
         const located = stock.reduce((a, b) => a + b, 0);
@@ -3081,7 +3376,7 @@
         tire.tread && tire.tread + ' мм', tire.year, tire.load, tire.country, tire.section === 'singles' && sections.singles];
       const stock = tire.stock.map((n, i) => n ? `${stockLocations[i]} (${n} шт.)` : '').filter(Boolean);
       if (tire.unassigned) stock.push(`Без склада (${tire.unassigned} шт.)`);
-      return `<button class="row product-line" data-item="${tire.index}" ${pricing ? 'aria-haspopup="dialog"' : ''}>
+      return `<button class="row product-line" data-source="${tire.source}" data-wheel="${tire.index}" data-item="${tire.index}" ${pricing ? 'aria-haspopup="dialog"' : ''}>
         <span class="grow">
           <b>${escapeHtml(tireName(tire))}</b>
           <small class="facts">${facts(details)}</small>
@@ -3100,7 +3395,6 @@
     function productLookup() {
       const pricing = page === 'prices';
       const state = pricing ? priceSearch : pairSearch;
-      // Для подбора берём весь каталог Б/У независимо от вида шины.
       const rows = catalogRows(pricing ? priceSearch.source : 'used');
       const filters = lookupFilters[page];
       main.innerHTML = `
@@ -3151,7 +3445,7 @@
       box.onclick = event => {
         const line = event.target.closest('[data-item]');
         if (!line) return;
-        const tire = rows[line.dataset.item];
+        const tire = rows.find(t => t.index === Number(line.dataset.item));
         if (pricing) editPrice(tire, render);
         else showPairs(tire, rows);
       };
@@ -3181,7 +3475,7 @@
         const prices = { ...file.prices };
         if (amount === tire.basePrice) delete prices[tire.index];
         else prices[tire.index] = amount;
-        const next = { ...file, prices };
+        const next = { ...file, prices, priceTimes:{...file.priceTimes,[tire.index]:Date.now()} };
         if (!save('wc_stock_' + tire.source, next)) return;
         const title = catalogs[tire.source].title;
         const change = amount == null ? 'Убрали цену ' + money(tire.price)
@@ -3269,13 +3563,12 @@
     const fullStamp = new Intl.DateTimeFormat('ru', { dateStyle: 'short', timeStyle: 'short' });
     const stamp = ts => fullStamp.format(new Date(ts));
     const money = amount => Number.isFinite(amount) ? amount.toLocaleString('ru') + ' грн' : 'Без цены';
-    const auditTypes = { move: 'Перемещения', issue: 'Выдачи', ship: 'Отправки',
+    const auditTypes = { receiving:'Получение товара', sales:'Продажа Б/У', manageStock:'Изменения каталога', move: 'Перемещения', issue: 'Выдачи', ship: 'Отправки',
       staff: 'Сотрудники', prices: 'Цены', imports: 'Обновления базы', notebook: 'И-НЕТ тетрадь',
       tracking: 'Отслеживание ТТН', access: 'Управление доступом' };
-    const auditIcons = { move: 'move', issue: 'issue', ship: 'ship', staff: 'user', prices: 'price', imports: 'upload',
+    const auditIcons = { receiving:'box', sales:'price', manageStock:'wheel', move: 'move', issue: 'issue', ship: 'ship', staff: 'user', prices: 'price', imports: 'upload',
       notebook: 'notebook', tracking: 'pin', access: 'lock' };
 
-    // Статусы и создание заявок уже хранятся в самих заявках.
     function logAction(kind, title, detail, archived = []) {
       const entry = { kind, title, detail, by: currentUser.name, ts: Date.now() };
       const history = [entry, ...archived, ...read('wc_activity', [])];
@@ -3292,7 +3585,6 @@
       return entries;
     }
 
-    // В старых заявках описание из каталога сохранялось вместе с разделителями.
     function recordProduct(item) {
       if (item.warehouse) return item.name;
       return item.tireIndex == null ? item.wheel : item.wheel?.replaceAll(' · ', ', ');
@@ -3306,19 +3598,31 @@
       return statuses[status] || types[kind];
     }
 
+    function withoutRecordNumber(text) {
+      return (text || '').replace(/^(?:TR|SH)-\d+(?=$|[\s,·:])[\s,·:]*/i, '');
+    }
+
+    function savedActivity() {
+      const events = read('wc_activity', []);
+      for (const event of events) {
+        if (Object.hasOwn(types, event.kind)) event.detail = withoutRecordNumber(event.detail);
+      }
+      return events;
+    }
+
     function recordEvents(item, previous) {
       if (item.status === 'draft') return [];
       const kind = item.kind || 'ship';
       const product = recordProduct(item);
       const route = item.warehouse ? `Склад «${item.warehouse}»` : recordTitle(item);
-      const detail = `${item.id}, ${route}\n${product}, ${item.qty} шт.`;
+      const detail = `${route}\n${product}, ${item.qty} шт.`;
       const ts = item.createdAt || previous?.ts;
       const entries = [];
       if (ts) entries.push({ kind, ts, by: item.createdBy || previous?.author, title: creationTitles[kind], detail });
       let last = 'new';
       for (const entry of item.hist) {
         const title = entry.st === last ? 'Изменён комментарий' : actionTitle(kind, entry.st);
-        entries.push({ kind, ts: entry.ts, by: entry.by, title, detail: entry.note ? detail + '\n' + entry.note : detail });
+        entries.push({ kind, ts: entry.ts, by: entry.by, title, detail: kind !== 'move' && entry.note ? detail + '\n' + entry.note : detail });
         last = entry.st;
       }
       return entries;
@@ -3329,13 +3633,14 @@
     const promKey = currentUser.jobKey === 'wc_job' ? 'wc_prom_alerts' : personalKey('prom_alerts');
     const promAlerts = { orders: 'Новые заказы', chat: 'Сообщения покупателей', reviews: 'Новые отзывы' };
     const alertTargets = {
+      receiving:'receiving', sales:'sales', manageStock:'manageStock',
       move:'transfers', issue:'transfers', ship:'ships', chat:'chat', prom:'prom', tracking:'tracking',
       prices:'prices', imports:'imports', notebook:'notebook', staff:'admin', access:'access'
     };
     const alertGroups = [
       ['Заявки и сообщения', ['move','issue','ship','chat','tracking']],
       ['PROM.ua', ['prom']],
-      ['Прочее', ['prices','imports','notebook','staff','access']]
+      ['Прочее', ['receiving','sales','manageStock','prices','imports','notebook','staff','access']]
     ];
     const alertLabels = {...auditTypes, chat:'Чат сотрудников', prom:'Уведомления PROM.ua', prices:'Изменения цен'};
     let alertPrefs = read(alertsKey, {});
@@ -3368,7 +3673,6 @@
           if (!save(promKey, {...read(promKey, {}), [target.name]:target.checked})) target.checked = !target.checked;
           return;
         }
-        // После включения не показываем пропущенные за время паузы события.
         const next = {...alertPrefs, [target.name]:target.checked ? Date.now() : false};
         if (!save(alertsKey, next)) {
           target.checked = !target.checked;
@@ -3396,11 +3700,10 @@
           for (const entry of recordEvents(item)) add(entry, list.prefix + '|' + item.id);
         }
       }
-      for (const event of read('wc_activity', [])) add(event);
-      // Системные сообщения чата уже учтены в истории заявок.
+      for (const event of savedActivity()) add(event);
       for (const msg of messages) {
-        if (msg.kind === 'event' || msg.author === currentUser.name || !visibleMessage(msg)) continue;
-        add({kind:'chat', ts:msg.ts, title:msg.author || 'Чат', detail:messageText(msg)});
+        if (msg.kind === 'event' || mine(msg) || !visibleMessage(msg)) continue;
+        add({kind:'chat', ts:msg.ts, title:msg.author || 'Чат', detail:attachmentSummary(msg)});
       }
       return entries.sort((a,b) => b.ts - a.ts).slice(0, 100);
     }
@@ -3443,7 +3746,7 @@
     }
 
     function activity() {
-      const history = read('wc_activity', []);
+      const history = savedActivity();
       for (const event of history) {
         if (event.title.startsWith('Цена · ')) {
           event.title = event.title.replace('Цена · ', 'Цена с ').replace(' → ', ' до ');
@@ -3461,7 +3764,7 @@
           }
         }
       }
-      const needed = {move:'transfers', issue:'transfers', ship:'ships', tracking:'tracking',
+      const needed = {receiving:'receiving',sales:'sales',manageStock:'manageStock',move:'transfers', issue:'transfers', ship:'ships', tracking:'tracking',
         notebook:'notebook', access:'access', prices:'prices', imports:'imports'};
       const entries = history.filter(e => Object.hasOwn(auditTypes,e.kind) && Number.isFinite(e.ts) && (!needed[e.kind] || canUse(needed[e.kind]))).sort((a,b) => b.ts-a.ts);
       const people = new Set([currentUser.name, ...entries.map(e => e.by).filter(Boolean)]);
@@ -3524,7 +3827,7 @@
       const end = new Date(start);
       if (unit === 'month') end.setMonth(end.getMonth() + 1);
       else end.setDate(end.getDate() + days);
-      const format = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'long', year: 'numeric' });
+      const format = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'long', year: 'numeric' });
       let label = format.format(start);
       if (unit === 'month') label = start.toLocaleDateString('ru', { month: 'long', year: 'numeric' });
       if (unit === 'week') {
@@ -3559,7 +3862,6 @@
       for (const item of transfers) {
         let ts = item.statusAt;
         if (!ts) {
-          // Правка комментария не переносит выдачу на другую дату.
           let last = 'new';
           ts = item.createdAt || previous.get(item.id)?.ts;
           for (const e of item.hist) {
@@ -3640,7 +3942,6 @@
       $('#next-period').onclick = () => { if (period.offset < 0) period.offset++; statistics(); };
     }
 
-    // Перемещения, выдачи и отправки
     const lists = {
       transfers: { rows: transfers, filter: 'all', query: '', prefix: 'TR', key: 'wc_trs' },
       ships: { rows: shipments, filter: 'all', query: '', prefix: 'SH', key: 'wc_ships' }
@@ -3811,7 +4112,7 @@
     }
 
     function nextNumber(list) {
-      const previous = list === lists.ships ? read('wc_last_ship', 0) : 0;
+      const previous = read(list === lists.ships ? 'wc_last_ship' : 'wc_last_transfer', 0);
       return list.rows.reduce((max, item) => Math.max(max, Number(item.id.slice(3)) || 0), previous) + 1;
     }
 
@@ -3886,7 +4187,6 @@
       for (; recordOffset < rows.length; recordOffset++) {
         const item = rows[recordOffset];
         if (filter !== 'all' && filter !== (shipping ? item.status : item.kind)) continue;
-        // Ранее сохранённые черновики оставляем в локальных данных.
         if (shipping && item.status === 'draft') continue;
         const route = shipping ? `Склад «${item.warehouse}»` : recordTitle(item);
         const product = recordProduct(item);
@@ -3897,10 +4197,10 @@
         cards.push(`
           <button class="panel record" data-record="${prefix}|${escapeHtml(item.id)}">
             <span class="between"><span class="row">${icon(shipping ? 'ship' : item.kind)}${escapeHtml(route)}</span>
-              ${statusLabel(item.status)}</span>
+              ${recordStatus(item)}</span>
             <span class="between product"><span class="grow">${escapeHtml(product)}</span>${escapeHtml(item.qty)} шт.</span>
             ${subtitle ? `<small>${escapeHtml(subtitle)}</small>` : ''}
-            ${item.note ? `<span>${escapeHtml(item.note)}</span>` : ''}
+            ${item.note ? `<span class="record-note" translate="no">${escapeHtml(item.note)}</span>` : ''}
             ${last ? byline(last.by, formatTime(last.ts)) : ''}
           </button>`);
       }
@@ -3954,6 +4254,7 @@
           </label>
           ${shipping ? '<label>Номер ТТН<input name="ttn" inputmode="numeric"></label>' : ''}
           <label>Комментарий<textarea name="note" rows="2"></textarea></label>
+          ${shipping ? '' : urgentToggle}
           <button class="button">Создать</button>
         </form>`);
       if (!shipping) setKind($('#create-record'), kind);
@@ -3963,6 +4264,8 @@
       form.dataset.type = kind;
       const issue = kind === 'issue';
       const { client, to } = form.elements;
+      const urgent = form.elements.urgent;
+      if (urgent) urgent.parentElement.hidden = urgent.disabled = issue;
       client.required = issue;
       client.disabled = client.parentElement.hidden = !issue;
       to.required = !issue;
@@ -3978,7 +4281,8 @@
     function saveRecord(list, rows, item) {
       if (item.tireIndex == null) return save(list.key, rows);
       const file = stockFile(item.catalog || 'used');
-      if (recordIndex(item, file) === -1) {
+      const index = recordIndex(item,file);
+      if (index === -1 || file.edits?.[index]?.deleted) {
         if (item.status !== transfers.find(row => row.id === item.id)?.status) {
           return notify('Заявку закрыли до обновления базы');
         }
@@ -4019,32 +4323,32 @@
       if (!product) return notify('Укажите название');
       if (!Number.isSafeInteger(qty) || qty < 1) return notify('Введите целое число больше нуля');
 
-      // Ссылки в чате не должны вести на другую отправку после удаления старой.
       const number = nextNumber(list);
       const id = recordId(list.prefix, number);
       const fields = shipping
         ? { warehouse: from, name: product, ttn: data.get('ttn').trim() }
         : { kind, from, to, client, wheel: product };
-      const item = { id, ...fields, qty, note, status: 'new', hist: [], createdAt: Date.now(),
+      const item = { id, ...fields, qty, note, urgent: kind === 'move' && data.has('urgent'), status: 'new', hist: [], createdAt: Date.now(),
         createdBy: currentUser.name, createdByKey: currentUser.jobKey };
       if (tire) {
         const owner = tire.stockOwner || tire;
         item.catalog = owner.source;
         item.tireIndex = owner.index;
-        item.sku = owner.sku;
+        const binding = owner.original || owner;
+        item.sku = binding.sku;
         if (tire.stockOwner) item.priceCatalog = tire.source;
         if (unassigned) item.unassigned = true;
-        if (!tire.sku) item.description = tire.description;
+        if (!binding.sku) item.description = binding.description;
       }
       if (!saveRecord(list, [item, ...list.rows], item)) return;
-      if (shipping) save('wc_last_ship', number);
+      save(shipping ? 'wc_last_ship' : 'wc_last_transfer', number);
       list.rows.unshift(item);
       dialog.close();
       list.filter = shipping || list.filter === 'all' ? 'all' : kind;
       list.query = '';
       navigate(shipping ? 'ships' : 'transfers');
       const action = creationTitles[kind];
-      logEvent(list, item, [action, `${product}, ${qty} шт.`, note].filter(Boolean).join('\n'));
+      logEvent(list, item, [action, `${product}, ${qty} шт.`, kind !== 'move' && note].filter(Boolean).join('\n'));
       notify(action);
     }
 
@@ -4053,7 +4357,7 @@
       const entries = item.hist.slice().reverse().map(entry => `
         <li>${statusLabel(Object.hasOwn(statuses, entry.st) ? entry.st : 'new')}
           ${byline(entry.by, formatTime(entry.ts))}
-          ${entry.note ? `<p>${escapeHtml(entry.note)}</p>` : ''}
+          ${item.kind !== 'move' && entry.note ? `<p>${escapeHtml(entry.note)}</p>` : ''}
         </li>`);
       return `<details class="changes"><summary>История статусов</summary>
         <ol>${entries.join('')}</ol></details>`;
@@ -4079,35 +4383,41 @@
       if (kind === 'issue' && item.status === 'issued' && Number.isFinite(item.unitPrice)) {
         fields.Выручка = money(item.unitPrice * item.qty);
       }
-      const archived = item.tireIndex != null && recordIndex(item, stockFile(item.catalog || 'used')) === -1;
+      const archived = item.tireIndex != null && !recordTire(item);
       const choices = [
         ['prepared', 'box'], shipping ? ['sent', 'ship'] : ['issued', 'check'],
         ['notfound', 'close'], ['nuance', 'alert']
       ];
       openDialog(types[kind], `
         <div class="stack" id="record" data-ref="${escapeHtml(ref)}">
-          <div class="between">${statusLabel(item.status)}<small>${escapeHtml(item.id)}</small></div>
+          <div class="between">${recordStatus(item)}</div>
           <dl class="fields">${Object.entries(fields).filter(([, value]) => value).map(([label, value]) =>
             `<dt>${label}</dt><dd>${escapeHtml(value)}</dd>`).join('')}</dl>
+          ${kind !== 'issue' && item.note ? `
+            <div>
+              <small>Комментарий</small>
+              <p class="record-note" translate="no">${escapeHtml(item.note)}</p>
+            </div>` : ''}
           ${statusHistory(item)}
           ${archived ? '<p class="muted">Заявку закрыли до обновления базы.</p>' : ''}
-          <label>Комментарий<textarea rows="2" id="note" ${archived ? 'readonly' : ''}>${escapeHtml(item.note)}</textarea></label>
+          ${kind === 'issue' ? `<label>Комментарий<textarea rows="2" id="note" ${archived ? 'readonly' : ''}>${escapeHtml(item.note)}</textarea></label>` : ''}
           <div class="pair states" ${archived ? 'hidden' : ''}>${choices.map(([key, name]) =>
             `<button class="button outline ${key}" data-status="${key}" aria-pressed="${item.status === key}">
               ${icon(name, 18)}${statuses[key]}</button>`).join('')}
           </div>
           ${canUse('chat') ? `<button class="button outline" data-action="discuss">${icon('chat')}Обсудить в чате</button>` : ''}
-          ${shipping ? '<button class="danger" data-action="delete">Удалить отправку</button>' : ''}
+          ${shipping && canUse('manageRecords') ? '<button class="danger" data-action="delete">Удалить отправку</button>' : ''}
         </div>`);
     }
 
     function changeStatus(status) {
       const ref = $('#record').dataset.ref;
       const { list, item } = findRecord(ref);
-      const note = $('#note').value.trim();
-      if (item.status === status && note === (item.note || '')) return;
+      const note = item.kind === 'issue' ? $('#note').value.trim() : undefined;
+      if (item.status === status && (note === undefined || note === (item.note || ''))) return;
       const entry = { st: status, by: currentUser.name, byKey: currentUser.jobKey, ts: Date.now(), note };
-      const updated = { ...item, status, note, hist: [...item.hist, entry] };
+      const updated = { ...item, status, hist: [...item.hist, entry] };
+      if (note !== undefined) updated.note = note;
       if (status !== item.status) {
         updated.statusAt = entry.ts;
         if (item.kind === 'issue' && status === 'issued') {
@@ -4129,35 +4439,268 @@
       viewRecord(ref);
     }
 
-    function deleteShipment() {
-      const { item } = findRecord($('#record').dataset.ref);
-      if (!confirm(`Удалить отправку «${item.name}»?`)) return;
-      if (!save('wc_ships', shipments.filter(row => row !== item))) return;
-      logAction('ship', 'Отправка удалена', item.id + '\n' + item.name, recordEvents(item, oldCreationEvents().get(item.id)));
-      shipments.splice(shipments.indexOf(item), 1);
-      updateBell();
-      dialog.close();
-      navigate(page);
+    const urgentToggle = '<label class="row urgent-toggle"><input type="checkbox" name="urgent">Отметить как срочно</label>';
+    function recordStatus(item) {
+      if (!item.urgent) return statusLabel(item.status);
+      return `<span class="row record-status">${statusLabel(item.status)}
+        <span class="urgent" title="Помечено как срочно"><b aria-hidden="true">!</b>Срочно</span></span>`;
     }
 
-    // Чат и события склада
+    function saveWheel(tire, edit) {
+      const owner = tire.stockOwner || tire;
+      const {source,index} = owner;
+      const file = stockFile(source);
+      if (tireAt(source,index) !== owner) return notify('Данные изменились. Откройте шину заново');
+      const next = {...file, edits:{...file.edits,[index]:edit}};
+      if (!save('wc_stock_' + source,next)) return;
+      rememberSearch();
+      useStockFile(source,next);
+      logAction('manageStock',edit.deleted ? 'Шина удалена' : 'Данные шины изменены',tireLabel(tire));
+      dialog.close();
+      const loaded = shown;
+      if (!edit.deleted && tire.sku && edit.fields[10] !== tire.sku) {
+        const state = searchState(page);
+        if (state && searchable(state.query) === searchable(tire.sku)) {
+          state.query = edit.fields[10] || edit.fields[4];
+        }
+      }
+      pages[page]();
+      if (catalogs[page]) {
+        while (shown < loaded && shown < matches.length) showMoreTires();
+      }
+      notify(edit.deleted ? 'Шина удалена' : 'Изменения сохранены');
+    }
+
+    function linkedTire(tire) {
+      return tire.stockOwner ? tire : tire.source === 'used' && catalogRows('fresh').find(t => t.stockOwner === tire);
+    }
+
+    function removeWheel(tire) {
+      if (!canUse('manageStock')) return;
+      const owner = tire.stockOwner || tire;
+      if (transfers.some(m => m.tireIndex != null && !['issued','notfound'].includes(m.status) && matchesTire(m,owner))) {
+        return notify('Сначала закройте заявку на эту шину');
+      }
+      const where = linkedTire(tire) ? ' из обоих каталогов' : '';
+      if (confirm(ui('Удалить шину' + where + '?') + '\n' + tireLabel(tire))) saveWheel(tire,{deleted:true});
+    }
+
+    function editWheel(tire) {
+      if (!canUse('manageStock')) return;
+      const owner = tire.stockOwner || tire;
+      const linked = linkedTire(tire);
+      const select = (name,label,options,value) => `<label>${label}<select name="${name}">
+        ${Object.entries(options).map(([v,text]) => `<option value="${v}" ${value === v ? 'selected' : ''}>${text}</option>`).join('')}</select></label>`;
+      const qty = (name,label,value) => `<label>${label}<input name="${name}" type="number" min="0" max="9999" step="1" required inputmode="numeric" value="${value}"></label>`;
+      const fields = {brand:'Бренд',model:'Модель',size:'Размер',extra:'Маркировка',sku:'Артикул',load:'Индекс нагрузки и скорости',
+        country:'Страна', year:'Год выпуска', tread:'Протектор, мм'};
+      openDialog('Изменить шину', `<form class="stack" id="wheel-editor">
+        ${linked ? '<small>Характеристики и остатки изменятся в обоих каталогах.</small>' : ''}
+        <div class="pair">
+          ${Object.entries(fields).map(([key,label]) => `<label>${label}<input name="${key}" value="${escapeHtml(key === 'model' ? cleanModel(tire.model) : tire[key])}" ${key === 'size' ? 'required' : ''}></label>`).join('')}
+          <label>Цена, грн<input type="number" name="price" inputmode="decimal" min="0" step="0.01" max="99999999" value="${tire.price ?? ''}"></label>
+          ${select('kind','Вид',{used:'Б/У',demo:'Демо',new:'Новые'},tire.kind)}
+          ${select('season','Сезон',{'':'Не указан','Л':'Лето','З':'Зима','В/С':'Всесезонные'},tire.season)}
+          ${tire.source === 'fresh' || linked ? select('section','Раздел',{regular:'Основной список',singles:'Распаровка'},(linked || tire).section) : ''}
+          ${select('flag','Отметка',{'':'Нет',check:'Уточнить цену',reserve:'В резерве'},owner.flag || '')}
+        </div>
+        <h3>Доступно на складах</h3>
+        <div class="pair">${stockLocations.map((name,i) => qty('location'+i,name,tire.stock[i])).join('')}
+          ${qty('unassigned','Без склада',owner.flag === 'reserve' ? owner.unlocated : tire.unassigned)}
+        </div>
+        <button class="button">Сохранить</button>
+      </form>`);
+      const form = $('#wheel-editor');
+      form.onsubmit = event => {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        for (const field in fields) data[field] = data[field].trim();
+        if (!data.brand && !data.model) return notify('Укажите бренд или модель');
+        if (!data.size) return notify('Укажите размер');
+        if (data.tread && !/^\d+(?:[.,]\d+)?$/.test(data.tread)) return notify('Проверьте глубину протектора');
+        const type = {used:'Б.У.',demo:'Демо',new:'Нова'}[data.kind];
+        if (cleanModel(tire.model) !== tire.model) {
+          data.model = [cleanModel(data.model),type,data.tread && data.tread+'mm'].filter(Boolean).join(' ');
+        }
+        const edit = {
+          fields:[type,data.size,data.extra,data.brand,data.model,data.load,data.country,data.year,data.season,data.tread,data.sku],
+          adjustments:owner.stock.map((value,i) => (owner.adjustments?.[i] || 0) + Number(data['location'+i]) - value),
+          unlocated: (owner.flag === 'reserve' ? 0 : (owner.unlocated || 0) - owner.unassigned) + Number(data.unassigned),
+          flag:data.flag, prices:{...owner.edit?.prices}
+        };
+        if (data.flag === 'reserve' && owner.unassigned > 0 && owner.unassigned !== owner.unlocated) return notify('Сначала закройте заявку на эту шину');
+        if (owner.unlocated == null && !edit.unlocated && !edit.adjustments.some(Boolean)) edit.unlocated = null;
+        if (data.section) edit.singles = Number(data.section === 'singles');
+        const price = data.price === '' ? null : Number(data.price);
+        if (price !== tire.price) edit.prices[tire.source] = {value:price,ts:Date.now()};
+        const trial = tireBalance({...owner,...edit},transfers);
+        if (trial.unassigned < 0 || trial.stock.some(n => n < 0)) return notify('Проверьте остатки на складах');
+        saveWheel(tire,edit);
+      };
+    }
+
+    function manageRecord(ref) {
+      const {list,item} = findRecord(ref);
+      const section = list === lists.ships ? 'ships' : 'transfers';
+      if (item && canUse(section) && canUse('manageRecords')) return {list,item,section};
+    }
+
+    function editRecord(ref) {
+      const selected = manageRecord(ref);
+      if (!selected) return;
+      const {list,item,section} = selected;
+      const shipping = section === 'ships';
+      const issue = item.kind === 'issue';
+      const bound = item.tireIndex != null;
+      const archived = bound && !recordTire(item);
+      openDialog(shipping ? 'Изменить отправку' : 'Изменить заявку', `<form id="record-editor" class="stack">
+        ${warehouseSelect('from',shipping ? 'Склад' : 'Откуда',shipping ? item.warehouse : item.from)}
+        ${shipping ? '<label>Номер ТТН<input name="ttn"></label>' : issue ? '<label>Клиент<input name="client" required></label>' : warehouseSelect('to','Куда',item.to)}
+        <label>${shipping ? 'Название' : 'Колесо'}<input name="product" required ${bound ? 'readonly' : ''}></label>
+        <label>Количество, шт.<input name="qty" type="number" min="1" step="1" required inputmode="numeric"></label>
+        <label>Комментарий<textarea name="note" rows="3"></textarea></label>
+        ${shipping || issue ? '' : urgentToggle}
+        ${archived ? '<small>Заявку закрыли до обновления базы.</small>' : ''}
+        <button class="button">Сохранить</button></form>`);
+      const form = $('#record-editor');
+      const e = form.elements;
+      e.product.value = recordProduct(item);
+      e.qty.value = item.qty;
+      e.note.value = item.note || '';
+      if (e.ttn) e.ttn.value = item.ttn || '';
+      if (e.client) e.client.value = item.client || '';
+      if (e.urgent) e.urgent.checked = !!item.urgent;
+      if (archived) for (const field of [e.from,e.to,e.qty]) if (field) field.disabled = true;
+      form.onsubmit = event => {
+        event.preventDefault();
+        if (manageRecord(ref)?.item !== item) return notify('Откройте заявку заново');
+        const product = e.product.value.trim(), from = e.from.value, to = e.to?.value;
+        const qty = Number(e.qty.value);
+        if (!product) return notify('Укажите название');
+        if (!Number.isSafeInteger(qty) || qty <= 0) return notify('Проверьте количество колёс');
+        if (from === to) return notify('Выберите разные склады');
+        if (issue && !e.client.value.trim()) return notify('Укажите клиента');
+        const fields = shipping ? {name:product,warehouse:from,ttn:e.ttn.value.trim()}
+          : {from,to:to || '',wheel:bound ? item.wheel : product,client:e.client?.value.trim() || '',urgent:!!e.urgent?.checked};
+        const updated = {...item,...fields,qty,note:e.note.value.trim()};
+        if (!saveRecord(list,list.rows.map(r => r === item ? updated : r),updated)) return;
+        Object.assign(item,updated);
+        logAction(item.kind || 'ship',shipping ? 'Отправка изменена' : 'Заявка изменена',product);
+        dialog.close();
+        recordsPage();
+      };
+    }
+
+    function removeRecord(ref) {
+      const selected = manageRecord(ref);
+      if (!selected) return;
+      const {list,item,section} = selected;
+      const title = section === 'ships' ? 'Удалить отправку?' : 'Удалить заявку?';
+      if (!confirm(ui(title) + '\n' + recordProduct(item))) return;
+      const rows = list.rows.filter(row => row !== item);
+      if (!save(section === 'ships' ? 'wc_last_ship' : 'wc_last_transfer', nextNumber(list)-1)) return;
+      if (!saveRecord(list,rows,item)) return;
+      list.rows.splice(list.rows.indexOf(item),1);
+      logAction(item.kind || 'ship',section === 'ships' ? 'Отправка удалена' : 'Заявка удалена',
+        recordProduct(item),recordEvents(item,oldCreationEvents().get(item.id)));
+      dialog.close();
+      if (lists[page]) recordsPage();
+      else if (page === 'home') dashboard();
+      else if (page === 'activity') activity();
+    }
+
+    function contextTarget(target) {
+      const card = target.closest('[data-wheel],.record[data-record],.message:not(.log)');
+      if (!card || !main.contains(card)) return;
+      if (card.dataset.wheel != null && !canUse('manageStock')) return;
+      if (card.dataset.record && !manageRecord(card.dataset.record)) return;
+      return card;
+    }
+
+    function contextActions(card) {
+      const {msg, wheel, source, record} = card.dataset;
+      if (msg != null) return messageMenu(messages.filter(visibleMessage)[msg]);
+      const tire = wheel == null ? null : tireAt(source,wheel);
+      if (!record && !tire) return;
+      openDialog(tire ? tireName(tire) : types[findRecord(record).item.kind || 'ship'], `<div class="stack" id="context-actions">
+        <button class="button outline" id="context-edit">Изменить</button>
+        <button class="danger" id="context-delete">Удалить</button></div>`);
+      $('#context-edit').onclick = () => tire ? editWheel(tire) : editRecord(record);
+      $('#context-delete').onclick = () => tire ? removeWheel(tire) : removeRecord(record);
+    }
+
+    let hold, suppressClick;
+    function cancelHold() {
+      clearTimeout(hold?.timer);
+      hold = null;
+    }
+    document.addEventListener('pointerdown', event => {
+      cancelHold();
+      suppressClick = false;
+      const card = contextTarget(event.target);
+      if (!card || event.button !== 0 || !event.isPrimary) return;
+      hold = {x:event.clientX,y:event.clientY,timer:setTimeout(() => {
+        cancelHold();
+        if (!card.isConnected || dialog.open) return;
+        suppressClick = true;
+        contextActions(card);
+      },530)};
+    });
+    document.addEventListener('pointermove', event => {
+      if (hold && Math.hypot(event.clientX-hold.x,event.clientY-hold.y)>10) cancelHold();
+    });
+    for (const type of ['pointerup','pointercancel','scroll']) document.addEventListener(type,cancelHold,true);
+    document.addEventListener('touchend', event => {
+      if (suppressClick && event.cancelable) event.preventDefault();
+    },{capture:true,passive:false});
+    document.addEventListener('click', event => {
+      if (suppressClick && event.detail) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        suppressClick = null;
+      }
+    },true);
+    main.addEventListener('contextmenu', event => {
+      const card = contextTarget(event.target);
+      if (!card) return;
+      cancelHold();
+      event.preventDefault();
+      if (event.pointerType === 'touch') suppressClick = true;
+      if (!dialog.open) contextActions(card);
+    });
+    main.addEventListener('click', event => {
+      const menu = event.target.closest('[data-msg-menu]');
+      if (menu) contextActions(menu.closest('[data-msg]'));
+    });
+
     let messages = chatUrl ? [] : read('wc_msgs', []);
     let chatError = '';
     let lastResponse = '';
     let pendingFetch;
     let pollTimer;
     let draft = '';
+    let pendingFiles = [];
+    const mine = msg => msg.authorKey ? msg.authorKey === currentUser.jobKey : msg.author === currentUser.name;
+    function attachmentSummary(msg) {
+      return msg.text || msg.files?.map(f => f.name).join(', ') || '';
+    }
     let selectedRecord = '';
 
     function referenceLabel(ref) {
-      if (ref.t !== 'TR' || !ref.label?.includes(' → ')) return ref.label;
-      const [from, to] = ref.label.split(' → ').map(warehouseName);
+      const label = withoutRecordNumber(ref.label);
+      if (!label) {
+        const {item} = findRecord(ref.t + '|' + ref.id);
+        return item ? recordTitle(item) : ref.t === 'SH' ? types.ship : types.move;
+      }
+      if (ref.t !== 'TR' || !label.includes(' → ')) return label;
+      const [from, to] = label.split(' → ').map(warehouseName);
       return recordTitle({ from, to, kind: warehouses.includes(to) ? 'move' : 'issue', client: to });
     }
 
     function messageText(message) {
-      if (message.kind !== 'event' || !message.text || message.text.includes('\n')) return message.text;
-      return message.text.replace(' · ', '\n').replaceAll(' · ', ', ');
+      if (message.kind !== 'event') return message.text;
+      const text = withoutRecordNumber(message.text);
+      return text.includes('\n') ? text : text.replace(' · ', '\n').replaceAll(' · ', ', ');
     }
 
     function visibleMessage(message) {
@@ -4169,25 +4712,33 @@
       const recent = messages.filter(visibleMessage).slice(-3).reverse();
       $('#recent').innerHTML = recent.length ? recent.map(message => {
         const { ref, author, ts } = message;
-        const action = ref ? `data-record="${escapeHtml(ref.t + '|' + ref.id)}"` : 'data-page="chat"';
+        const action = ref && findRecord(ref.t + '|' + ref.id).item ? `data-record="${escapeHtml(ref.t + '|' + ref.id)}"` : 'data-page="chat"';
         return `<button class="row event" ${action}>
           ${symbol(ref ? (ref.t === 'SH' ? 'ship' : 'move') : 'chat')}
           <span class="grow"><b>${escapeHtml(ref ? referenceLabel(ref) : author)}</b>
-            <small>${escapeHtml(messageText(message))}</small></span>
+            <small ${message.kind === 'event' ? '' : 'translate="no"'}>${escapeHtml(message.kind === 'event' ? messageText(message) : attachmentSummary(message))}</small></span>
           <small>${formatTime(ts)}</small>
         </button>`;
       }).join('') : empty('history', 'Событий пока нет');
     }
 
-    function messageHtml(message) {
+    function messageHtml(message, index) {
       const { author, kind, ref, ts } = message;
-      const mine = author === currentUser.name;
-      const link = ref ? `<button class="row reference" data-record="${escapeHtml(ref.t + '|' + ref.id)}">
+      const link = ref ? `<button class="row reference" ${findRecord(ref.t + '|' + ref.id).item ? '' : 'disabled'} data-record="${escapeHtml(ref.t + '|' + ref.id)}">
         ${icon(ref.t === 'SH' ? 'ship' : 'move', 16)}${escapeHtml(referenceLabel(ref))}</button>` : '';
       const event = kind === 'event';
-      return `<div class="message ${event ? 'log' : mine ? 'mine' : ''}">
-        <div class="${event ? '' : 'bubble'}">${link}<p>${escapeHtml(messageText(message))}</p></div>
-        ${byline(mine ? 'Вы' : author, formatTime(ts))}
+      const own = mine(message);
+      return `<div class="message ${event ? 'log' : own ? 'mine' : ''}" data-msg="${index}">
+        <div class="${event ? '' : 'bubble'}">${link}
+          ${message.files?.length ? '<div class="media-strip"></div>' : ''}
+          <p ${event ? '' : 'translate="no"'}>${escapeHtml(messageText(message))}</p>
+        </div>
+        <div class="row message-meta">
+          ${byline(own ? 'Вы' : author,formatTime(ts))}
+          ${message.edited ? '<small>изменено</small>' : ''}
+          ${message.pinned ? icon('pin',14) : ''}
+          ${event ? '' : `<button data-msg-menu aria-label="Действия с сообщением">${icon('more',20)}</button>`}
+        </div>
       </div>`;
     }
 
@@ -4195,8 +4746,83 @@
       const box = $('#messages');
       const nearEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 70;
       const visible = messages.filter(visibleMessage);
+      releaseMedia(box);
       box.innerHTML = visible.length ? visible.map(messageHtml).join('') : empty('chat', 'Сообщений пока нет');
+      const pins = $('#chat-pins');
+      pins.innerHTML = visible.map((msg,i) => msg.pinned ?
+        `<button class="row" data-jump="${i}">${icon('pin',17)}<span translate="no">${escapeHtml(attachmentSummary(msg))}</span></button>` : '').join('');
+      pins.hidden = !pins.childElementCount;
+      pins.onclick = event => {
+        const pick = event.target.closest('[data-jump]');
+        if (pick) box.children[pick.dataset.jump].scrollIntoView({block:'center',behavior:'smooth'});
+      };
+      visible.forEach((msg,i) => {
+        if (msg.files?.length) showFiles(box.children[i].querySelector('.media-strip'), msg.files);
+      });
       if (scroll || nearEnd) box.scrollTop = box.scrollHeight;
+    }
+
+    async function modifyMessage(msg, changes) {
+      if (!canUse('chat') || msg.kind === 'event') return;
+      if (!mine(msg) && !Object.hasOwn(changes || {},'pinned')) return;
+      if (chatUrl) {
+        try {
+          const response = await fetch(chatUrl + '/messages/' + encodeURIComponent(msg.remoteId) + '.json', {
+            method:changes ? 'PATCH' : 'DELETE', body:changes ? JSON.stringify(changes) : undefined,
+            signal:AbortSignal.timeout(12000)
+          });
+          if (!response.ok) throw Error();
+          lastResponse = '';
+          syncChat();
+        } catch { return notify('Не удалось обновить сообщение'); }
+      } else {
+        const next = read('wc_msgs', []);
+        const index = next.findIndex(m => msg.id ? m.id === msg.id : m.ts === msg.ts && m.author === msg.author);
+        if (index < 0) return notify('Сообщение удалено');
+        if (changes) Object.assign(next[index],changes);
+        else next.splice(index,1);
+        if (!save('wc_msgs',next)) return;
+        if (!changes) dropFiles(msg.files);
+        messages = next;
+        if (page === 'chat') renderMessages();
+        updateBell();
+      }
+      dialog.close();
+    }
+
+    function messageMenu(msg) {
+      if (!msg || msg.kind === 'event') return;
+      openDialog('Сообщение', `<div class="stack">
+        <p class="sale-note" translate="no">${escapeHtml(attachmentSummary(msg))}</p>
+        <button class="button outline" id="pin-msg">${icon('pin')}${msg.pinned ? 'Открепить' : 'Закрепить'}</button>
+        ${mine(msg) ? `<button class="button outline" id="edit-msg">Изменить</button>
+          <button class="danger" id="delete-msg">Удалить</button>` : ''}</div>`);
+      $('#pin-msg').onclick = () => modifyMessage(msg,{pinned:!msg.pinned});
+      if (!mine(msg)) return;
+      $('#delete-msg').onclick = () => {
+        if (confirm(ui('Удалить сообщение?'))) modifyMessage(msg,null);
+      };
+      $('#edit-msg').onclick = () => {
+        openDialog('Изменить сообщение', `<form id="message-form" class="stack">
+          <textarea name="text" rows="4" translate="no"></textarea>
+          <button class="button">Сохранить</button></form>`);
+        const form = $('#message-form');
+        form.elements.text.value = msg.text || '';
+        form.onsubmit = event => {
+          event.preventDefault();
+          const text = form.elements.text.value.trim();
+          if (!text && !msg.files?.length) return notify('Введите сообщение');
+          modifyMessage(msg,{text,edited:true});
+        };
+        form.elements.text.focus();
+      };
+    }
+
+    function chatFiles() {
+      const box = $('#chat-files');
+      if (!box) return;
+      box.hidden = !pendingFiles.length;
+      showFiles(box,pendingFiles,i => {pendingFiles.splice(i,1);chatFiles();});
     }
 
     function chatPage() {
@@ -4206,8 +4832,8 @@
         for (const item of rows) {
           if (item.status === 'draft') continue;
           const ref = prefix + '|' + item.id;
-          const label = prefix === 'SH' ? `${item.id}, склад «${item.warehouse}», ${item.name}` :
-            `${item.id}, ${recordTitle(item)}, ${recordProduct(item)}`;
+          const label = prefix === 'SH' ? `Склад «${item.warehouse}», ${item.name}` :
+            `${recordTitle(item)}, ${recordProduct(item)}`;
           options.push(`<option value="${escapeHtml(ref)}" ${ref === selectedRecord ? 'selected' : ''}>
             ${escapeHtml(label)}</option>`);
         }
@@ -4217,16 +4843,27 @@
           <h1>Чат</h1>
         </div>
         <div id="chat-error" role="alert">${escapeHtml(chatError)}</div>
+        <div id="chat-pins" hidden></div>
         <div id="messages" role="log"></div>
+        <div class="media-strip" id="chat-files" hidden></div>
         <form id="compose" class="stack">
           <select name="ref" aria-label="Прикрепить заявку">
             <option value="">Прикрепить заявку</option>${options.join('')}
           </select>
           <div class="row">
+            <input type="file" id="attachments" multiple hidden>
+            <button type="button" class="icon-button" id="attach" aria-label="Прикрепить файл">${icon('clip')}</button>
             <input name="message" placeholder="Напишите сообщение" autocomplete="off" enterkeyhint="send" aria-label="Сообщение">
             <button class="button" aria-label="Отправить">${icon('send')}</button>
           </div>
         </form>`;
+      $('#attach').onclick = () => $('#attachments').click();
+      $('#attachments').onchange = ({target}) => {
+        pendingFiles.push(...target.files);
+        target.value = '';
+        chatFiles();
+      };
+      chatFiles();
       $('#compose').elements.message.value = draft;
       renderMessages(true);
     }
@@ -4242,7 +4879,8 @@
         if (!response.ok) throw new Error();
         const body = await response.text();
         if (body !== lastResponse) {
-          messages = Object.values(JSON.parse(body) || {}).sort((a, b) => a.ts - b.ts);
+          messages = Object.entries(JSON.parse(body) || {}).filter(([,msg]) => msg)
+            .map(([remoteId,msg]) => ({...msg, remoteId})).sort((a,b) => a.ts - b.ts);
           updateBell();
           lastResponse = body;
           if (page === 'chat') renderMessages();
@@ -4270,8 +4908,10 @@
       }
     }
 
-    async function postToChat(kind, text, ref) {
-      const message = { kind, text, ref, author: currentUser.name, ts: Date.now() };
+    async function postToChat(kind, text, ref, files = []) {
+      const message = { id:fileId(), kind, text, ref, author:currentUser.name, ts:Date.now() };
+      if (!chatUrl) message.authorKey = currentUser.jobKey;
+      if (files.length) message.files = files;
       if (chatUrl) {
         try {
           const response = await fetch(chatUrl + '/messages.json', {
@@ -4284,8 +4924,16 @@
           return false;
         }
       } else {
-        const next = [...messages.slice(-199), message];
+        const previous = read('wc_msgs', []);
+        const next = [...previous, message];
+        const discarded = [];
+        while (next.length > 200) {
+          const i = next.findIndex(entry => !entry.pinned && entry !== message);
+          if (i < 0) break;
+          discarded.push(...(next.splice(i,1)[0].files || []));
+        }
         if (!save('wc_msgs', next)) return false;
+        dropFiles(discarded);
         messages = next;
         if (page === 'chat') renderMessages(true);
         if (page === 'home') renderRecent();
@@ -4301,18 +4949,31 @@
     async function sendMessage(form) {
       const { message, ref } = form.elements;
       const text = message.value.trim();
-      const send = form.querySelector('button');
-      if (!text || send.disabled) return;
+      const send = form.querySelector('.button');
+      if ((!text && !pendingFiles.length) || send.disabled) return;
       const { list, item } = findRecord(ref.value);
       const reference = item ? { t: list.prefix, id: item.id, label: recordTitle(item) } : null;
       send.disabled = true;
-      const sent = await postToChat('msg', text, reference);
-      send.disabled = false;
-      if (sent && message.value.trim() === text) {
-        message.value = draft = '';
-        ref.value = selectedRecord = '';
-        message.focus();
-      }
+      const batch = pendingFiles.slice();
+      let files;
+      try {
+        files = await storeFiles(batch,Boolean(chatUrl));
+        if (!await postToChat('msg', text, reference, files)) {
+          dropFiles(files);
+          return;
+        }
+        pendingFiles = pendingFiles.filter(f => !batch.includes(f));
+        chatFiles();
+        if (draft.trim() === text) {
+          draft = selectedRecord = '';
+          if (page === 'chat') {
+            const active = $('#compose');
+            active.elements.message.value = active.elements.ref.value = '';
+            active.elements.message.focus();
+          }
+        }
+      } catch { notify('Не удалось прикрепить файл'); }
+      finally { send.disabled = false; }
     }
 
     function promPage() {
@@ -4400,7 +5061,6 @@
       showSection('orders');
     }
 
-    // И-НЕТ тетрадь. Исходные строки хранятся в файле, локально записываем только изменения.
     const notebook = (() => {
       const shipment = [
         ['Товар', 'product', 'warehouse qty', 'sender'],
@@ -4461,7 +5121,6 @@
         return day ? day.split('-').reverse().join('.') : String(value || 'Без даты');
       }
 
-      // Группируем варианты написания, не меняя подписи в исходных строках.
       const aliases = {
         нвата: 'ната', наат: 'ната', наита: 'ната', неата: 'ната', нава: 'ната', еата: 'ната',
         апнтон: 'антон', нантон: 'антон', юдя: 'юля', 'cаша': 'саша'
@@ -4474,7 +5133,6 @@
       }
 
       function amount(value) {
-        // В части платёжных ячеек записаны номера ТТН.
         if (typeof value === 'number') return Math.abs(value) < 1e10 ? value : null;
         let text = String(value ?? '').trim().toLowerCase().replaceAll('_',' ').trim();
         text = text.replace(/(\d)[\s\u00a0](?=\d{3}(?:\D|$))/g,'$1');
@@ -4490,7 +5148,6 @@
         return text.split('+').reduce((n, x) => n + Number(x), 0);
       }
 
-      // В тетради рядом с количеством встречаются пометки о комплекте, брони и цене.
       function wheelCount(value) {
         const text = String(value ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
         const actual = text.match(/^\d+\s*(?:шт\.?)? по факту (\d+)(?:\s*шт\.?)?$/);
@@ -4889,7 +5546,7 @@
           const next = target.value;
           const data = snapshot();
           if ((Object.keys(data).some(n => !['date','staff'].includes(n) && data[n]) || box.children.length) &&
-              !confirm('Сменить лист и очистить поля? Дата и сотрудник останутся.')) {
+              !confirm(ui('Сменить лист и очистить поля? Дата и сотрудник останутся.'))) {
             target.value = key;
             return;
           }
@@ -4919,7 +5576,7 @@
           else if (auto && ['cod','qty','price'].includes(target.name)) calculated.value = compute();
         };
         function invalid(name, text) {
-          input(name).setCustomValidity(text);
+          input(name).setCustomValidity(ui(text));
           input(name).reportValidity();
         }
         form.onsubmit = event => {
@@ -5025,7 +5682,6 @@
       return form;
     }
 
-    // PIN нужен только для перехода между локальными профилями.
     const pinInput = (name, label) => crmField(name,label,'','type="password" autocomplete="new-password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required');
     async function pinProof(pin, salt = Array.from(crypto.getRandomValues(new Uint8Array(16)))) {
       const data = new TextEncoder().encode(pin);
@@ -5108,7 +5764,7 @@
       let dirty = false;
       form.onchange = () => { dirty = true; };
       select.onchange = () => {
-        if (dirty && !confirm('Закрыть без сохранения изменений?')) { select.value = selected; return; }
+        if (dirty && !confirm(ui('Закрыть без сохранения изменений?'))) { select.value = selected; return; }
         accessPage(select.value);
       };
       $('#cr-inherit').onclick = () => {
@@ -5157,7 +5813,6 @@
       moreRows();
     }
 
-    // Даты выбираются по местному времени, включая последний день периода.
     function reportPicker(period) {
       return `<select id="cr-range" aria-label="Период">
           ${crmOptions({all:'За всё время', day:'Сегодня', week:'Эта неделя', month:'Этот месяц', custom:'Выбрать даты'},period.unit)}
@@ -5291,20 +5946,640 @@
       draw();
     }
 
+    const translations = new Map([
+      ["С учётом 1,7%, грн","З урахуванням 1,7%, грн"],
+      ["Отделение или адрес","Відділення або адреса"],
+      ["Данные обновились. Откройте запись заново","Дані оновлено. Відкрийте запис знову"],
+      ["Администратор", "Адміністратор"],
+      ["Складовщик", "Комірник"],
+      ["Главная", "Головна"],
+      ["Перемещения", "Переміщення"],
+      ["Отправки", "Відправлення"],
+      ["Прочее", "Інше"],
+      ["Перемещение", "Переміщення"],
+      ["Выдача клиенту", "Видача клієнту"],
+      ["Отправка", "Відправлення"],
+      ["Отправка создана", "Відправлення створено"],
+      ["Перемещение создано", "Переміщення створено"],
+      ["Выдача создана", "Видачу створено"],
+      ["Ожидает", "Очікує"],
+      ["Подготовлено", "Підготовлено"],
+      ["Выдано", "Видано"],
+      ["Отправлено", "Відправлено"],
+      ["Есть нюанс", "Є нюанс"],
+      ["Не найдено", "Не знайдено"],
+      ["Черновик", "Чернетка"],
+      ["Не удалось сохранить данные на этом устройстве", "Не вдалося зберегти дані на цьому пристрої"],
+      ["Работа с заявками", "Робота із заявками"],
+      ["Перемещения и выдачи", "Переміщення та видачі"],
+      ["Создание заявок", "Створення заявок"],
+      ["Чат сотрудников", "Чат співробітників"],
+      ["Основное", "Основне"],
+      ["Проверить наличие", "Перевірити наявність"],
+      ["Прописать колесо", "Додати колесо"],
+      ["Найти пару", "Знайти пару"],
+      ["Работа со складом", "Робота зі складом"],
+      ["Получение товара", "Отримання товару"],
+      ["Продажа Б/У", "Продаж Б/В"],
+      ["Изменение и удаление шин", "Редагування та видалення шин"],
+      ["Изменение и удаление заявок", "Редагування та видалення заявок"],
+      ["Работа с клиентами", "Робота з клієнтами"],
+      ["Создать ТТН", "Створити ТТН"],
+      ["Отслеживание ТТН", "Відстеження ТТН"],
+      ["Кабинет PROM.ua", "Кабінет PROM.ua"],
+      ["Для администрации", "Для адміністрації"],
+      ["История действий сотрудников", "Історія дій співробітників"],
+      ["Управление ценами", "Керування цінами"],
+      ["Обновление базы из Excel", "Оновлення бази з Excel"],
+      ["Статистика по складам", "Статистика складів"],
+      ["Статистика сотрудников", "Статистика співробітників"],
+      ["И-НЕТ тетрадь", "І-НЕТ зошит"],
+      ["Не удалось обновить настройки на устройстве", "Не вдалося оновити налаштування на пристрої"],
+      ["позиция", "позиція"],
+      ["позиции", "позиції"],
+      ["позиций", "позицій"],
+      ["шины", "шини"],
+      ["Ожидают", "Очікують"],
+      ["Подготовлены", "Підготовлені"],
+      ["Выполнены", "Виконані"],
+      ["В работе", "У роботі"],
+      ["Все заявки", "Усі заявки"],
+      ["Выдачи", "Видачі"],
+      ["Статусы заявок", "Статуси заявок"],
+      ["Последние события", "Останні події"],
+      ["Все", "Усі"],
+      ["Б/У", "Б/В"],
+      ["Новые", "Нові"],
+      ["Основной список", "Основний список"],
+      ["Распаровка", "Розпарування"],
+      ["В наличии", "У наявності"],
+      ["Нет в наличии", "Немає в наявності"],
+      ["Остаток не указан", "Залишок не вказано"],
+      ["Без склада", "Без складу"],
+      ["В резерве", "У резерві"],
+      ["Лето", "Літо"],
+      ["Всесезонные", "Всесезонні"],
+      ["Б/У колёса", "Б/В колеса"],
+      ["Новые колёса", "Нові колеса"],
+      ["Фильтры", "Фільтри"],
+      ["Размер, модель, артикул", "Розмір, модель, артикул"],
+      ["Поиск шин", "Пошук шин"],
+      ["Фото этикетки", "Фото етикетки"],
+      ["Сфотографировать этикетку", "Сфотографувати етикетку"],
+      ["Раздел", "Розділ"],
+      ["Вид шин", "Тип шин"],
+      ["Сбросить поиск и фильтры", "Скинути пошук і фільтри"],
+      ["Сбросить", "Скинути"],
+      ["Сортировка", "Сортування"],
+      ["Сначала в наличии", "Спочатку в наявності"],
+      ["Как в таблице", "Як у таблиці"],
+      ["По порядку", "За порядком"],
+      ["Сначала дешевле", "Спочатку дешевші"],
+      ["Сначала дороже", "Спочатку дорожчі"],
+      ["По количеству", "За кількістю"],
+      ["По протектору", "За протектором"],
+      ["Показать ещё", "Показати ще"],
+      ["Этикетка шины", "Етикетка шини"],
+      ["Поиск по фото пока недоступен.", "Пошук за фото поки недоступний."],
+      ["Закрыть", "Закрити"],
+      ["Не удалось открыть фото", "Не вдалося відкрити фото"],
+      ["Ничего не найдено", "Нічого не знайдено"],
+      ["Размер не указан", "Розмір не вказано"],
+      ["Цена не указана", "Ціну не вказано"],
+      ["Уточнить цену", "Уточнити ціну"],
+      ["Профиль", "Профіль"],
+      ["От", "Від"],
+      ["Диаметр", "Діаметр"],
+      ["Количество", "Кількість"],
+      ["Год выпуска", "Рік випуску"],
+      ["Наличие", "Наявність"],
+      ["Страна", "Країна"],
+      ["Маркировка", "Маркування"],
+      ["Усиление", "Посилення"],
+      ["Цена от, грн", "Ціна від, грн"],
+      ["Цена до, грн", "Ціна до, грн"],
+      ["Показать", "Показати"],
+      ["Тип операции", "Тип операції"],
+      ["Новая заявка", "Нова заявка"],
+      ["Склад отправления", "Склад відправлення"],
+      ["Откуда", "Звідки"],
+      ["Куда", "Куди"],
+      ["Клиент", "Клієнт"],
+      ["Комментарий", "Коментар"],
+      ["Отмена", "Скасувати"],
+      ["Переместить", "Перемістити"],
+      ["Выберите склад", "Виберіть склад"],
+      ["Скопируйте текст", "Скопіюйте текст"],
+      ["Текст для копирования", "Текст для копіювання"],
+      ["История поиска", "Історія пошуку"],
+      ["Настройки", "Налаштування"],
+      ["Админ-панель", "Адмінпанель"],
+      ["Управление доступом", "Керування доступом"],
+      ["Быстрый доступ", "Швидкий доступ"],
+      ["Настроить", "Налаштувати"],
+      ["Листать влево", "Гортати ліворуч"],
+      ["Листать вправо", "Гортати праворуч"],
+      ["Уведомления", "Сповіщення"],
+      ["Поднять", "Підняти"],
+      ["Опустить", "Опустити"],
+      ["Убрать", "Прибрати"],
+      ["На главной", "На головній"],
+      ["По умолчанию", "За замовчуванням"],
+      ["Выберите кнопки из списка ниже.", "Виберіть кнопки зі списку нижче."],
+      ["Добавить на главную", "Додати на головну"],
+      ["Удалить из истории", "Видалити з історії"],
+      ["Последние запросы", "Останні запити"],
+      ["Очистить", "Очистити"],
+      ["Вы ещё ничего не искали", "Ви ще нічого не шукали"],
+      ["Очистить историю поиска?", "Очистити історію пошуку?"],
+      ["Убрать файл", "Прибрати файл"],
+      ["Скачать", "Завантажити"],
+      ["Не удалось открыть файл", "Не вдалося відкрити файл"],
+      ["Добавить", "Додати"],
+      ["Продать", "Продати"],
+      ["Подтвердить", "Підтвердити"],
+      ["Поступлений пока нет", "Надходжень поки немає"],
+      ["Продаж пока нет", "Продажів поки немає"],
+      ["Получение подтверждено", "Отримання підтверджено"],
+      ["Добавить фотографии", "Додати фотографії"],
+      ["Количество, шт.", "Кількість, шт."],
+      ["Описание", "Опис"],
+      ["Склад, количество, цена", "Склад, кількість, ціна"],
+      ["Выберите фотографии", "Виберіть фотографії"],
+      ["Добавьте фото", "Додайте фото"],
+      ["Добавлено поступление", "Додано надходження"],
+      ["Не удалось сохранить фотографии", "Не вдалося зберегти фотографії"],
+      ["Выбрано", "Вибрано"],
+      ["Сообщение", "Повідомлення"],
+      ["Фото боковины", "Фото боковини"],
+      ["Выберите 4 фото боковины. На них должны читаться все надписи по кругу.", "Виберіть 4 фото боковини. На них мають читатися всі написи по колу."],
+      ["Уже выбрано 4 фото", "Вже вибрано 4 фото"],
+      ["Не удалось открыть фото. Выберите другой снимок", "Не вдалося відкрити фото. Виберіть інший знімок"],
+      ["Сохранить", "Зберегти"],
+      ["Укажите имя", "Вкажіть ім’я"],
+      ["Такое имя уже есть", "Таке ім’я вже існує"],
+      ["Смена имени", "Зміна імені"],
+      ["Профиль сохранён", "Профіль збережено"],
+      ["Сотрудники", "Співробітники"],
+      ["Должность", "Посада"],
+      ["Место работы", "Місце роботи"],
+      ["Изменить PIN", "Змінити PIN"],
+      ["Права сотрудника", "Права співробітника"],
+      ["Выберите должность", "Виберіть посаду"],
+      ["В приложении должен остаться хотя бы один администратор", "У застосунку має залишитися хоча б один адміністратор"],
+      ["Данные сотрудника обновлены", "Дані співробітника оновлено"],
+      ["Изменения сохранены", "Зміни збережено"],
+      ["Не удалось сохранить каталог на этом устройстве", "Не вдалося зберегти каталог на цьому пристрої"],
+      ["Обновлено", "Оновлено"],
+      ["Загрузка файла", "Завантаження файлу"],
+      ["Обновить новые колёса", "Оновити нові колеса"],
+      ["Обновить колёса б/у", "Оновити колеса б/в"],
+      ["Цены и остатки обновлены", "Ціни та залишки оновлено"],
+      ["Не удалось прочитать файл .xlsx", "Не вдалося прочитати файл .xlsx"],
+      ["Каталог не обновился.", "Каталог не оновлено."],
+      ["Выберите файл Excel с расширением .xlsx", "Виберіть файл Excel з розширенням .xlsx"],
+      ["Выберите файл размером до 24 МБ", "Виберіть файл розміром до 24 МБ"],
+      ["Не удалось прочитать книгу. Проверьте файл и сохраните его в формате .xlsx", "Не вдалося прочитати книгу. Перевірте файл і збережіть його у форматі .xlsx"],
+      ["Для загрузки Excel откройте приложение в новой версии браузера", "Для завантаження Excel відкрийте застосунок у новій версії браузера"],
+      ["Не удалось прочитать ячейку", "Не вдалося прочитати клітинку"],
+      ["Вид", "Тип"],
+      ["Проверьте количество шин", "Перевірте кількість шин"],
+      ["Проверьте цену", "Перевірте ціну"],
+      ["Проверьте размер, бренд и модель", "Перевірте розмір, бренд і модель"],
+      ["Проверьте вид шины", "Перевірте тип шини"],
+      ["Проверьте сезон", "Перевірте сезон"],
+      ["Общее количество не совпадает с суммой по складам", "Загальна кількість не збігається із сумою за складами"],
+      ["В файле нет шин", "У файлі немає шин"],
+      ["Изменена", "Змінено"],
+      ["Все цены", "Усі ціни"],
+      ["Изменены вручную", "Змінені вручну"],
+      ["Все шины", "Усі шини"],
+      ["Осталась одна", "Залишилася одна"],
+      ["Артикул, размер или модель", "Артикул, розмір або модель"],
+      ["Цена за одну шину", "Ціна за одну шину"],
+      ["В файле нет цены", "У файлі немає ціни"],
+      ["Цена в файле", "Ціна у файлі"],
+      ["Убрать цену", "Прибрати ціну"],
+      ["Вернуть цену", "Повернути ціну"],
+      ["Убрали цену", "Прибрано ціну"],
+      ["Указали цену", "Вказано ціну"],
+      ["Цена сохранена", "Ціну збережено"],
+      ["Укажите цену в гривнах", "Вкажіть ціну в гривнях"],
+      ["Выбранная шина", "Вибрана шина"],
+      ["Выбрать другую", "Вибрати іншу"],
+      ["Для подбора нужны размер и сезон", "Для підбору потрібні розмір і сезон"],
+      ["Пары пока нет в наличии", "Пари поки немає в наявності"],
+      ["Есть вторая шина", "Є друга шина"],
+      ["Такая же модель", "Така сама модель"],
+      ["Другая модель", "Інша модель"],
+      ["На том же складе", "На тому самому складі"],
+      ["Разница по протектору", "Різниця протектора"],
+      ["Одинаковая глубина протектора", "Однакова глибина протектора"],
+      ["Без цены", "Без ціни"],
+      ["Изменения каталога", "Зміни каталогу"],
+      ["Цены", "Ціни"],
+      ["Обновления базы", "Оновлення бази"],
+      ["Выдали клиенту", "Видано клієнту"],
+      ["Перемещение выполнено", "Переміщення виконано"],
+      ["Заказ отправлен", "Замовлення відправлено"],
+      ["Заказ готов к отправке", "Замовлення готове до відправлення"],
+      ["Шины готовы к выдаче", "Шини готові до видачі"],
+      ["Шины готовы к перемещению", "Шини готові до переміщення"],
+      ["Изменён комментарий", "Коментар змінено"],
+      ["Новые заказы", "Нові замовлення"],
+      ["Сообщения покупателей", "Повідомлення покупців"],
+      ["Новые отзывы", "Нові відгуки"],
+      ["Заявки и сообщения", "Заявки та повідомлення"],
+      ["Уведомления PROM.ua", "Сповіщення PROM.ua"],
+      ["Изменения цен", "Зміни цін"],
+      ["Нет доступных уведомлений", "Немає доступних сповіщень"],
+      ["Уведомлений пока нет", "Сповіщень поки немає"],
+      ["Цена с", "Ціна з"],
+      ["Товар, склад или заявка", "Товар, склад або заявка"],
+      ["Сотрудник", "Співробітник"],
+      ["Все сотрудники", "Усі співробітники"],
+      ["Действие", "Дія"],
+      ["Все действия", "Усі дії"],
+      ["Сотрудник не указан", "Співробітника не вказано"],
+      ["Действий пока нет", "Дій поки немає"],
+      ["За неделю", "За тиждень"],
+      ["За месяц", "За місяць"],
+      ["Нет данных", "Немає даних"],
+      ["Период", "Період"],
+      ["Предыдущий период", "Попередній період"],
+      ["Следующий период", "Наступний період"],
+      ["Выручка", "Виторг"],
+      ["Выдачи клиентам", "Видачі клієнтам"],
+      ["Успешность", "Успішність"],
+      ["Выполнено", "Виконано"],
+      ["Активность складов", "Активність складів"],
+      ["Всего заявок", "Усього заявок"],
+      ["За этот период заявок нет", "За цей період заявок немає"],
+      ["ТТН Новой почты", "ТТН Нової пошти"],
+      ["В отделение", "У відділення"],
+      ["По адресу", "За адресою"],
+      ["Запорожье", "Запоріжжя"],
+      ["Например, шины 195/65 R15", "Наприклад, шини 195/65 R15"],
+      ["Получатель", "Отримувач"],
+      ["Отправитель", "Відправник"],
+      ["Укажите получателя, город или груз", "Вкажіть отримувача, місто або вантаж"],
+      ["Телефон получателя", "Телефон отримувача"],
+      ["Город", "Місто"],
+      ["Отделение №", "Відділення №"],
+      ["Телефон отправителя", "Телефон відправника"],
+      ["Груз", "Вантаж"],
+      ["Мест", "Місць"],
+      ["Общий вес", "Загальна вага"],
+      ["Объявленная ценность", "Оголошена вартість"],
+      ["Доставку оплачивает", "Доставку оплачує"],
+      ["Наложенный платёж", "Післяплата"],
+      ["Нет", "Ні"],
+      ["Предпросмотр ТТН", "Попередній перегляд ТТН"],
+      ["Изменить", "Змінити"],
+      ["Копировать", "Копіювати"],
+      ["Склад, название или ТТН", "Склад, назва або ТТН"],
+      ["Склад, клиент или колесо", "Склад, клієнт або колесо"],
+      ["Поиск", "Пошук"],
+      ["отправка", "відправлення"],
+      ["отправки", "відправлення"],
+      ["отправок", "відправлень"],
+      ["Отправок пока нет", "Відправлень поки немає"],
+      ["Перемещений и выдач пока нет", "Переміщень та видач поки немає"],
+      ["Новая отправка", "Нове відправлення"],
+      ["Название", "Назва"],
+      ["Создать", "Створити"],
+      ["Создать выдачу", "Створити видачу"],
+      ["Заявку закрыли до обновления базы", "Заявку закрили до оновлення бази"],
+      ["Этой шины нет в каталоге", "Цієї шини немає в каталозі"],
+      ["В остатке без склада не хватает шин", "У залишку без складу бракує шин"],
+      ["Выберите разные склады", "Виберіть різні склади"],
+      ["Укажите клиента", "Вкажіть клієнта"],
+      ["Укажите название", "Вкажіть назву"],
+      ["Введите целое число больше нуля", "Введіть ціле число більше нуля"],
+      ["История статусов", "Історія статусів"],
+      ["Нет доступа к заявке", "Немає доступу до заявки"],
+      ["Запись не найдена", "Запис не знайдено"],
+      ["Заявку закрыли до обновления базы.", "Заявку закрили до оновлення бази."],
+      ["Удалить отправку", "Видалити відправлення"],
+      ["Отметить как срочно", "Позначити як термінове"],
+      ["Данные изменились. Откройте шину заново", "Дані змінилися. Відкрийте шину знову"],
+      ["Шина удалена", "Шину видалено"],
+      ["Данные шины изменены", "Дані шини змінено"],
+      ["Сначала закройте заявку на эту шину", "Спочатку закрийте заявку на цю шину"],
+      ["Удалить шину", "Видалити шину"],
+      ["Размер", "Розмір"],
+      ["Индекс нагрузки и скорости", "Індекс навантаження та швидкості"],
+      ["Изменить шину", "Змінити шину"],
+      ["Характеристики и остатки изменятся в обоих каталогах.", "Характеристики та залишки зміняться в обох каталогах."],
+      ["Цена, грн", "Ціна, грн"],
+      ["Не указан", "Не вказано"],
+      ["Отметка", "Позначка"],
+      ["Укажите бренд или модель", "Вкажіть бренд або модель"],
+      ["Укажите размер", "Вкажіть розмір"],
+      ["Проверьте глубину протектора", "Перевірте глибину протектора"],
+      ["Проверьте остатки на складах", "Перевірте залишки на складах"],
+      ["Изменить отправку", "Змінити відправлення"],
+      ["Изменить заявку", "Змінити заявку"],
+      ["Откройте заявку заново", "Відкрийте заявку знову"],
+      ["Проверьте количество колёс", "Перевірте кількість коліс"],
+      ["Отправка изменена", "Відправлення змінено"],
+      ["Заявка изменена", "Заявку змінено"],
+      ["Удалить отправку?", "Видалити відправлення?"],
+      ["Удалить заявку?", "Видалити заявку?"],
+      ["Отправка удалена", "Відправлення видалено"],
+      ["Заявка удалена", "Заявку видалено"],
+      ["Удалить", "Видалити"],
+      ["Событий пока нет", "Подій поки немає"],
+      ["Вы", "Ви"],
+      ["изменено", "змінено"],
+      ["Действия с сообщением", "Дії з повідомленням"],
+      ["Сообщений пока нет", "Повідомлень поки немає"],
+      ["Не удалось обновить сообщение", "Не вдалося оновити повідомлення"],
+      ["Сообщение удалено", "Повідомлення видалено"],
+      ["Открепить", "Відкріпити"],
+      ["Закрепить", "Закріпити"],
+      ["Удалить сообщение?", "Видалити повідомлення?"],
+      ["Изменить сообщение", "Змінити повідомлення"],
+      ["Введите сообщение", "Введіть повідомлення"],
+      ["Прикрепить заявку", "Прикріпити заявку"],
+      ["Прикрепить файл", "Прикріпити файл"],
+      ["Напишите сообщение", "Напишіть повідомлення"],
+      ["Отправить", "Надіслати"],
+      ["Не удалось обновить чат", "Не вдалося оновити чат"],
+      ["Не удалось отправить событие в чат", "Не вдалося надіслати подію в чат"],
+      ["Сообщение не отправлено", "Повідомлення не надіслано"],
+      ["Не удалось прикрепить файл", "Не вдалося прикріпити файл"],
+      ["Заказы", "Замовлення"],
+      ["Заказов пока нет", "Замовлень поки немає"],
+      ["Покупатели", "Покупці"],
+      ["Покупателей пока нет", "Покупців поки немає"],
+      ["Отзывы", "Відгуки"],
+      ["Отзывов пока нет", "Відгуків поки немає"],
+      ["Аналитика", "Аналітика"],
+      ["Пока нет данных", "Даних поки немає"],
+      ["Ещё", "Ще"],
+      ["Уведомления PROM.ua отключены.", "Сповіщення PROM.ua вимкнено."],
+      ["Настроить уведомления", "Налаштувати сповіщення"],
+      ["Новых уведомлений нет", "Нових сповіщень немає"],
+      ["Поставка", "Постачання"],
+      ["Хранение", "Зберігання"],
+      ["Владелец", "Власник"],
+      ["На хранении", "На зберіганні"],
+      ["Взаиморасчёт", "Взаєморозрахунок"],
+      ["Расчёты", "Розрахунки"],
+      ["Поставщик", "Постачальник"],
+      ["Наименование", "Найменування"],
+      ["Вход / склад", "Вхід / склад"],
+      ["ФИО", "ПІБ"],
+      ["Отделение НП", "Відділення НП"],
+      ["Предоплата, грн", "Передоплата, грн"],
+      ["Наложка, грн", "Післяплата, грн"],
+      ["Цена за штуку, грн", "Ціна за штуку, грн"],
+      ["Всего, грн", "Усього, грн"],
+      ["Дата забора", "Дата отримання"],
+      ["Их долг, грн", "Їхній борг, грн"],
+      ["Наш долг, грн", "Наш борг, грн"],
+      ["запись", "запис"],
+      ["записей", "записів"],
+      ["Без сотрудника", "Без співробітника"],
+      ["Без даты", "Без дати"],
+      ["Другие данные", "Інші дані"],
+      ["К записям", "До записів"],
+      ["Статистика по сотрудникам", "Статистика співробітників"],
+      ["Лист", "Аркуш"],
+      ["Все листы", "Усі аркуші"],
+      ["Поиск по тетради", "Пошук у зошиті"],
+      ["За всё время", "За весь час"],
+      ["Сегодня", "Сьогодні"],
+      ["Эта неделя", "Цей тиждень"],
+      ["Этот месяц", "Цей місяць"],
+      ["Выбрать даты", "Вибрати дати"],
+      ["Сбросить фильтры", "Скинути фільтри"],
+      ["Без наименования", "Без назви"],
+      ["Наложка", "Післяплата"],
+      ["Всего", "Усього"],
+      ["Их долг", "Їхній борг"],
+      ["Наш долг", "Наш борг"],
+      ["Предоплата", "Передоплата"],
+      ["Уточнить сумму", "Уточнити суму"],
+      ["Проверьте даты периода", "Перевірте дати періоду"],
+      ["Записей не найдено", "Записів не знайдено"],
+      ["По заказам", "За замовленнями"],
+      ["Записей", "Записів"],
+      ["Колёс", "Коліс"],
+      ["Сотрудников", "Співробітників"],
+      ["Оплаты и долги", "Оплати та борги"],
+      ["Суммы, которые нужно проверить, в итог не входят.", "Суми, які потрібно перевірити, не входять до підсумку."],
+      ["Название поля", "Назва поля"],
+      ["Значение", "Значення"],
+      ["Убрать строку", "Прибрати рядок"],
+      ["ТТН или комментарий", "ТТН або коментар"],
+      ["Дата оформления", "Дата оформлення"],
+      ["Место выдачи", "Місце видачі"],
+      ["Не учтено в суммах", "Не враховано в сумах"],
+      ["Новая строка", "Новий рядок"],
+      ["Из каталога", "З каталогу"],
+      ["Искать в каталоге", "Шукати в каталозі"],
+      ["Размер, артикул или модель", "Розмір, артикул або модель"],
+      ["Тарифы на хранение", "Тарифи на зберігання"],
+      ["Сохранить изменения", "Зберегти зміни"],
+      ["Добавить строку", "Додати рядок"],
+      ["Сменить лист и очистить поля? Дата и сотрудник останутся.", "Змінити аркуш і очистити поля? Дата та співробітник залишаться."],
+      ["Заполните поле", "Заповніть поле"],
+      ["Введите сумму в гривнах. Примечания можно оставить в комментарии", "Введіть суму в гривнях. Примітки можна залишити в коментарі"],
+      ["Строку изменили в другой вкладке. Откройте её заново", "Рядок змінили в іншій вкладці. Відкрийте його знову"],
+      ["Изменена строка в тетради", "Змінено рядок у зошиті"],
+      ["Добавлена строка в тетради", "Додано рядок у зошиті"],
+      ["Строка добавлена", "Рядок додано"],
+      ["Не удалось сохранить изменения", "Не вдалося зберегти зміни"],
+      ["Новый PIN, от 4 до 8 цифр", "Новий PIN, від 4 до 8 цифр"],
+      ["Повторите PIN", "Повторіть PIN"],
+      ["Изменён PIN", "Змінено PIN"],
+      ["Сменить сотрудника", "Змінити співробітника"],
+      ["Неверный PIN", "Неправильний PIN"],
+      ["Войти", "Увійти"],
+      ["По должности, открыт", "За посадою, відкрито"],
+      ["По должности, закрыт", "За посадою, закрито"],
+      ["Разрешить", "Дозволити"],
+      ["Запретить", "Заборонити"],
+      ["Должность или сотрудник", "Посада або співробітник"],
+      ["Должности", "Посади"],
+      ["Общие права для должности", "Загальні права для посади"],
+      ["Личные настройки действуют и при смене должности.", "Особисті налаштування діють і після зміни посади."],
+      ["Личные настройки сотрудника имеют приоритет.", "Особисті налаштування співробітника мають пріоритет."],
+      ["По должности", "За посадою"],
+      ["Закрыть без сохранения изменений?", "Закрити без збереження змін?"],
+      ["Изменены права доступа", "Змінено права доступу"],
+      ["Права сохранены", "Права збережено"],
+      ["Накладных пока нет", "Накладних поки немає"],
+      ["Имя сотрудника", "Ім’я співробітника"],
+      ["По записям", "За записами"],
+      ["По количеству колёс", "За кількістю коліс"],
+      ["По созданным заявкам", "За створеними заявками"],
+      ["По выполненным", "За виконаними"],
+      ["По выручке", "За виторгом"],
+      ["По имени", "За іменем"],
+      ["Строк в тетради", "Рядків у зошиті"],
+      ["Колёс в тетради", "Коліс у зошиті"],
+      ["Создано заявок", "Створено заявок"],
+      ["Выполнено заявок", "Виконано заявок"],
+      ["Выручка от выдач клиентам", "Виторг від видач клієнтам"],
+      ["строка", "рядок"],
+      ["строки", "рядки"],
+      ["строк", "рядків"],
+      ["заявка выполнена", "заявку виконано"],
+      ["заявки выполнены", "заявки виконано"],
+      ["заявок выполнено", "заявок виконано"],
+      ["Нет записей", "Немає записів"],
+      ["Создано", "Створено"],
+      ["Перемещено", "Переміщено"],
+      ["Выдано клиентам", "Видано клієнтам"],
+      ["Выдано колёс", "Видано коліс"],
+      ["Никого не нашли", "Нікого не знайдено"],
+      ["Закрыть форму и очистить данные ТТН?", "Закрити форму й очистити дані ТТН?"],
+      ["Остатки обновились. Выберите колёса заново", "Залишки оновлено. Виберіть колеса знову"],
+      ["Разделы", "Розділи"],
+      ["Язык интерфейса", "Мова інтерфейсу"],
+      ["Должность:", "Посада:"],
+      ["В чат", "До чату"],
+      ["Подтверждено", "Підтверджено"],
+      ["Помечено как срочно", "Позначено як термінове"],
+      ["Срочно", "Терміново"],
+      ["Удалить шину из обоих каталогов?", "Видалити шину з обох каталогів?"],
+      ["Удалить шину?", "Видалити шину?"],
+      ["Обсудить в чате", "Обговорити в чаті"],
+      ["Фамилия и имя", "Прізвище та ім’я"],
+      ["Город или село", "Місто або село"],
+      ["№ отделения", "№ відділення"],
+      ["Улица, дом, квартира", "Вулиця, будинок, квартира"],
+      ["Имя или компания", "Ім’я або компанія"],
+      ["Что отправляем", "Що відправляємо"],
+      ["Количество мест", "Кількість місць"],
+      ["Общий вес, кг", "Загальна вага, кг"],
+      ["Объявленная ценность, грн", "Оголошена вартість, грн"],
+      ["Кто оплачивает доставку", "Хто сплачує за доставку"],
+      ["Сумма наложенного платежа, грн", "Сума післяплати, грн"],
+      ["Имя и фамилия", "Ім’я та прізвище"],
+      ["Выбрать из галереи", "Вибрати з галереї"],
+      ["Дополнительная строка", "Додатковий рядок"],
+      ["Запись", "Запис"],
+      ["С", "З"],
+      ["Скопировать", "Скопіювати"],
+      ["Цена «до» должна быть не ниже цены «от»", "Ціна «до» має бути не меншою за ціну «від»"],
+      ["Количество, шт", "Кількість, шт"],
+      ["в тетради", "у зошиті"],
+      ["Склад не указан", "Склад не вказано"],
+      ["Выдач без цены за период", "Видач без ціни за період"],
+      ["Выдач без цены", "Видач без ціни"],
+      ["Заполните данные", "Заповніть дані"],
+      ["Проверить", "Перевірити"],
+      ["Отделение", "Відділення"],
+      ["Проверить цену", "Перевірити ціну"],
+      ["Начало", "Початок"],
+      ["Сохранить настройки", "Зберегти налаштування"],
+      ["Управление сотрудником", "Керування співробітником"],
+      ["Создать заявку", "Створити заявку"],
+      ["Сбросить всё", "Скинути все"],
+      ["Изменить цену", "Змінити ціну"],
+      ["Артикул, размер, модель", "Артикул, розмір, модель"],
+      ["Шины", "Шини"],
+      ["Оплаты", "Оплати"],
+      ["Строка", "Рядок"],
+      ["Статус", "Статус"],
+      ["Продажа", "Продаж"],
+      ["Показать все", "Показати всі"],
+      ["Изменить данные", "Змінити дані"],
+      ["Интерфейс", "Інтерфейс"],
+      ["Язык", "Мова"]
+    ]);
+
+
+    function ui(value) {
+      if (language !== 'uk' || !value || !/[а-яё]/i.test(value)) return value;
+      const text = value.trim();
+      let result = translations.get(text);
+      if (!result) result = text
+        .replace(/^Привет, /,'Привіт, ')
+        .replace(/^Клиентам выдали /,'Клієнтам видано ')
+        .replace(/^В выручке не учтены выдачи без цены/,'У виторгу не враховано видачі без ціни')
+        .replace(/^В отчёт не вошли заявки без даты/,'До звіту не увійшли заявки без дати')
+        .replace(/^Отделение №/,'Відділення №')
+        .replace(/^Выбрано /,'Вибрано ')
+        .replace(/^Новые колёса, /,'Нові колеса, ')
+        .replace(/^Б\/У колёса, /,'Б/В колеса, ')
+        .replace(/, Новые(?=,|$)/g,', Нові')
+        .replace(/, Б\/У(?=,|$)/g,', Б/В')
+        .replace(/^(Администратор|Складовщик|Менеджер)(?=,)/,role => translations.get(role) || role)
+        .replace(/^(Перемещение создано|Выдача создана|Отправка создана|Подготовлено|Выдано|Отправлено|Есть нюанс|Не найдено)(?=\n)/,title => translations.get(title) || title)
+        .replace(/^Запорожье, /,'Запоріжжя, ')
+        .replace(/Со склада «/g,'Зі складу «').replace(/» на склад «/g,'» на склад «')
+        .replace(/, клиент /g,', клієнт ')
+        .replace(/, непрочитанных /g,', непрочитаних ')
+        .replace(/^(Уведомления|Поднять|Опустить|Убрать|Складовщик|Менеджер|Администратор|Обновлено|Сотрудники|Фильтры|Показать|В наличии|В работе|Выполнено|Не найдено|Без склада|Количество|От|Цена в файле|Профиль|Разница по протектору|Выдач без цены за период|Выдач без цены)(?=[ ,(])/,
+          word => translations.get(word) || word)
+        .replace(/(^|\d\s)(из) (?=\d)/g,'$1з ')
+        .replace(/(\d) г\./g,'$1 р.')
+        .replace(/(\d)\s+(позиция|позиции|позиций|записей|записи|запись|отправок|отправка|отправки|строка|строки|строк|заявка выполнена|заявки выполнены|заявок выполнено|шины)(?=$|[ ,.!])/g,
+          (_,n,label) => n + ' ' + translations.get(label))
+        .replace(/ в тетради/g,' у зошиті')
+        .replace(/На складе «(.+)» не хватает шин/,'На складі «$1» бракує шин')
+        .replace(/^(Підняти|Опустити|Прибрати) (.+)$/,(_,verb,name) => verb + ' ' + (translations.get(name) || name));
+      return result === text ? value : value.replace(text, () => result);
+    }
+
+    function localize(node) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const original = node.nodeValue;
+        const translated = ui(original);
+        if (translated !== original) {
+          const parent = node.parentElement;
+          if (parent?.tagName === 'OPTION' && !parent.hasAttribute('value')) parent.value = parent.value;
+          node.nodeValue = translated;
+        }
+        return;
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE || node.matches('[translate=no],script,style,svg,textarea[translate=no]')) return;
+      for (const attr of ['placeholder','title','aria-label']) {
+        const value = node.getAttribute(attr);
+        if (value && ui(value) !== value) node.setAttribute(attr,ui(value));
+      }
+      if (node.tagName !== 'TEXTAREA') for (const child of node.childNodes) localize(child);
+    }
+    const translator = new MutationObserver(changes => {
+      if (language !== 'uk') return;
+      for (const change of changes) {
+        if (!change.target.isConnected || change.target.closest('[translate=no],textarea,script,style,svg')) continue;
+        if (change.type === 'attributes') {
+          const key = change.attributeName;
+          const value = change.target.getAttribute(key);
+          if (value && value !== ui(value)) change.target.setAttribute(key,ui(value));
+        } else for (const node of change.addedNodes) localize(node);
+      }
+    });
+    translator.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-label','placeholder','title']});
+
     const pages = { home: dashboard, transfers: recordsPage, ships: recordsPage, chat: chatPage,
       more, profile, admin, photos: tirePhotos, used: tireCatalog, fresh: tireCatalog,
       activity, prices: productLookup, pairing: productLookup, imports: importPage, statistics,
       waybill: waybillPage, prom: promPage, notebook: notebook.page,
+      receiving: warehousePage, sales: warehousePage,
       tracking: trackingPage, staffStats: staffStatsPage, access: accessPage, settings, searchHistory };
     const navIcons = { transfers: 'move', ships: 'ship' };
-    $('nav').innerHTML = Object.entries(tabs).map(([key, label]) =>
+    function drawNavigation() {
+      $('nav').setAttribute('aria-label',ui('Разделы'));
+      $('#avatar').setAttribute('aria-label',ui('Профиль'));
+      $('nav').innerHTML = Object.entries(tabs).map(([key, label]) =>
       `<button class="row" data-page="${key}">${icon(navIcons[key] || key)}${label}</button>`).join('');
+
+    }
+    drawNavigation();
 
     function navigate(next) {
       rememberSearch();
       if (!canUse(next)) next = 'more';
-      if (page === 'waybill' && waybillChanged && !confirm('Закрыть форму и очистить данные ТТН?')) return;
+      if (page === 'waybill' && waybillChanged && !confirm(ui('Закрыть форму и очистить данные ТТН?'))) return;
       waybillChanged = false;
+      releaseMedia(main);
       page = next;
       for (const button of document.querySelectorAll('nav [data-page]')) button.hidden = !canUse(button.dataset.page);
       const visibleTabs = document.querySelectorAll('nav [data-page]:not([hidden])').length;
@@ -5360,7 +6635,7 @@
       if (data.copyTire !== undefined || data.moveTire !== undefined) {
         rememberSearch();
         const source = button.closest('[data-source]').dataset.source;
-        const tire = catalogRows(source)[Number(data.copyTire ?? data.moveTire)];
+        const tire = tireAt(source, data.copyTire ?? data.moveTire);
         return data.copyTire !== undefined ? copyTire(tire) : openTireMove(tire);
       }
       if (button.classList.contains('stock-more')) return showMoreTires();
@@ -5379,7 +6654,7 @@
       if (data.status) return changeStatus(data.status);
       if (data.action === 'more') return renderRecords(true);
       if (data.action === 'close') dialog.close();
-      if (data.action === 'delete') deleteShipment();
+      if (data.action === 'delete') return removeRecord($('#record').dataset.ref);
       if (data.action === 'discuss') {
         selectedRecord = $('#record').dataset.ref;
         dialog.close();
@@ -5413,8 +6688,20 @@
       if (target.name === 'ref') selectedRecord = target.value;
     });
 
-    // Остатки и права могли измениться в соседней вкладке.
     window.addEventListener('storage', ({ key }) => {
+      if (key === personalKey('language')) {
+        language = read(key,'ru') === 'uk' ? 'uk' : 'ru';
+        document.documentElement.lang = language;
+        drawNavigation();
+        if (!dialog.open && !waybillChanged) navigate(page);
+        updateBell();
+      }
+      if (key === warehouseKeys[page]) warehousePage();
+      if (dialog.open && (key === lists.ships.key || key === lists.transfers.key || key?.startsWith('wc_stock_')) &&
+          $('#wheel-editor, #context-actions, #record-editor, #record')) {
+        dialog.close();
+        notify('Данные обновились. Откройте запись заново');
+      }
       if (key === quickKey && page === 'home') dashboard();
       if (key === searchesKey && page === 'searchHistory') searchHistory();
       if (key === readKey) lastRead = read(readKey, lastRead);
@@ -5476,7 +6763,6 @@
       }
       if ([readKey, alertsKey, 'wc_msgs', 'wc_activity', lists.transfers.key, lists.ships.key].includes(key)) updateBell();
     });
-    // На части телефонов клавиатура уменьшает только видимую область страницы.
     function syncKeyboard() {
       const view = window.visualViewport;
       const root = document.documentElement;
